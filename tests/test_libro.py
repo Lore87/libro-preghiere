@@ -49,8 +49,9 @@ class TestLibro(unittest.TestCase):
         self.assertNotIn("piena di grazia", self.html)
 
     def test_ricerca_e_riprendi(self):
-        for id_ in ("cerca", "risultati", "riprendi"):
-            self.assertIn('id="%s"' % id_, self.sez["indice"][1])
+        self.assertIn('id="riprendi"', self.sez["indice"][1])
+        for id_ in ("lente", "cercapan", "cerca", "risultati"):
+            self.assertIn('id="%s"' % id_, self.html)
 
     def test_santa_brigida_sette_orazioni(self):
         testo = self.sez["brigida"][1]

@@ -15,7 +15,7 @@ main{max-width:680px;margin:0 auto;padding:0 18px 60px;font-size:var(--fs);overf
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 18px;max-width:680px;margin:0 auto}
 .bar a{color:var(--red);font-weight:bold;text-decoration:none;font-size:17px;padding:6px 0;white-space:nowrap}
 .bar .y{flex:1;text-align:right;color:var(--gold);font-style:italic;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#opt{flex:none;width:42px;height:38px;border-radius:10px;border:1px solid var(--gold);background:var(--soft);color:var(--red);display:flex;align-items:center;justify-content:center;padding:0}
+#opt,#lente{flex:none;width:42px;height:38px;border-radius:10px;border:1px solid var(--gold);background:var(--soft);color:var(--red);display:flex;align-items:center;justify-content:center;padding:0}
 #opt svg{transition:transform .35s ease}
 #opt[aria-expanded="true"] svg{transform:rotate(90deg)}
 .pan{position:sticky;top:55px;z-index:4;max-width:680px;margin:0 auto;background:var(--soft);border-bottom:1px solid var(--line);padding:12px 18px;display:grid;gap:12px}
@@ -64,7 +64,8 @@ p.aut{text-align:right;font-style:italic;color:var(--grey);font-size:.84em}
 .nota{color:var(--grey);font-style:italic;text-align:center;font-size:.84em}
 .nota a{color:var(--red)}
 .pn{color:var(--red);font-style:italic;margin:4px 0 16px}
-.cerca{margin:14px 0 6px}
+.cerca{margin:0}
+.cercapan{max-height:calc(100vh - 70px);overflow-y:auto;gap:4px}
 .cerca input{width:100%;height:48px;font-size:17px;font-family:inherit;padding:0 14px;border:1px solid var(--gold);border-radius:12px;background:var(--field);color:var(--fg)}
 .cerca input::placeholder{color:var(--grey);font-style:italic}
 #risultati .te .s{font-style:normal;color:var(--fg)}
@@ -100,13 +101,17 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 #ordine li.mosso{animation:evidenzia .6s ease-out}
 .pg[open] p{animation:scende .25s ease-out}
 @keyframes evidenzia{from{background:var(--soft)}to{background:transparent}}
-.te,.next,.yr button,.seg button,#opt{transition:transform .12s,background-color .2s}
-.next:active,.yr button:active,.seg button:active,#opt:active{transform:scale(.96)}
+.te,.next,.yr button,.seg button,#opt,#lente{transition:transform .12s,background-color .2s}
+.next:active,.yr button:active,.seg button:active,#opt:active,#lente:active{transform:scale(.96)}
 .te:active{transform:translateX(4px)}
 }
 </style></head>
 <body>
-<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span><button type="button" id="opt" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span><button type="button" id="lente" aria-label="Cerca" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button type="button" id="opt" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<div class="pan cercapan" id="cercapan" hidden>
+<div class="cerca"><input id="cerca" type="search" placeholder="Cerca una preghiera o una frase…" autocomplete="off" aria-label="Cerca nel libro"></div>
+<div id="risultati"></div>
+</div>
 <div class="pan" id="pannello" hidden>
 <div class="riga"><span>Testo</span><div class="seg"><button type="button" id="fm" aria-label="Testo più piccolo">A−</button><output id="fv">100%</output><button type="button" id="fp" aria-label="Testo più grande">A+</button></div></div>
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
@@ -115,8 +120,6 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <main>
 <section id="indice" data-title="Indice">
 <h1>Libro di preghiere</h1>
-<div class="cerca"><input id="cerca" type="search" placeholder="Cerca una preghiera o una frase…" autocomplete="off" aria-label="Cerca nel libro"></div>
-<div id="risultati" hidden></div>
 <a class="te riprendi" id="riprendi" href="#indice" hidden><span class="t">Riprendi da dove eri</span><span class="s" id="riprendi-s"></span></a>
 <div class="dh"><div class="ord">CAPITOLI</div></div>
 <div id="capitoli"><a class="te" href="#novena"><span class="t">Novena di Natale</span><span class="s" id="novena-oggi">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a><a class="te" href="#rosario"><span class="t">Santo Rosario</span><span class="s" id="rosario-oggi">I misteri con una breve riflessione</span></a><a class="te" href="#giuseppe" id="giuseppe-voce"><span class="t">Rosario di San Giuseppe</span><span class="s">I sette dolori e gioie · con l'Ave Giuseppe</span></a><a class="te" href="#brigida"><span class="t">Preghiere di Santa Brigida</span><span class="s">Le sette orazioni da recitare ogni giorno per dodici anni</span></a><a class="te" href="#gregorio"><span class="t">Orazione di San Gregorio Papa</span><span class="s">Per la liberazione delle anime del Purgatorio · per un mese</span></a><a class="te" href="#comuni"><span class="t">Preghiere comuni</span><span class="s">Mattino e sera, atti di fede, speranza e carità, Angelus…</span></a></div>
@@ -1030,7 +1033,15 @@ document.addEventListener('click',function(e){
 // Pannello "Aa": dimensione del testo e tema, ricordati su questo dispositivo
 var root=document.documentElement, pan=document.getElementById('pannello'), opt=document.getElementById('opt');
 function salva(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}}
-opt.onclick=function(){pan.hidden=!pan.hidden; opt.setAttribute('aria-expanded',!pan.hidden);};
+// lente e ingranaggio aprono un pannello ciascuno; aprirne uno chiude l'altro
+var cpan=document.getElementById('cercapan'), lente=document.getElementById('lente');
+function apri(quale){
+  pan.hidden=quale!='opt'; cpan.hidden=quale!='cerca';
+  opt.setAttribute('aria-expanded',!pan.hidden); lente.setAttribute('aria-expanded',!cpan.hidden);
+  if(!cpan.hidden) document.getElementById('cerca').focus();
+}
+opt.onclick=function(){apri(pan.hidden?'opt':'');};
+lente.onclick=function(){apri(cpan.hidden?'cerca':'');};
 // dimensione in percentuale, a passi di 10 (100% = 19px)
 var fs=100; try{fs=parseInt(localStorage.getItem('testo'),10)||100;}catch(e){}
 if(fs<80||fs>160) fs=100;
@@ -1151,8 +1162,7 @@ function indicizza(){
 }
 function cerca(){
   var q=norm(qIn.value.trim());
-  document.getElementById('capitoli').hidden=!!q; if(q) rip.hidden=true;
-  ris.hidden=!q; ris.innerHTML=''; if(!q) return;
+  ris.innerHTML=''; if(!q) return;
   if(q.length<3){ris.innerHTML='<p class="vuoto">Scrivi almeno 3 lettere</p>';return;}
   if(!voci) indicizza();
   var n=0;
@@ -1171,7 +1181,7 @@ function cerca(){
 qIn.addEventListener('input',cerca);
 ris.addEventListener('click',function(e){
   var a=e.target.closest('a[data-k]'); if(!a) return;
-  var el=voci[a.dataset.k].el; setTimeout(function(){vaiA(el);},0);
+  var el=voci[a.dataset.k].el; apri(''); setTimeout(function(){vaiA(el);},0);
 });
 setYear(y); show();
 </script>

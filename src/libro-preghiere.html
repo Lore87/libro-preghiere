@@ -2,53 +2,103 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Libro di preghiere</title>
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;var f=parseInt(localStorage.getItem('testo'),10);if(f>=80&&f<=160)document.documentElement.style.setProperty('--fs',(19*f/100)+'px');}catch(e){}</script>
 <style>
-:root{--red:#8b1a1a;--gold:#a8842f;--grey:#666;--bg:#fffdf8}
+:root{--red:#8b1a1a;--gold:#a8842f;--grey:#666;--bg:#fffdf8;--fg:#1a1a1a;--line:#e6dcc3;--soft:#f6efe0;--field:#fff;--fs:19px}
+/* Tema scuro: automatico (segue il telefono) oppure scelto a mano */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#e3907f;--gold:#cfae62;--grey:#a99f90;--bg:#191512;--fg:#e8e0d2;--line:#3a3129;--soft:#27201b;--field:#211b17}}
+:root[data-theme="dark"]{--red:#e3907f;--gold:#cfae62;--grey:#a99f90;--bg:#191512;--fg:#e8e0d2;--line:#3a3129;--soft:#27201b;--field:#211b17}
 *{box-sizing:border-box}
-html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:#1a1a1a;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55}
-main{max-width:680px;margin:0 auto;padding:0 18px 60px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #e6dcc3;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;max-width:680px;margin:0 auto}
-.bar a{color:var(--red);font-weight:bold;text-decoration:none;font-size:17px;padding:6px 0}
-.bar .y{color:var(--gold);font-style:italic;font-size:16px}
+html{scroll-behavior:auto;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55}
+main{max-width:680px;margin:0 auto;padding:0 18px 60px;font-size:var(--fs);overflow-x:hidden}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 18px;max-width:680px;margin:0 auto}
+.bar a{color:var(--red);font-weight:bold;text-decoration:none;font-size:17px;padding:6px 0;white-space:nowrap}
+.bar .y{flex:1;text-align:right;color:var(--gold);font-style:italic;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#opt{flex:none;width:42px;height:38px;border-radius:10px;border:1px solid var(--gold);background:var(--soft);color:var(--red);display:flex;align-items:center;justify-content:center;padding:0}
+#opt svg{transition:transform .35s ease}
+#opt[aria-expanded="true"] svg{transform:rotate(90deg)}
+.pan{position:sticky;top:55px;z-index:4;max-width:680px;margin:0 auto;background:var(--soft);border-bottom:1px solid var(--line);padding:12px 18px;display:grid;gap:12px}
+.pan[hidden]{display:none}
+.riga{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.riga>span{color:var(--grey);font-style:italic}
+.seg{display:inline-flex;border:1px solid var(--gold);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-left:1px solid var(--gold);background:var(--field);color:var(--red);font-family:inherit;font-size:16px;padding:9px 12px;min-width:48px}
+.seg button:first-child{border-left:0}
+.seg button.sel{background:var(--red);color:var(--bg);font-weight:bold}
+.seg output{display:flex;align-items:center;padding:0 10px;color:var(--fg);border-left:1px solid var(--gold);font-size:15px;min-width:58px;justify-content:center}
+.ordbox>span{color:var(--grey);font-style:italic}
+#ordine{list-style:none;margin:6px 0 8px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden}
+#ordine li{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-top:1px solid var(--line);font-size:16px}
+#ordine li:first-child{border-top:0}
+#ordine li span{flex:1}
+#ordine button,.mini{border:1px solid var(--gold);background:var(--soft);color:var(--red);border-radius:9px;font-family:inherit;font-size:15px;min-width:40px;height:36px}
+#ordine button:disabled{opacity:.3}
+.mini{padding:0 12px}
 section{display:none;padding-top:8px}
 section.on{display:block}
-h1{color:var(--red);text-align:center;font-size:32px;margin:6px 0 0;line-height:1.2}
+h1{color:var(--red);text-align:center;font-size:1.68em;margin:6px 0 0;line-height:1.2}
 .dh{text-align:center;margin:8px 0 14px}
-.dh .wd{color:var(--gold);font-style:italic;font-size:18px}
-.ord{color:var(--gold);letter-spacing:.06em;font-size:15px}
-h2{color:var(--red);font-size:23px;margin:28px 0 4px}
-h3{font-style:italic;font-size:20px;margin:0 0 8px}
-h4{font-size:19px;margin:20px 0 6px}
+.dh .wd{color:var(--gold);font-style:italic;font-size:.95em}
+.ord{color:var(--gold);letter-spacing:.06em;font-size:.79em}
+h2{color:var(--red);font-size:1.21em;margin:28px 0 4px}
+h3{font-style:italic;font-size:1.05em;margin:0 0 8px}
+h4{font-size:1em;margin:20px 0 6px}
 p{margin:0 0 10px;text-align:justify;hyphens:auto}
 p.v{text-align:left;padding-left:10px}
-p.aut{text-align:right;font-style:italic;color:var(--grey);font-size:16px}
+p.aut{text-align:right;font-style:italic;color:var(--grey);font-size:.84em}
 .yearbox{text-align:center;margin:14px 0 18px}
 .yearbox label{color:var(--grey);font-style:italic;display:block;margin-bottom:6px}
 .yr{display:inline-flex;align-items:center;gap:10px}
-.yr button{width:52px;height:52px;border-radius:12px;border:1px solid var(--gold);background:#f6efe0;color:var(--red);font-size:26px;font-weight:bold}
-.yr input{width:120px;height:52px;font-size:26px;text-align:center;font-family:inherit;color:var(--red);font-weight:bold;border:1px solid var(--gold);border-radius:12px;background:#fff}
-.te{display:block;text-decoration:none;color:inherit;padding:12px 6px;border-bottom:1px solid #e6dcc3}
-.te:active{background:#f6efe0}
-.te .t{display:block;color:var(--red);font-weight:bold;font-size:20px}
-.te .s{display:block;color:var(--grey);font-style:italic;font-size:15px}
-.next{display:block;text-align:center;margin:36px 0 0;padding:14px;border:1px solid var(--gold);border-radius:12px;color:var(--red);font-weight:bold;text-decoration:none;background:#f6efe0}
+.yr button{width:52px;height:52px;border-radius:12px;border:1px solid var(--gold);background:var(--soft);color:var(--red);font-size:26px;font-weight:bold}
+.yr input{width:120px;height:52px;font-size:26px;text-align:center;font-family:inherit;color:var(--red);font-weight:bold;border:1px solid var(--gold);border-radius:12px;background:var(--field)}
+.te{display:block;text-decoration:none;color:inherit;padding:12px 6px;border-bottom:1px solid var(--line)}
+.te:active{background:var(--soft)}
+.te .t{display:block;color:var(--red);font-weight:bold;font-size:1.05em}
+.te .s{display:block;color:var(--grey);font-style:italic;font-size:.79em}
+.te.oggi{border-left:3px solid var(--gold);padding-left:12px}
+.badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:9px;background:var(--gold);color:var(--bg);font-size:.7em;font-style:normal;vertical-align:middle}
+.next{display:block;text-align:center;margin:36px 0 0;padding:14px;border:1px solid var(--gold);border-radius:12px;color:var(--red);font-weight:bold;text-decoration:none;background:var(--soft)}
 .nav{display:flex;gap:10px;margin:36px 0 0}
-.nav .next{flex:1;margin:0;font-size:17px;padding:14px 8px}
-.nota{color:var(--grey);font-style:italic;text-align:center;font-size:16px}
+.nav .next{flex:1;margin:0;font-size:.9em;padding:14px 8px}
+.nota{color:var(--grey);font-style:italic;text-align:center;font-size:.84em}
+.nota a{color:var(--red)}
 .pn{color:var(--red);font-style:italic;margin:4px 0 16px}
+.cit{text-align:center;font-style:italic;color:var(--gold);margin:4px 0 12px}
 .namebox{margin:14px 0 20px}
 .namebox label{color:var(--grey);font-style:italic;display:block;margin-bottom:6px;text-align:center}
-.namebox input{width:100%;height:52px;font-size:20px;text-align:center;font-family:inherit;color:var(--red);font-weight:bold;border:1px solid var(--gold);border-radius:12px;background:#fff}
+.namebox input{width:100%;height:52px;font-size:20px;text-align:center;font-family:inherit;color:var(--red);font-weight:bold;border:1px solid var(--gold);border-radius:12px;background:var(--field)}
 .anima{color:var(--red);font-weight:bold}
+/* Animazioni: la pagina entra da destra andando avanti, da sinistra tornando indietro */
+@media (prefers-reduced-motion:no-preference){
+body,.bar,.pan{transition:background-color .3s,color .3s}
+section.on.fwd{animation:daDestra .3s ease-out}
+section.on.bwd{animation:daSinistra .3s ease-out}
+@keyframes daDestra{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes daSinistra{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.pan:not([hidden]){animation:scende .22s ease-out}
+@keyframes scende{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#ybar.cambia{animation:appare .4s ease-out}
+@keyframes appare{from{opacity:0}to{opacity:1}}
+#ordine li.mosso{animation:evidenzia .6s ease-out}
+@keyframes evidenzia{from{background:var(--soft)}to{background:transparent}}
+.te,.next,.yr button,.seg button,#opt{transition:transform .12s,background-color .2s}
+.next:active,.yr button:active,.seg button:active,#opt:active{transform:scale(.96)}
+.te:active{transform:translateX(4px)}
+}
 </style></head>
 <body>
-<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span></div>
+<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span><button type="button" id="opt" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<div class="pan" id="pannello" hidden>
+<div class="riga"><span>Testo</span><div class="seg"><button type="button" id="fm" aria-label="Testo più piccolo">A−</button><output id="fv">100%</output><button type="button" id="fp" aria-label="Testo più grande">A+</button></div></div>
+<div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
+<div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
+</div>
 <main>
 <section id="indice" data-title="Indice">
 <h1>Libro di preghiere</h1>
 <div class="dh"><div class="ord">CAPITOLI</div></div>
-<a class="te" href="#novena"><span class="t">Novena di Natale</span><span class="s">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a><a class="te" href="#brigida"><span class="t">Preghiere di Santa Brigida</span><span class="s">Le sette orazioni da recitare ogni giorno per dodici anni</span></a><a class="te" href="#gregorio"><span class="t">Orazione di San Gregorio Papa</span><span class="s">Per la liberazione delle anime del Purgatorio · per un mese</span></a>
+<div id="capitoli"><a class="te" href="#novena"><span class="t">Novena di Natale</span><span class="s">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a><a class="te" href="#rosario"><span class="t">Santo Rosario</span><span class="s" id="rosario-oggi">I misteri con una breve riflessione</span></a><a class="te" href="#brigida"><span class="t">Preghiere di Santa Brigida</span><span class="s">Le sette orazioni da recitare ogni giorno per dodici anni</span></a><a class="te" href="#gregorio"><span class="t">Orazione di San Gregorio Papa</span><span class="s">Per la liberazione delle anime del Purgatorio · per un mese</span></a></div>
 </section>
 <section id="novena" data-up="indice" data-title="Novena">
 <h1>Novena di Natale</h1>
@@ -660,6 +710,170 @@ p.aut{text-align:right;font-style:italic;color:var(--grey);font-size:16px}
 <h2>Offerta</h2>
 <p>Amabilissimo mio Gesù, ti offro l'anima di <span class="anima">…</span> e imploro sopra di lei, uno ad uno, tutti i momenti, i patimenti, le azioni, le virtù, i meriti, le suppliche, i sospiri e i gemiti della tua Vita santissima, Passione e Morte penosissima sulla Croce, il sacro Sangue che spargesti per la nostra salvezza e redenzione, con tutti i meriti del Cuore Divino di Maria santissima, di San Giuseppe e di tutti i Santi. <b>Amen.</b></p>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
+<section id="rosario" data-up="indice" data-title="Rosario">
+<h1>Santo Rosario</h1>
+<div class="dh"><div class="ord">I MISTERI</div></div>
+<p class="nota">Ogni giorno si meditano cinque misteri. Quelli di oggi sono evidenziati.</p>
+<a class="te" href="#rosario-come"><span class="t">Come si recita</span><span class="s">Preghiere iniziali, decine e preghiere finali</span></a><a class="te" href="#gaudiosi" data-serie="gaudiosi"><span class="t">Misteri gaudiosi</span><span class="s">Si meditano il lunedì e sabato</span></a><a class="te" href="#luminosi" data-serie="luminosi"><span class="t">Misteri della luce</span><span class="s">Si meditano il giovedì</span></a><a class="te" href="#dolorosi" data-serie="dolorosi"><span class="t">Misteri dolorosi</span><span class="s">Si meditano il martedì e venerdì</span></a><a class="te" href="#gloriosi" data-serie="gloriosi"><span class="t">Misteri gloriosi</span><span class="s">Si meditano il mercoledì e domenica</span></a>
+</section>
+<section id="rosario-come" data-up="rosario">
+<div class="dh"><h1>Come si recita il Rosario</h1></div>
+<h2>Preghiere iniziali</h2>
+<p><i>Nel nome del Padre e del Figlio e dello Spirito Santo. Amen.</i></p>
+<p class="v">O Dio, vieni a salvarmi.<br><b>Signore, vieni presto in mio aiuto.</b></p>
+<p class="v">Gloria al Padre e al Figlio e allo Spirito Santo.<br><b>Come era nel principio, e ora e sempre, nei secoli dei secoli. Amen.</b></p>
+<h2>Per ogni mistero</h2>
+<p class="nota">Si annuncia il mistero, si legge la breve riflessione e si recita una decina.</p>
+<h4>Padre nostro</h4>
+<p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br><b>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</b></p>
+<h4>Ave Maria <i>(dieci volte)</i></h4>
+<p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br><b>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</b></p>
+<h4>Gloria al Padre</h4>
+<p class="v">Gloria al Padre e al Figlio e allo Spirito Santo.<br><b>Come era nel principio, e ora e sempre, nei secoli dei secoli. Amen.</b></p>
+<h4>O Gesù perdona</h4>
+<p class="v">O Gesù, perdona le nostre colpe,<br>preservaci dal fuoco dell'inferno,<br>porta in cielo tutte le anime,<br>specialmente le più bisognose della tua misericordia.</p>
+<h2>Preghiere finali</h2>
+<h4>Salve Regina</h4>
+<p class="v">Salve, Regina, madre di misericordia,<br>vita, dolcezza e speranza nostra, salve.<br>A te ricorriamo, esuli figli di Eva;<br>a te sospiriamo, gementi e piangenti<br>in questa valle di lacrime.<br>Orsù dunque, avvocata nostra,<br>rivolgi a noi gli occhi tuoi misericordiosi.<br>E mostraci, dopo questo esilio,<br>Gesù, il frutto benedetto del tuo seno.<br>O clemente, o pia, o dolce Vergine Maria.</p>
+<p class="v">Prega per noi, santa Madre di Dio.<br><b>E saremo degni delle promesse di Cristo.</b></p>
+<p class="nota">Si conclude con un Padre nostro, un'Ave Maria e un Gloria secondo le intenzioni del Santo Padre.</p>
+<div class="nav"><a class="next" href="#rosario">« Rosario</a></div></section>
+<section id="gaudiosi" data-up="rosario">
+<div class="dh"><h1>Misteri gaudiosi</h1><div class="ord">LUNEDÌ E SABATO</div></div>
+<p class="nota">Prima: <a href="#rosario-come">preghiere iniziali</a> · Alla fine: <a href="#rosario-come">Salve Regina</a></p>
+<h2>Primo mistero gaudioso</h2>
+<h3>L'annunciazione dell'angelo a Maria</h3>
+<p class="cit">«Ecco la serva del Signore: avvenga per me secondo la tua parola.» <span style="white-space:nowrap">(Lc 1,38)</span></p>
+<p>Dio bussa alla porta di una giovane di Nazaret e attende la sua risposta. Maria non capisce tutto, ma si fida: il suo «sì» apre al mondo la strada della salvezza.</p>
+<p><i>Maria, insegnaci a dire sì a Dio anche quando non vediamo tutto il cammino.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Secondo mistero gaudioso</h2>
+<h3>La visita di Maria a Santa Elisabetta</h3>
+<p class="cit">«Benedetta tu fra le donne e benedetto il frutto del tuo grembo!» <span style="white-space:nowrap">(Lc 1,42)</span></p>
+<p>Appena ricevuto il dono, Maria parte in fretta per servire. La gioia di Dio non si tiene per sé: diventa visita, aiuto, abbraccio.</p>
+<p><i>Maria, rendici pronti ad accorgerci di chi ha bisogno e a portare Gesù con la nostra presenza.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Terzo mistero gaudioso</h2>
+<h3>La nascita di Gesù a Betlemme</h3>
+<p class="cit">«Diede alla luce il suo figlio primogenito, lo avvolse in fasce e lo pose in una mangiatoia.» <span style="white-space:nowrap">(Lc 2,7)</span></p>
+<p>Il Figlio di Dio nasce povero, fuori dalla città, accolto da pastori. Dio si fa piccolo per farsi vicino a tutti.</p>
+<p><i>Gesù Bambino, nasci anche nel nostro cuore e rendilo una casa semplice e accogliente.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quarto mistero gaudioso</h2>
+<h3>La presentazione di Gesù al tempio</h3>
+<p class="cit">«I miei occhi hanno visto la tua salvezza.» <span style="white-space:nowrap">(Lc 2,30)</span></p>
+<p>Maria e Giuseppe offrono il Figlio al Padre. Il vecchio Simeone, dopo una vita di attesa, lo riconosce e benedice Dio.</p>
+<p><i>Signore, ti offriamo la nostra vita e le persone care: custodiscile nella tua luce.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quinto mistero gaudioso</h2>
+<h3>Il ritrovamento di Gesù nel tempio</h3>
+<p class="cit">«Non sapevate che io devo occuparmi delle cose del Padre mio?» <span style="white-space:nowrap">(Lc 2,49)</span></p>
+<p>Dopo tre giorni di angoscia, Maria e Giuseppe ritrovano Gesù tra i maestri. Anche quando non capiscono, Maria custodisce tutto nel cuore.</p>
+<p><i>Maria, aiutaci a cercare Gesù quando lo sentiamo lontano e a ritrovarlo nella preghiera.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<div class="nav"><a class="next" href="#rosario">« Rosario</a><a class="next" href="#luminosi">Misteri della luce »</a></div></section>
+<section id="luminosi" data-up="rosario">
+<div class="dh"><h1>Misteri della luce</h1><div class="ord">GIOVEDÌ</div></div>
+<p class="nota">Prima: <a href="#rosario-come">preghiere iniziali</a> · Alla fine: <a href="#rosario-come">Salve Regina</a></p>
+<h2>Primo mistero della luce</h2>
+<h3>Il battesimo di Gesù al Giordano</h3>
+<p class="cit">«Questi è il Figlio mio, l'amato: in lui ho posto il mio compiacimento.» <span style="white-space:nowrap">(Mt 3,17)</span></p>
+<p>Gesù si mette in fila con i peccatori e il cielo si apre. Nel nostro battesimo anche noi siamo diventati figli amati del Padre.</p>
+<p><i>Padre, fa' che viviamo ogni giorno da figli tuoi, fedeli alle promesse del battesimo.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Secondo mistero della luce</h2>
+<h3>Le nozze di Cana</h3>
+<p class="cit">«Qualsiasi cosa vi dica, fatela.» <span style="white-space:nowrap">(Gv 2,5)</span></p>
+<p>Maria si accorge che manca il vino e lo dice a Gesù. Il suo consiglio ai servi vale anche per noi: fidarsi della parola del Figlio.</p>
+<p><i>Maria, presenta a Gesù ciò che manca nelle nostre case e insegnaci a fare quello che lui ci dice.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Terzo mistero della luce</h2>
+<h3>L'annuncio del Regno di Dio e l'invito alla conversione</h3>
+<p class="cit">«Il regno di Dio è vicino; convertitevi e credete nel Vangelo.» <span style="white-space:nowrap">(Mc 1,15)</span></p>
+<p>Gesù annuncia che Dio è vicino, guarisce i malati e perdona i peccatori. Convertirsi è voltarsi verso di lui e lasciarsi amare.</p>
+<p><i>Signore, cambia il nostro cuore e donaci la gioia del tuo perdono.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quarto mistero della luce</h2>
+<h3>La trasfigurazione</h3>
+<p class="cit">«Questi è il Figlio mio, l'eletto; ascoltatelo!» <span style="white-space:nowrap">(Lc 9,35)</span></p>
+<p>Sul monte i discepoli vedono per un momento la gloria di Gesù, per avere forza nei giorni della croce.</p>
+<p><i>Gesù, quando la strada si fa dura, mostraci la tua luce e insegnaci ad ascoltarti.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quinto mistero della luce</h2>
+<h3>L'istituzione dell'Eucaristia</h3>
+<p class="cit">«Questo è il mio corpo, che è dato per voi; fate questo in memoria di me.» <span style="white-space:nowrap">(Lc 22,19)</span></p>
+<p>Nell'ultima cena Gesù si dona come pane. Ogni Messa ci raggiunge lo stesso amore che arriva fino alla croce.</p>
+<p><i>Gesù, presente nell'Eucaristia, accresci in noi la fame di te e l'amore per la Messa.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<div class="nav"><a class="next" href="#rosario">« Rosario</a><a class="next" href="#dolorosi">Misteri dolorosi »</a></div></section>
+<section id="dolorosi" data-up="rosario">
+<div class="dh"><h1>Misteri dolorosi</h1><div class="ord">MARTEDÌ E VENERDÌ</div></div>
+<p class="nota">Prima: <a href="#rosario-come">preghiere iniziali</a> · Alla fine: <a href="#rosario-come">Salve Regina</a></p>
+<h2>Primo mistero doloroso</h2>
+<h3>L'agonia di Gesù nell'orto degli ulivi</h3>
+<p class="cit">«Padre, se vuoi, allontana da me questo calice! Tuttavia non sia fatta la mia, ma la tua volontà.» <span style="white-space:nowrap">(Lc 22,42)</span></p>
+<p>Gesù prova angoscia e paura, e prega. Non fugge: si affida al Padre anche nell'ora più buia.</p>
+<p><i>Gesù, nelle nostre paure e prove insegnaci a pregare e ad affidarci al Padre.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Secondo mistero doloroso</h2>
+<h3>La flagellazione di Gesù</h3>
+<p class="cit">«Allora Pilato fece prendere Gesù e lo fece flagellare.» <span style="white-space:nowrap">(Gv 19,1)</span></p>
+<p>Il corpo di Gesù è ferito per i nostri peccati. Le sue piaghe ci ricordano quanto vale per lui ogni persona.</p>
+<p><i>Signore, per le tue piaghe guarisci le nostre ferite e consola chi soffre nel corpo.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Terzo mistero doloroso</h2>
+<h3>L'incoronazione di spine</h3>
+<p class="cit">«Intrecciarono una corona di spine, gliela posero sul capo.» <span style="white-space:nowrap">(Mt 27,29)</span></p>
+<p>Gesù viene deriso come un re da burla, ma è il vero Re che regna amando e perdonando.</p>
+<p><i>Gesù, donaci umiltà e pazienza quando siamo derisi o non compresi.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quarto mistero doloroso</h2>
+<h3>Gesù sale al Calvario carico della croce</h3>
+<p class="cit">«Portando la croce, si avviò verso il luogo detto del Cranio.» <span style="white-space:nowrap">(Gv 19,17)</span></p>
+<p>Gesù cade e si rialza; incontra la Madre, il Cireneo, le donne di Gerusalemme. Nessuno porta la croce da solo.</p>
+<p><i>Signore, aiutaci a portare le nostre croci e ad alleggerire quelle dei fratelli.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quinto mistero doloroso</h2>
+<h3>La crocifissione e morte di Gesù</h3>
+<p class="cit">«Padre, nelle tue mani consegno il mio spirito.» <span style="white-space:nowrap">(Lc 23,46)</span></p>
+<p>Sulla croce Gesù perdona, promette il paradiso al ladrone e ci affida Maria come Madre. L'amore arriva fino alla fine.</p>
+<p><i>Gesù crocifisso, abbi pietà di noi e dei moribondi di questo giorno.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<div class="nav"><a class="next" href="#rosario">« Rosario</a><a class="next" href="#gloriosi">Misteri gloriosi »</a></div></section>
+<section id="gloriosi" data-up="rosario">
+<div class="dh"><h1>Misteri gloriosi</h1><div class="ord">MERCOLEDÌ E DOMENICA</div></div>
+<p class="nota">Prima: <a href="#rosario-come">preghiere iniziali</a> · Alla fine: <a href="#rosario-come">Salve Regina</a></p>
+<h2>Primo mistero glorioso</h2>
+<h3>La risurrezione di Gesù</h3>
+<p class="cit">«Perché cercate tra i morti colui che è vivo? Non è qui, è risorto.» <span style="white-space:nowrap">(Lc 24,5-6)</span></p>
+<p>La morte non ha l'ultima parola. Il sepolcro vuoto è l'inizio di una speranza che nessuno può toglierci.</p>
+<p><i>Gesù risorto, riempi di speranza i nostri giorni e illumina chi è nel lutto.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Secondo mistero glorioso</h2>
+<h3>L'ascensione di Gesù al cielo</h3>
+<p class="cit">«Riceverete la forza dallo Spirito Santo e di me sarete testimoni fino ai confini della terra.» <span style="white-space:nowrap">(At 1,8)</span></p>
+<p>Gesù torna al Padre ma non ci lascia soli: affida ai discepoli la missione di annunciarlo.</p>
+<p><i>Signore, fa' che con la nostra vita siamo tuoi testimoni dove viviamo.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Terzo mistero glorioso</h2>
+<h3>La discesa dello Spirito Santo</h3>
+<p class="cit">«Tutti furono colmati di Spirito Santo.» <span style="white-space:nowrap">(At 2,4)</span></p>
+<p>Nel cenacolo, con Maria, gli apostoli ricevono lo Spirito: la paura diventa coraggio e nasce la Chiesa.</p>
+<p><i>Vieni, Spirito Santo, accendi in noi il fuoco del tuo amore.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quarto mistero glorioso</h2>
+<h3>L'assunzione di Maria al cielo</h3>
+<p class="cit">«D'ora in poi tutte le generazioni mi chiameranno beata.» <span style="white-space:nowrap">(Lc 1,48)</span></p>
+<p>Maria è accolta in cielo con l'anima e il corpo. In lei vediamo la meta a cui anche noi siamo chiamati.</p>
+<p><i>Maria, Madre nostra, accompagnaci nel cammino verso il cielo.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<h2>Quinto mistero glorioso</h2>
+<h3>L'incoronazione di Maria regina del cielo e della terra</h3>
+<p class="cit">«Una donna vestita di sole, con la luna sotto i piedi e sul capo una corona di dodici stelle.» <span style="white-space:nowrap">(Ap 12,1)</span></p>
+<p>Maria, l'umile serva, è ora Regina accanto al Figlio. La sua regalità è quella di una madre che intercede per tutti.</p>
+<p><i>Regina del cielo, prega per noi, per le nostre famiglie e per la pace nel mondo.</i></p>
+<p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
+<div class="nav"><a class="next" href="#rosario">« Rosario</a><a class="next" href="#gaudiosi">Misteri gaudiosi »</a></div></section>
 </main>
 <script>
 var WD=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
@@ -677,7 +891,8 @@ function setYear(v){
 function setBar(id){
   var w=document.querySelector('#'+id+' .dh .wd'), t='';
   if(w) t=w.textContent+' '+w.dataset.day+' dicembre '+y;
-  document.getElementById('ybar').textContent=t;
+  var b=document.getElementById('ybar'); if(b.textContent==t) return;
+  b.textContent=t; b.classList.remove('cambia'); void b.offsetWidth; b.classList.add('cambia');
 }
 inp.addEventListener('input',function(){setYear(inp.value);});
 inp.addEventListener('change',function(){inp.value=y;});
@@ -692,9 +907,12 @@ function cur(){
 // Ogni sezione indica con data-up la sezione "superiore" (giorno -> novena -> indice)
 function up(id){var s=document.getElementById(id);return s&&s.dataset.up||'';}
 var pos={};
-function render(id,top){
+// dir: 'fwd' (avanti) o 'bwd' (indietro) sceglie da che lato entra la pagina
+function render(id,top,dir){
   var c=document.querySelector('section.on'); if(c) pos[c.id]=window.scrollY;
-  document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id==id);});
+  document.querySelectorAll('section').forEach(function(s){
+    s.classList.toggle('on',s.id==id); s.classList.remove('fwd','bwd');});
+  if(dir){var n=document.getElementById(id); void n.offsetWidth; n.classList.add(dir);}
   var b=document.getElementById('back'), u=up(id);
   b.style.visibility = u ? 'visible' : 'hidden';
   if(u){b.href='#'+u; b.textContent='« '+document.getElementById(u).dataset.title;}
@@ -713,14 +931,35 @@ document.addEventListener('click',function(e){
   if(el.id==up(c)){
     // si torna su: se ci si era arrivati da lì basta tornare indietro nella cronologia
     if(st.from==el.id){history.back();return;}
-    history.replaceState({s:top},'','#'+el.id); render(el.id,top); return;
+    history.replaceState({s:top},'','#'+el.id); render(el.id,top,'bwd'); return;
   }
   if(up(el.id)&&up(el.id)==up(c)){
     // giorno successivo: sostituisce la pagina, così "indietro" riporta alla novena
-    history.replaceState({from:st.from,s:0},'','#'+el.id); render(el.id,0); return;
+    history.replaceState({from:st.from,s:0},'','#'+el.id); render(el.id,0,'fwd'); return;
   }
-  history.pushState({from:c,s:top},'','#'+el.id); render(el.id,top);
+  history.pushState({from:c,s:top},'','#'+el.id); render(el.id,top,'fwd');
 });
+// Pannello "Aa": dimensione del testo e tema, ricordati su questo dispositivo
+var root=document.documentElement, pan=document.getElementById('pannello'), opt=document.getElementById('opt');
+function salva(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}}
+opt.onclick=function(){pan.hidden=!pan.hidden; opt.setAttribute('aria-expanded',!pan.hidden);};
+// dimensione in percentuale, a passi di 10 (100% = 19px)
+var fs=100; try{fs=parseInt(localStorage.getItem('testo'),10)||100;}catch(e){}
+if(fs<80||fs>160) fs=100;
+function setFs(v){
+  fs=Math.max(80,Math.min(160,v)); root.style.setProperty('--fs',(19*fs/100)+'px');
+  document.getElementById('fv').textContent=fs+'%'; salva('testo',fs==100?'':fs);
+}
+document.getElementById('fm').onclick=function(){setFs(fs-10);};
+document.getElementById('fp').onclick=function(){setFs(fs+10);};
+setFs(fs);
+function setTema(t){
+  if(t) root.dataset.theme=t; else delete root.dataset.theme;
+  document.querySelectorAll('#temi button').forEach(function(b){b.classList.toggle('sel',b.dataset.t==t);});
+  salva('tema',t);
+}
+document.querySelectorAll('#temi button').forEach(function(b){b.onclick=function(){setTema(b.dataset.t);};});
+setTema(root.dataset.theme||'');
 // Nome del defunto nell'Orazione di San Gregorio, ricordato su questo dispositivo
 var def=document.getElementById('defunto');
 function setNome(v){
@@ -730,9 +969,51 @@ function setNome(v){
 try{def.value=localStorage.getItem('gregorio-nome')||'';}catch(e){}
 def.addEventListener('input',function(){setNome(def.value);});
 setNome(def.value);
-window.addEventListener('popstate',function(e){render(cur(),e.state&&e.state.s);});
+window.addEventListener('popstate',function(e){
+  var c=document.querySelector('section.on'), n=cur();
+  render(n,e.state&&e.state.s,c&&up(c.id)==n?'bwd':'fwd');
+});
 window.addEventListener('pagehide',saveScroll);
 function show(){render(cur(),history.state&&history.state.s);}
+// Ordine dei capitoli nell'indice, scelto nelle impostazioni e ricordato sul dispositivo
+var cap=document.getElementById('capitoli'), ol=document.getElementById('ordine');
+var ORIG=[].map.call(cap.children,function(a){return a.getAttribute('href');});
+function voceCap(h){return cap.querySelector('a[href="'+h+'"]');}
+function disegnaOrdine(mosso){
+  ol.innerHTML='';
+  var voci=[].slice.call(cap.children);
+  voci.forEach(function(a,i){
+    var li=document.createElement('li'), h=a.getAttribute('href');
+    li.innerHTML='<span></span><button type="button" aria-label="Sposta su">▲</button><button type="button" aria-label="Sposta giù">▼</button>';
+    li.firstChild.textContent=a.querySelector('.t').textContent;
+    var b=li.querySelectorAll('button');
+    b[0].disabled=i==0; b[1].disabled=i==voci.length-1;
+    b[0].onclick=function(){cap.insertBefore(a,voci[i-1]); salvaOrdine(h);};
+    b[1].onclick=function(){cap.insertBefore(voci[i+1],a); salvaOrdine(h);};
+    if(h==mosso) li.classList.add('mosso');
+    ol.appendChild(li);
+  });
+}
+function salvaOrdine(mosso){
+  var o=[].map.call(cap.children,function(a){return a.getAttribute('href');});
+  salva('ordine',o.join(',')==ORIG.join(',')?'':o.join(','));
+  disegnaOrdine(mosso);
+}
+var salvato=[]; try{salvato=(localStorage.getItem('ordine')||'').split(',');}catch(e){}
+if(salvato[0]){
+  // prima i capitoli nell'ordine salvato, poi gli eventuali capitoli nuovi
+  salvato.concat(ORIG.filter(function(h){return salvato.indexOf(h)<0;})).forEach(function(h){
+    var a=voceCap(h); if(a) cap.appendChild(a);});
+}
+document.getElementById('ordreset').onclick=function(){
+  ORIG.forEach(function(h){cap.appendChild(voceCap(h));}); salvaOrdine();
+};
+disegnaOrdine();
+// Rosario: i misteri di oggi (domenica = 0)
+var OGGI=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gaudiosi'][new Date().getDay()];
+var vo=document.querySelector('[data-serie="'+OGGI+'"]');
+vo.classList.add('oggi'); vo.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+document.getElementById('rosario-oggi').textContent='Oggi: '+vo.querySelector('.t').firstChild.textContent;
 setYear(y); show();
 </script>
 </body></html>

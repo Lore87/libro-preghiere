@@ -22,7 +22,7 @@ class TestLibro(unittest.TestCase):
 
     def test_capitoli_nell_indice(self):
         indice = self.sez["indice"][1]
-        for cap in ("novena", "brigida", "gregorio"):
+        for cap in ("novena", "rosario", "brigida", "gregorio"):
             self.assertIn(cap, self.sez)
             self.assertIn('href="#%s"' % cap, indice)
 
@@ -31,6 +31,19 @@ class TestLibro(unittest.TestCase):
             testo = self.sez["g%d" % i][1]
             for frase in ("Nel nome del Padre", "Vieni, Spirito Santo,", "Vieni, o Spirito creatore", "Io credo in"):
                 self.assertIn(frase, testo, "g%d: manca '%s'" % (i, frase))
+
+    def test_rosario_venti_misteri(self):
+        for serie in ("gaudiosi", "luminosi", "dolorosi", "gloriosi"):
+            testo = self.sez[serie][1]
+            self.assertEqual(testo.count("<h2>"), 5, serie)
+            self.assertEqual(testo.count('class="cit"'), 5, serie)
+        self.assertIn("Salve, Regina", self.sez["rosario-come"][1])
+
+    def test_tema_scuro_e_testo_regolabile(self):
+        self.assertIn('data-theme="dark"', self.html)
+        self.assertIn("prefers-color-scheme:dark", self.html)
+        for id_ in ("fm", "fp", "temi", "opt"):
+            self.assertIn('id="%s"' % id_, self.html)
 
     def test_ogni_sezione_torna_a_una_sezione_esistente(self):
         for sid, (attr, _) in self.sez.items():

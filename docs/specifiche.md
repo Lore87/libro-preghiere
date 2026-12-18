@@ -9,6 +9,9 @@ Un libro di preghiere personale in un unico file HTML, comodo da leggere sul tel
 - Preghiere iniziali complete in ogni giorno della novena.
 - In alto, nei giorni della novena, la data completa (es. "Mercoledì 16 dicembre 2026").
 - Preghiere di Santa Brigida (12 anni) e Orazione di San Gregorio Papa.
+- Santo Rosario: come si recita, 20 misteri con citazione, breve riflessione e preghiera; evidenziati i misteri del giorno.
+- Impostazioni (ingranaggio in alto): dimensione del testo, tema chiaro/scuro/automatico, ordine dei capitoli.
+- Animazioni leggere di passaggio tra le pagine (disattivate se il telefono chiede "riduci movimento").
 
 ## Fuori dallo scopo
 - Nessun server, nessun account, nessuna connessione internet richiesta.
@@ -17,7 +20,7 @@ Un libro di preghiere personale in un unico file HTML, comodo da leggere sul tel
 Pagina unica con sezioni mostrate una alla volta; barra in alto con "« Indietro" e data; pulsanti in fondo per tornare su o andare al giorno successivo. Il tasto indietro del telefono funziona.
 
 ## Dati
-Tutti i testi sono dentro l'HTML. Solo il nome del defunto (Orazione di San Gregorio) viene ricordato nel browser del dispositivo (localStorage).
+Tutti i testi sono dentro l'HTML. Nel browser del dispositivo (localStorage) vengono ricordati solo: nome del defunto (San Gregorio), dimensione del testo, tema e ordine dei capitoli.
 
 ## Tecnologie
 HTML + CSS + JavaScript scritti a mano in un solo file, senza librerie. Test in Python (solo libreria standard).

@@ -12,6 +12,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#e3907f;--gold:#cfae62;--grey:#a99f90;--bg:#191512;--fg:#e8e0d2;--line:#3a3129;--soft:#27201b;--field:#211b17}}
 :root[data-theme="dark"]{--red:#e3907f;--gold:#cfae62;--grey:#a99f90;--bg:#191512;--fg:#e8e0d2;--line:#3a3129;--soft:#27201b;--field:#211b17}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:auto;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55}
 main{max-width:680px;margin:0 auto;padding:0 18px 60px;font-size:var(--fs);overflow-x:hidden}
@@ -74,6 +75,12 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:
 .fatto{margin:30px 0 0}
 .fatto:disabled{background:var(--soft);color:var(--grey);border-color:var(--line)}
 #pm-codice{width:100%;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--fg);margin:6px 0}
+.velo{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.velo[hidden]{display:none}
+.dlg{background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:16px 18px;width:100%;max-width:380px;text-align:center}
+.dlg h2{margin:0 0 4px}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.scelte button{padding:14px 8px;border:1px solid var(--gold);border-radius:12px;background:var(--soft);color:var(--red);font-family:inherit;font-size:17px;font-weight:bold}
 .pmriga{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .pmriga label{flex:1;display:flex;align-items:center;gap:10px}
 .pmriga input{width:22px;height:22px;accent-color:var(--red)}
@@ -114,6 +121,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 #ordine li.mosso{animation:evidenzia .6s ease-out}
 .pg[open] p{animation:scende .25s ease-out}
 @keyframes evidenzia{from{background:var(--soft)}to{background:transparent}}
+.velo:not([hidden]) .dlg{animation:scende .25s ease-out}
 .te,.next,.yr button,.seg button,#opt,#lente{transition:transform .12s,background-color .2s}
 .next:active,.yr button:active,.seg button:active,#opt:active,#lente:active{transform:scale(.96)}
 .te:active{transform:translateX(4px)}
@@ -986,6 +994,11 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 </div>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
 </main>
+<div class="velo" id="pm-dlg" hidden><div class="dlg" role="dialog" aria-labelledby="pm-dlg-t">
+<h2 id="pm-dlg-t">Posticipa</h2><p class="nota" id="pm-dlg-s"></p>
+<div class="scelte" id="pm-dlg-b"></div>
+<button type="button" class="mini" id="pm-dlg-no">Annulla</button>
+</div></div>
 <script>
 var WD=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 var inp=document.getElementById('anno');
@@ -1277,6 +1290,31 @@ function pmCodice(s){
   document.getElementById('pm-codice-box').hidden=false;
   document.getElementById('pm-codice').value=JSON.stringify(s);
 }
+// Finestra "Posticipa": dopo quante ore far tornare il promemoria
+function pmPosticipa(id){
+  var dlg=document.getElementById('pm-dlg'), bx=document.getElementById('pm-dlg-b'), ora=new Date();
+  var voce=PM.filter(function(p){return p[0]==id;})[0];
+  document.getElementById('pm-dlg-s').textContent=voce?voce[1]:'';
+  var scelte=[[1,'1 ora'],[2,'2 ore'],[3,'3 ore'],[4,'4 ore']];
+  var sera=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate(),21);
+  if(ora<sera) scelte.push([(sera-ora)/3600000,'Stasera alle 21']);
+  bx.innerHTML='';
+  scelte.forEach(function(s){
+    var b=document.createElement('button'); b.type='button'; b.textContent=s[1];
+    b.onclick=function(){
+      dlg.hidden=true;
+      pmLeggi().then(function(d){
+        d.stato.posticipa[id]=Date.now()+s[0]*3600000;
+        return pmScrivi(d);
+      }).then(function(){return navigator.serviceWorker.ready;})
+        .then(function(r){return r.getNotifications({tag:id});})
+        .then(function(n){n.forEach(function(x){x.close();});});
+    };
+    bx.appendChild(b);
+  });
+  dlg.hidden=false;
+}
+document.getElementById('pm-dlg-no').onclick=function(){document.getElementById('pm-dlg').hidden=true;};
 Object.keys(PM_SEZ).forEach(function(sid){
   var nav=document.querySelector('#'+sid+' .nav'), b=document.createElement('button');
   b.type='button'; b.className='fatto'; b.dataset.pm=PM_SEZ[sid]; b.hidden=true;
@@ -1308,7 +1346,7 @@ else{
     if(Notification.permission!='granted'){document.getElementById('pm-stato').textContent='Prima attiva le notifiche.';return;}
     navigator.serviceWorker.ready.then(function(r){
       r.showNotification('Prova promemoria',{body:'Così apparirà un promemoria',tag:'prova',icon:'icona-192.png',
-        requireInteraction:true,actions:[{action:'fatto',title:'Completato'},{action:'posticipa',title:'Posticipa 1 ora'}]});
+        requireInteraction:true,actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}]});
     });
   };
   document.addEventListener('click',function(e){
@@ -1325,9 +1363,13 @@ else{
   document.addEventListener('visibilitychange',function(){if(!document.hidden) pmLeggi().then(pmBottoni);});
   // toccando la notifica: apre la preghiera
   navigator.serviceWorker.addEventListener('message',function(e){
+    if(e.data&&e.data.posticipa) pmPosticipa(e.data.posticipa);
     if(!e.data||!e.data.apri) return;
     var a=document.createElement('a'); a.href=e.data.apri; document.body.appendChild(a); a.click(); a.remove();
   });
+  // aperta da "tocca qui per altre scelte" quando l'app era chiusa
+  var pq=new URLSearchParams(location.search).get('posticipa');
+  if(pq){history.replaceState(history.state,'',location.pathname+location.hash); pmPosticipa(pq);}
   pmControlla();
 }
 document.getElementById('vai-promemoria').addEventListener('click',function(){apri('');});

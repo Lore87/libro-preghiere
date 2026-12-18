@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Posticipa a scelta
+- Fatto: la notifica ha "Completato" e "Posticipa…"; "Posticipa…" la trasforma in "1 ora" / "3 ore", toccandola si apre una finestra con 1-4 ore o "Stasera alle 21". Margine di 15 minuti sul posticipo. Corretto: gli elementi con hidden restavano visibili (es. scheda "Riprendi" vuota).
+
 ## 18/12/2026 - Promemoria
 - Fatto: pagina Promemoria (attivazione notifiche, scelta di cosa ricordare e a che ora), pulsante "Fatto per oggi" in fondo alle preghiere, logica nel service worker (avviso novena il 15 dicembre, giorni 16-25, rosario, Brigida, Gregorio, primo mercoledì per San Giuseppe), workflow orario e script di invio.
 - Aperto: l'utente deve mettere la chiave VAPID_PRIVATE_KEY nei segreti di GitHub e mandare il codice del telefono da aggiungere a promemoria/iscrizioni.json.

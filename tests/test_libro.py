@@ -91,6 +91,10 @@ class TestLibro(unittest.TestCase):
         for link in re.findall(r'<link[^>]*>', self.html):
             self.assertRegex(link, r'rel="(manifest|apple-touch-icon)"')
 
+    def test_nascosto_vince_sugli_stili(self):
+        # senza questa regola .te{display:block} mostrerebbe elementi con l'attributo hidden
+        self.assertIn("[hidden]{display:none!important}", self.html)
+
     def test_promemoria(self):
         self.assertIn("promemoria", self.sez)
         self.assertIn('href="#promemoria"', self.html)

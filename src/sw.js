@@ -1,6 +1,6 @@
 // Fa funzionare l'app anche senza internet: risponde subito con la copia salvata
 // e intanto scarica la versione nuova, che si vedrà alla prossima apertura.
-var CACHE='libro-v2';
+var CACHE='libro-v3';
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILE);}));
@@ -62,7 +62,8 @@ function daMostrare(d,ora){
   Object.keys(PROMEMORIA).forEach(function(id){
     var c=d.conf[id], p=PROMEMORIA[id].oggi(ora);
     if(!c||!c.on||!p||ora.getHours()<c.ora) return;
-    if(d.stato.fatti[id]||(d.stato.posticipa[id]||0)>ora.getTime()) return;
+    // 15 minuti di margine: il segnale arriva una volta l'ora, non al minuto esatto
+    if(d.stato.fatti[id]||(d.stato.posticipa[id]||0)-15*60000>ora.getTime()) return;
     r[id]=p;
   });
   return r;
@@ -72,9 +73,17 @@ function mostra(id,p,silenzioso){
     if(n.length) return; // è già lì
     return self.registration.showNotification(PROMEMORIA[id].titolo,{
       body:p.corpo, tag:id, icon:'icona-192.png', requireInteraction:true, silent:!!silenzioso,
-      actions:[{action:'fatto',title:'Completato'},{action:'posticipa',title:'Posticipa 1 ora'}],
+      actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
       data:{id:id,url:p.url}});
   });
+}
+// Android permette 2 pulsanti: "Posticipa…" trasforma la notifica nella scelta del tempo
+function scelta(n){
+  return self.registration.showNotification('Posticipa: '+n.title,{
+    body:'Scegli dopo quanto, o tocca qui per altre scelte', tag:n.tag, icon:'icona-192.png',
+    requireInteraction:true, silent:true,
+    actions:[{action:'p1',title:'1 ora'},{action:'p3',title:'3 ore'}],
+    data:{id:n.data.id,url:n.data.url,scegli:true}});
 }
 function controlla(daPush){
   return leggi().then(function(d){
@@ -97,18 +106,22 @@ self.addEventListener('message',function(e){if(e.data=='controlla') e.waitUntil(
 self.addEventListener('notificationclick',function(e){
   var n=e.notification, id=n.data&&n.data.id;
   if(!id){n.close();return;}
-  if(e.action=='fatto'||e.action=='posticipa'){
+  if(e.action=='scegli'){e.waitUntil(scelta(n));return;}
+  if(e.action=='fatto'||e.action=='p1'||e.action=='p3'){
     n.close();
     e.waitUntil(leggi().then(function(d){
-      if(e.action=='fatto') d.stato.fatti[id]=true; else d.stato.posticipa[id]=Date.now()+ORA;
+      if(e.action=='fatto') d.stato.fatti[id]=true;
+      else d.stato.posticipa[id]=Date.now()+(e.action=='p1'?1:3)*ORA;
       return scrivi(d);
     }));
     return;
   }
-  // tocco sulla notifica: apre la preghiera, la notifica resta finché non si sceglie
+  // tocco sulla notifica: apre la preghiera (o la scelta del posticipo);
+  // la notifica resta finché non si preme Completato o Posticipa
+  var msg=n.data.scegli?{posticipa:id}:{apri:n.data.url};
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cl){
-    if(cl.length) return cl[0].focus().then(function(c){c.postMessage({apri:n.data.url});});
-    return self.clients.openWindow('./'+n.data.url);
+    if(cl.length) return cl[0].focus().then(function(c){c.postMessage(msg);});
+    return self.clients.openWindow(n.data.scegli?'./?posticipa='+id:'./'+n.data.url);
   }));
 });
 // se la notifica viene tolta col dito senza scegliere, ritorna (senza suono)

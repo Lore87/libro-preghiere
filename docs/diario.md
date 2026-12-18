@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Posticipa apre la scelta nell'app
+- Fatto: "Posticipa…" apre l'app con la finestra di scelta (Android chiude la tendina a ogni pulsante, quindi la notifica di scelta restava nascosta); conferma "Te lo ricordo verso le HH:MM".
+
 ## 18/12/2026 - Notifiche non arrivate: priorità alta
 - Fatto: i segnali partono con "Urgency: high" (col telefono fermo Android tratteneva quelli normali, che poi scadevano); `invia_promemoria.py --prova "testo"` manda una notifica con testo libero per verificare la consegna.
 

@@ -77,14 +77,6 @@ function mostra(id,p,silenzioso){
       data:{id:id,url:p.url}});
   });
 }
-// Android permette 2 pulsanti: "Posticipa…" trasforma la notifica nella scelta del tempo
-function scelta(n){
-  return self.registration.showNotification('Posticipa: '+n.title,{
-    body:'Scegli dopo quanto, o tocca qui per altre scelte', tag:n.tag, icon:'icona-192.png',
-    requireInteraction:true, silent:true,
-    actions:[{action:'p1',title:'1 ora'},{action:'p3',title:'3 ore'}],
-    data:{id:n.data.id,url:n.data.url,scegli:true}});
-}
 function controlla(daPush){
   return leggi().then(function(d){
     var m=daMostrare(d,new Date());
@@ -114,8 +106,7 @@ self.addEventListener('message',function(e){if(e.data=='controlla') e.waitUntil(
 self.addEventListener('notificationclick',function(e){
   var n=e.notification, id=n.data&&n.data.id;
   if(!id){n.close();return;}
-  if(e.action=='scegli'){e.waitUntil(scelta(n));return;}
-  // 'posticipa' è il pulsante delle notifiche create dalla versione precedente (1 ora)
+  // 'posticipa', 'p1' e 'p3' sono pulsanti di notifiche create da versioni precedenti
   if(e.action=='fatto'||e.action=='p1'||e.action=='p3'||e.action=='posticipa'){
     n.close();
     e.waitUntil(leggi().then(function(d){
@@ -125,12 +116,14 @@ self.addEventListener('notificationclick',function(e){
     }));
     return;
   }
-  // tocco sulla notifica: apre la preghiera (o la scelta del posticipo);
-  // la notifica resta finché non si preme Completato o Posticipa
-  var msg=n.data.scegli?{posticipa:id}:{apri:n.data.url};
+  // "Posticipa…" apre l'app sulla scelta del tempo (Android chiude la tendina a ogni pulsante,
+  // quindi la scelta non può stare in un'altra notifica); il tocco sulla notifica apre la preghiera.
+  // La notifica resta finché non si preme Completato o si sceglie il posticipo.
+  var scegli=e.action=='scegli'||n.data.scegli;
+  var msg=scegli?{posticipa:id}:{apri:n.data.url};
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cl){
     if(cl.length) return cl[0].focus().then(function(c){c.postMessage(msg);});
-    return self.clients.openWindow(n.data.scegli?'./?posticipa='+id:'./'+n.data.url);
+    return self.clients.openWindow(scegli?'./?posticipa='+id:'./'+n.data.url);
   }));
 });
 // se la notifica viene tolta col dito senza scegliere, ritorna (senza suono)

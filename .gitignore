@@ -1,0 +1,28 @@
+# Segreti
+.env
+.env.*
+!.env.example
+secrets/
+
+# Impostazioni personali di Claude Code
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Build e dipendenze (completare in base alla tecnologia)
+bin/
+obj/
+dist/
+build/
+out/
+node_modules/
+__pycache__/
+.venv/
+*.log
+
+# Sistema ed editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vs/
+.vscode/*
+!.vscode/extensions.json

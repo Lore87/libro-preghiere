@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novena di Natale</title>
+<style>
+:root{--red:#8b1a1a;--gold:#a8842f;--grey:#666;--bg:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:#1a1a1a;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55}
+main{max-width:680px;margin:0 auto;padding:0 18px 60px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #e6dcc3;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;max-width:680px;margin:0 auto}
+.bar a{color:var(--red);font-weight:bold;text-decoration:none;font-size:17px;padding:6px 0}
+.bar .y{color:var(--gold);font-style:italic;font-size:16px}
+section{display:none;padding-top:8px}
+section.on{display:block}
+h1{color:var(--red);text-align:center;font-size:32px;margin:6px 0 0;line-height:1.2}
+.dh{text-align:center;margin:8px 0 14px}
+.dh .wd{color:var(--gold);font-style:italic;font-size:18px}
+.ord{color:var(--gold);letter-spacing:.06em;font-size:15px}
+h2{color:var(--red);font-size:23px;margin:28px 0 4px}
+h3{font-style:italic;font-size:20px;margin:0 0 8px}
+h4{font-size:19px;margin:20px 0 6px}
+p{margin:0 0 10px;text-align:justify;hyphens:auto}
+p.v{text-align:left;padding-left:10px}
+p.aut{text-align:right;font-style:italic;color:var(--grey);font-size:16px}
+.yearbox{text-align:center;margin:14px 0 18px}
+.yearbox label{color:var(--grey);font-style:italic;display:block;margin-bottom:6px}
+.yr{display:inline-flex;align-items:center;gap:10px}
+.yr button{width:52px;height:52px;border-radius:12px;border:1px solid var(--gold);background:#f6efe0;color:var(--red);font-size:26px;font-weight:bold}
+.yr input{width:120px;height:52px;font-size:26px;text-align:center;font-family:inherit;color:var(--red);font-weight:bold;border:1px solid var(--gold);border-radius:12px;background:#fff}
+.te{display:block;text-decoration:none;color:inherit;padding:12px 6px;border-bottom:1px solid #e6dcc3}
+.te:active{background:#f6efe0}
+.te .t{display:block;color:var(--red);font-weight:bold;font-size:20px}
+.te .s{display:block;color:var(--grey);font-style:italic;font-size:15px}
+.next{display:block;text-align:center;margin:36px 0 0;padding:14px;border:1px solid var(--gold);border-radius:12px;color:var(--red);font-weight:bold;text-decoration:none;background:#f6efe0}
+</style></head>
+<body>
+<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span></div>
+<main>
+<section id="indice">
+<h1>Novena di Natale</h1>
+<div class="yearbox"><label for="anno">Anno</label>
+<div class="yr"><button type="button" id="ym" aria-label="Anno precedente">−</button>
+<input id="anno" type="number" inputmode="numeric" min="1900" max="2999">
+<button type="button" id="yp" aria-label="Anno successivo">+</button></div></div>
+<a class="te" href="#g1"><span class="t"><span class="wd" data-day="16"></span> 16 dicembre</span><span class="s">Giorno 1 · Cosa è accaduto a Betlemme?</span></a><a class="te" href="#g2"><span class="t"><span class="wd" data-day="17"></span> 17 dicembre</span><span class="s">Giorno 2 · Maria disse sì alla povertà: con Dio!</span></a><a class="te" href="#g3"><span class="t"><span class="wd" data-day="18"></span> 18 dicembre</span><span class="s">Giorno 3 · Dio entra nella storia</span></a><a class="te" href="#g4"><span class="t"><span class="wd" data-day="19"></span> 19 dicembre</span><span class="s">Giorno 4 · La povertà e l&#x27;umiltà della mangiatoia</span></a><a class="te" href="#g5"><span class="t"><span class="wd" data-day="20"></span> 20 dicembre</span><span class="s">Giorno 5 · &quot;Non c&#x27;era posto per loro nell&#x27;albergo&quot;</span></a><a class="te" href="#g6"><span class="t"><span class="wd" data-day="21"></span> 21 dicembre</span><span class="s">Giorno 6 · Il volto di Dio nel mistero di Betlemme</span></a><a class="te" href="#g7"><span class="t"><span class="wd" data-day="22"></span> 22 dicembre</span><span class="s">Giorno 7 · Lo stupore di Maria</span></a><a class="te" href="#g8"><span class="t"><span class="wd" data-day="23"></span> 23 dicembre</span><span class="s">Giorno 8 · E Giuseppe?</span></a><a class="te" href="#g9"><span class="t"><span class="wd" data-day="24"></span> 24 dicembre</span><span class="s">Giorno 9 · Non c&#x27;è più posto per il Bambino di Betlemme?</span></a><a class="te" href="#natale"><span class="t"><span class="wd" data-day="25"></span> 25 dicembre · Natale</span><span class="s">Buon compleanno Gesù · Aprite le porte al Salvatore</span></a><a class="te" href="#enatale"><span class="t">È Natale ogni volta…</span><span class="s">Beata Teresa di Calcutta</span></a>
+</section>
+<section id="g1" class="day">
+<div class="dh"><div class="wd" data-day="16"></div><h1>16 dicembre</h1><div class="ord">PRIMO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<p><i>Nel nome del Padre e del Figlio e dello Spirito Santo. Amen.</i></p>
+<p><i>Invochiamo il Padre per mezzo di Cristo nostro Signore perché ci doni lo Spirito Santo. Egli è il maestro interiore che ci insegna a pregare. Ecco perché la Chiesa ci invita ad implorarlo ogni giorno, soprattutto all'inizio e al termine di qualsiasi azione importante.</i></p>
+<h4>Invocazione allo Spirito Santo</h4>
+<p class="v">Vieni, Spirito Santo,<br>manda a noi dal cielo<br>un raggio della tua luce.</p>
+<p class="v"><b>Vieni, padre dei poveri,<br>vieni, datore dei doni,<br>vieni, luce dei cuori.</b></p>
+<p class="v">Consolatore perfetto,<br>ospite dolce dell'anima,<br>dolcissimo sollievo.</p>
+<p class="v"><b>Nella fatica, riposo,<br>nella calura, riparo,<br>nel pianto, conforto.</b></p>
+<p class="v">O luce beatissima,<br>invadi nell'intimo<br>il cuore dei tuoi fedeli.</p>
+<p class="v"><b>Senza la tua forza,<br>nulla è nell'uomo,<br>nulla senza colpa.</b></p>
+<p class="v">Lava ciò che è sordido,<br>bagna ciò che è arido,<br>sana ciò che sanguina.</p>
+<p class="v"><b>Piega ciò che è rigido,<br>scalda ciò che è gelido,<br>drizza ciò che è sviato.</b></p>
+<p class="v">Dona ai tuoi fedeli,<br>che solo in te confidano,<br>i tuoi santi doni.</p>
+<p class="v"><b>Dona virtù e premio,<br>dona morte santa,<br>dona gioia eterna. Amen.</b></p>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>Cosa è accaduto a Betlemme?</h3>
+<p>Poniamoci ancora una volta la domanda: che cosa è accaduto a Betlemme? Perché da un millennio il mondo sembra fermarsi in questa notte e in questo giorno? Mi trema la voce e mi batte il cuore nel ricordare il fatto incredibile: duemila anni fa, Dio ha fatto un passo decisivo e irreversibile verso di noi; Dio ha lasciato che il suo Figlio in qualche modo uscisse dall'abbraccio divino ed entrasse nella nostra storia pericolosa, infida, inospitale: sì, inospitale soprattutto per Dio. [...]</p>
+<p>Questo è il Natale: accorgersi di Gesù, accoglierlo nella vita e lasciar continuare in noi la novità della santità sbocciata come un inatteso miracolo nella povera mangiatoia di Betlemme. Povertà? Sì, povertà!</p>
+<p>A Betlemme Dio si è presentato "povero": non ha scelto il palazzo dell'imperatore, non ha voluto la casa di un re, non ha fatto sua l'abitazione di un potente, ma ha abbracciato la povertà: decisamente!</p>
+<p>Perché? Perché Dio è amore e l'amore è dono: dono infinito di sé, altruismo infinito senza ombra di egoismo, generosità illimitata senza riserve nascoste di interesse personale. Dio è amore! Dio è dono!</p>
+<p>Ma chi dona tutto, non possiede: e chi non possiede, è povero. Questa è la logica d'amore, che si nasconde dietro al mistero di Betlemme: una logica che va dritta alla povertà... della Croce.</p>
+<p class="aut">Card. Angelo Comastri</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>San Luigi Orione</h3>
+<p>Perché i pastori antichi erano poveri, perché erano semplici e pii, ad essi apparve l'angelo; e, chiamati alla grotta di Betlemme, il loro cuore s'intenerì davanti a Gesù Bambino. Il Signore parla agli umili, ai puri, ai semplici. Erano uomini di buona volontà, e gli angeli chiamarono su di essi la pace.</p>
+<p>Ecco, è apparso il Salvatore e Dio nostro, il Messia! È nato a salvare tutti gli uomini; e lo splendore divino di lui rifulge oggi su noi, ristorati dalla sua grazia, inondati dalla sua luce e dalla sua pace. Solo la sua vita riempie i cuori!</p>
+<p>È nato Gesù, che darà il perdono ai nemici, vincerà il male col bene e comanderà l'amore a tutti: Gesù, l'autore della vita, il Redentore del mondo, il largitore d'immortalità.</p>
+<h2>Preghiamo</h2>
+<h3>Sì, t'ameremo Signore</h3>
+<p>Signore, in questo tuo Natale, noi vogliamo rinnovarci nell'intimo dello spirito. I pastori deposero ai tuoi piedi gli agnelli; noi ai tuoi piedi deponiamo tutte le nostre morali miserie e tutti i nostri stracci!</p>
+<p>...Vogliamo diventare umili, semplicemente come i pastori, docili a te e alla tua Chiesa, come i loro agnellini, vogliamo amarti, amarti tanto, consumarci di amore per te e per le anime, o Gesù!</p>
+<p>Carità! Carità! Carità! Gesù, col tuo divino amore, dà a noi un grande spirito di carità verso le anime, specialmente verso i figli dei poveri e verso i poveri infelici e abbandonati.</p>
+<p class="aut">San Luigi Orione</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g2" class="day">
+<div class="dh"><div class="wd" data-day="17"></div><h1>17 dicembre</h1><div class="ord">SECONDO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>Maria disse sì alla povertà: con Dio!</h3>
+<p>Ma – ricordiamolo bene! – tutto questo è iniziato a Betlemme: è iniziato con il viaggio faticoso di Maria e di Giuseppe, con la ricerca di una ospitalità... negata, con l'approdo obbligato... ad una mangiatoia. Dio entra così nel mondo e svela il suo mistero, il suo affascinante mistero di amore e di povertà.</p>
+<p>E Maria? Pensate che fu semplice per una mamma andare verso una povera grotta per vivere lì il momento più atteso e più emozionante della sua vita? Pensate che tutto fu facile e tutto fu tranquillo nel cuore della Madre?</p>
+<p>No! Maria, a Betlemme, ridisse il sì eroico dell'Annunciazione: disse il sì alla "povertà" di Dio e così i suoi passi presero la direzione della Croce.</p>
+<p>Maria, a Betlemme, condivise la povertà scelta da Dio e il suo cuore fu la prima culla e la prima mangiatoia dove fu accolto il Verbo incarnato: per questo Maria è "benedetta fra tutte le donne e tutte le generazioni la proclamano beata".</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>San Pier Damiani</h3>
+<p>La beata Vergine Maria concepì da sola il Cristo, tuttavia sono tutti gli eletti a custodirlo con devozione nel loro cuore. Beata è colei che per nove mesi lo ha portato nel suo grembo. Anche noi dobbiamo essere felici, se lottiamo per conservarlo nei nostri pensieri. È meraviglioso che il Cristo sia stato concepito nel grembo di una donna, ma è altrettanto bello che nasca continuamente nelle prigioni del cuore. Considerate, miei amati figlioli, quale immensa dignità sia per noi essere così simili a Maria. Maria concepì il Cristo nel suo ventre, noi lo custodiamo nel nostro cuore. Maria nutrì il Cristo col suo latte materno, noi lo nutriamo con le nostre buone opere.</p>
+<h2>Preghiamo</h2>
+<h3>Maria, veniamo a te</h3>
+<p>Maria, Madre di Gesù, veniamo a te con l'atteggiamento dei bambini che si rivolgono alla loro mamma, che desiderano con tutto il cuore di essere figli di Dio.</p>
+<p>La nostra condizione umana è debole, perciò veniamo a chiedere il tuo materno aiuto per poter superare la nostra debolezza. Prega per noi, affinché possiamo a nostra volta diventare persone capaci di pregare.</p>
+<p>Invochiamo la tua protezione, affinché possiamo restare liberi da ogni peccato.</p>
+<p>Invochiamo il tuo amore, affinché possa diventare sovrano e ci renda capaci di compassione e di perdono.</p>
+<p>Chiediamo la tua benedizione, affinché possiamo essere a immagine del tuo amato Figlio Gesù Cristo, nostro Signore e Salvatore. <b>Amen.</b></p>
+<p class="aut">Beata Teresa di Calcutta</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g3" class="day">
+<div class="dh"><div class="wd" data-day="18"></div><h1>18 dicembre</h1><div class="ord">TERZO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>Dio entra nella storia</h3>
+<p>Viene spontanea una domanda: chi fu testimone del Natale? Maria! È lei all'origine del racconto di Betlemme e a lei, in ultima istanza, fa riferimento tutta l'impostazione del racconto. Ricordiamo questo particolare per sentire… la voce della Madre, che racconta ai figli ciò che ella ha visto e vissuto.</p>
+<p>L'evangelista Luca sembra che dipinga un quadro. C'è, prima di tutto, uno sfondo lontano: è l'ordine dell'imperatore Cesare Augusto che determina una particolare situazione: "Anche Giuseppe, che era della casa e della famiglia di Davide, dalla città di Nazareth e dalla Galilea salì in Giudea alla città di Davide, chiamata Betlemme, per farsi registrare insieme con Maria sua sposa, che era incinta" <i>(Lc 2,4-5)</i>.</p>
+<p>Il particolare decisivo di "Maria sua sposa, che era incinta" è riferito dall'evangelista quasi sottovoce, come un particolare appena percettibile. Perché Dio entra così nella storia? Qual è il potere di questo Dio? Maria certamente avrà ripassato il Magnificat per leggere l'evento nella luce di Dio e avrà ripetuto a se stessa: "Dio ha posato lo sguardo sulla piccolezza della sua serva". Anche noi costantemente dobbiamo raccogliere la salutare provocazione, che ci viene dallo stile con cui Dio entra nella nostra storia nel momento della pienezza del tempo: lo stile di Dio è inconfondibile!</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>Beato Giovanni XXIII</h3>
+<p>Già è inoltrata la notte; le stelle chiare e lucenti brillano nella fredda atmosfera; voci chiassose e discordi giungono al mio orecchio, dalla città: sono i gaudenti del mondo che ricordano coi bagordi la povertà del Salvatore; [...] ed io veglio ancora, pensando al mistero di Betlemme.</p>
+<p>Vieni, vieni Gesù, io ti attendo <i>(cfr. Ap 22,20)</i>.</p>
+<p>Maria e Giuseppe, sentendo l'ora vicina, rifiutati dai cittadini, si danno alla campagna, in cerca di ricovero. Io sono un povero pastore, non ho che una miserabile stalla, una piccola mangiatoia, alcune poche paglie <i>(Lc 2,16)</i>; offro tutto a voi, compiacetevi di accettare questo povero tugurio.</p>
+<p>Gesù, eccoti il mio cuore; l'anima mia è povera e nuda di virtù, le paglie di tante mie imperfezioni ti pungeranno, ti faranno piangere; ma, o mio Signore, che vuoi? È tutto quel poco che ho. Mi commuove la tua povertà, mi intenerisce, mi strappa le lacrime; eppure io non so qual cosa di meglio offrirti. Gesù, abbellisci l'anima mia con la tua presenza, adornala con le tue grazie, abbrucia queste paglie e cambiale in soffice giaciglio al tuo corpo santissimo.</p>
+<h2>Preghiamo</h2>
+<h3>Preghiera a Gesù Bambino!</h3>
+<p>O Gesù, a Betlemme tu hai acceso una luce, che illumina definitivamente il volto di Dio.</p>
+<p>Dio è umile! Mentre noi vogliamo essere grandi, tu, o Dio, ti fai piccolo; mentre noi vogliamo essere i primi, tu, o Dio, ti metti all'ultimo posto; mentre noi vogliamo dominare, tu, o Dio, vieni per servire; mentre noi cerchiamo gli onori e i privilegi, tu, o Dio, cerchi i piedi degli uomini, li lavi e li baci amorevolmente. Quanta differenza tra noi e te, o Signore! O Gesù mite ed umile, noi ci fermiamo sulla soglia di Betlemme, sostiamo pensosi e titubanti: la montagna del nostro orgoglio non entra nell'angusto spazio della grotta.</p>
+<p>O Gesù mite ed umile, toglici l'orgoglio dal cuore, sgonfia le nostre presunzioni, donaci la tua umiltà: scendendo dal piedistallo incontreremo te e i nostri fratelli; sarà Natale e sarà festa!</p>
+<p class="aut">Card. Angelo Comastri</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g4" class="day">
+<div class="dh"><div class="wd" data-day="19"></div><h1>19 dicembre</h1><div class="ord">QUARTO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>La povertà e l'umiltà della mangiatoia</h3>
+<p>Il racconto dell'apparizione dell'angelo raccoglie i nostri interrogativi e ci consegna la chiave di lettura in profondità del mistero del Natale.</p>
+<p>Dice l'angelo ai pastori: "Non temete, ecco vi annunzio una grande gioia, che sarà di tutto il popolo: oggi vi è nato nella città di Davide un Salvatore, che è il Cristo Signore – e, quindi, l'unico Salvatore. Questo per voi il segno: troverete un bambino avvolto in fasce che giace in una mangiatoia" <i>(Lc 2,10-12)</i>.</p>
+<p>Dove è il segno? È la povertà e l'umiltà della mangiatoia: non c'è dubbio! Perché?</p>
+<p>Ci aiutano due richiami evangelici, che sono commento autorevole nei confronti della scena del Natale.</p>
+<p>Gesù un giorno dirà: "Imparate da me, che sono mite e umile di cuore" <i>(Mt 11,28-29)</i>. I due aggettivi scelti da Gesù sono due divine perle, nelle quali si riflette il mistero di Dio: mite e umile… è Dio! Sono due aggettivi che portano il profumo della paglia di Betlemme.</p>
+<p>In un'altra occasione, Gesù dirà: "Le volpi hanno le loro tane e gli uccelli hanno i loro nidi, ma il Figlio dell'uomo non ha dove posare il capo" <i>(Lc 9,57-58)</i>. Riecheggia la scena del Natale!</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>San Giovanni Newman</h3>
+<p>O amabile Bambino Gesù, ancora una volta mi sopporterai. Prego perché io possa preparare nel mio cuore una dimora degna di te.</p>
+<p>Gesù, onnipotente Salvatore, vieni in mio aiuto!</p>
+<p>Carissimo Gesù, lavami con le lacrime che scendono dal tuo viso per i peccati da me commessi.</p>
+<p>Beneditemi, mani del mio Salvatore! Labbra del mio Gesù, apritevi per dirmi: "Ti perdono dei tuoi peccati".</p>
+<p>Possa il tuo amore restare nel mio cuore, buon Gesù! […] Rinasci in me. Benedicimi e dammi un cuore semplice, umile ed obbediente.</p>
+<h2>Preghiamo</h2>
+<h3>Francesco, portaci a Betlemme!</h3>
+<p>O Francesco, l'orgoglio spesso ci allontana da Betlemme; ma quando siamo lontani da Betlemme, siamo lontani anche da Cristo!</p>
+<p>Tu, Francesco, amavi Betlemme! Ma non amavi la povertà di Betlemme per seguire una moda, né per contestazione, né per ripicca, né per esibizione: tu amavi Betlemme, perché amavi Cristo nato a Betlemme.</p>
+<p>Tu amavi Cristo: questo è il segreto e la spiegazione delle tue scelte e della tua vita.</p>
+<p>Francesco, portaci a Betlemme, così come portasti frate Leone per le vie dell'Umbria e dell'Italia e, durante il viaggio, gli apristi la tua anima, e gli indicasti la via della perfetta e vera e piena letizia.</p>
+<p>O Francesco, oggi il denaro è diventato un idolo mostruoso: molti per il denaro uccidono senza pietà in una guerra che non ha tregua; molti per il denaro sequestrano i fratelli e talvolta anche i bambini, dimostrando una ferocia peggiore di quella del lupo di Gubbio; molti per il denaro vendono droga e distruggono giovani fiorenti e meravigliosi seminando disperazione nei genitori restati senza lacrime; molti per il denaro vendono il proprio corpo calpestando la dignità e la bellezza di una vita creata e pensata per l'altezza dell'Amore; molti per il denaro...!</p>
+<p>Invece tu hai scelto la povertà, hai amato la povertà, perché hai capito che il Bene, il sommo Bene della vita è Gesù Cristo, nato nella povertà di Betlemme per farci dono della ricchezza dello Spirito Santo, che è amore, amore vero, amore pieno, amore puro, amore che riempie di felicità.</p>
+<p>O Francesco, abbiamo tanto bisogno di ritornare a Betlemme! Abbiamo bisogno di ritrovare la pienezza della libertà, la gioia di donare, la prontezza per camminare in questo mondo verso i cieli nuovi e la terra nuova.</p>
+<p>O Francesco, davanti alla grotta di Natale non vogliamo andarci con la pelliccia o con il vestito all'ultima moda per depositare uno spicciolo di egoismo.</p>
+<p>Vogliamo mettere l'egoismo sotto i piedi e cominciare, finalmente, a non fingere di fare il Natale, ma a farlo veramente, con il cuore, insieme a te per seguire Cristo nella gioia dell'amore, nella festa dello Spirito Santo.</p>
+<p>Così sia! Così sia il nostro Natale!</p>
+<p class="aut">Card. Angelo Comastri</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g5" class="day">
+<div class="dh"><div class="wd" data-day="20"></div><h1>20 dicembre</h1><div class="ord">QUINTO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>"Non c'era posto per loro nell'albergo"</h3>
+<p>Nel racconto di Luca c'è poi un secondo piano, che emerge dallo sfondo generale: "Mentre si trovavano in quel luogo si compirono per Maria i giorni del parto e diede alla luce il suo figlio primogenito" <i>(Lc 2,6-7)</i>. Perché i giorni si compirono proprio mentre Maria era lontana dalla sua casa e dall'affetto dei suoi parenti? Cosa le garantisce, allora, questo Dio che sta per nascere dal suo grembo verginale? Che cosa "conta" davanti a lui? Perché la nascita arriva in quelle disagevoli condizioni?</p>
+<p>Infine, ecco il primo piano: "Lo avvolse in fasce – particolare incantevole: quelle fasce erano poveri stracci profumati d'amore, che Maria aveva portato da Nazaret – e lo depose in una mangiatoia, perché non c'era posto per loro nell'albergo" <i>(Lc 2,7)</i>. Lo depose 'en fatne' (= greppia, mangiatoia). Perché? Possibile che una mangiatoia destinata alle bestie sia il primo tabernacolo per il Figlio di Dio fatto uomo?</p>
+<p>Proviamo fremiti di emozione e di confusione davanti a queste parole precise dell'evangelista: "Non c'era posto per loro". Vorrei far notare che, nel racconto di san Luca, c'è una attenzione ai particolari, che è tipicamente femminile! Riemerge il racconto della protagonista, la Madre, che tutto custodiva nel suo cuore; e lo custodiva per raccontarcelo.</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>Beato Giovanni XXIII</h3>
+<p>Gesù, ti aspetto; oh, i cattivi ti rifiutano; fuori, spira un vento glaciale; ti lasciano gelare, vieni nel mio cuore; sono poverello, ma ti riscalderò più che posso; almeno, voglio che ti compiaccia del mio buon desiderio che ho di farti buona accoglienza, di volerti un gran bene, di sacrificarmi per te.</p>
+<p>Alla tua volta, tu sei ricco, e vedi i miei bisogni; tu sei fiamma di carità, e mi purificherai il cuore da tutto ciò che non è il tuo cuore santissimo; sei la santità increata, e mi ricolmerai di grazie fecondatrici di progresso vero nello spirito.</p>
+<p>Vieni, Gesù, ho tante cose da dirti!... Tante pene da confidarti! Tanti desideri, tante promesse, tante speranze. Ti voglio adorare, baciare in fronte, o piccolo Gesù, darmi a te un'altra volta, per sempre. Vieni, o Gesù, non tardare più oltre, accetta il mio invito, vieni.</p>
+<h2>Preghiamo</h2>
+<h3>Preghiera a Gesù Bambino</h3>
+<p>Mio Gesù, Figlio del Creatore del Cielo e della terra, tu in una gelida grotta hai una mangiatoia come culla, un po' di paglia come letto e poveri panni per coprirti. Gli angeli ti circondano e ti lodano, ma non sminuiscono la tua povertà.</p>
+<p>Caro Gesù, Redentore nostro, più sei povero, più ti amiamo, poiché hai abbracciato tanta miseria per meglio attirarci al tuo amore.</p>
+<p>Se fossi nato in un palazzo, se avessi avuto una culla d'oro, se fossi stato servito dai più grandi principi della terra, ispireresti agli uomini maggior rispetto, ma meno amore; invece questa grotta dove giaci, questi rozzi panni che ti coprono, la paglia su cui riposi, la mangiatoia che ti serve da culla: oh, tutto ciò attira i nostri cuori ad amarti!</p>
+<p>Ti dirò come san Bernardo: "Più tu diventi povero per me, più sei caro all'anima mia!". Poiché se ti sei ridotto così, lo hai fatto per arricchirci dei tuoi beni, cioè della tua grazia e della tua gloria.</p>
+<p>O Gesù, la tua povertà ha indotto tanti santi ad abbandonare tutto: ricchezze, onori, corone, per vivere poveri con te povero.</p>
+<p>O mio Salvatore, stacca anche me dai beni terreni, affinché divenga degno del tuo santo amore e di possedere te, Bene infinito.</p>
+<p>Ti dirò dunque come sant'Ignazio di Loyola: "Dammi il tuo amore e sarò ricco abbastanza; non cerco altro, tu solo mi basti, o mio Gesù, mia vita, mio tutto! Madre cara, Maria, ottienimi la grazia di amare Gesù e di essere sempre da lui amato".</p>
+<p><b>Amen.</b></p>
+<p class="aut">Sant'Alfonso Maria de Liguori</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g6" class="day">
+<div class="dh"><div class="wd" data-day="21"></div><h1>21 dicembre</h1><div class="ord">SESTO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>Il volto di Dio nel mistero di Betlemme</h3>
+<p>Quale volto di Dio ci svela Gesù attraverso la povertà di Betlemme? Noi sappiamo che il punto più alto di sintesi, nella mirabile sinfonia della rivelazione, ce lo offre l'evangelista Giovanni quando, per due volte, nella sua prima Lettera dice: Dio è amore <i>(cfr. 1Gv 4,8.16)</i>.</p>
+<p>Proviamo a partire da questa vetta e, con nostro grande stupore, ci accorgiamo che la povertà di Betlemme fa parte del mistero di Dio-amore. Ecco alcuni passaggi evangelicamente logici:</p>
+<p>Dio è amore infinito: è affermato dalla Scrittura. Ma l'amore è dono: anche questo è affermato dalla Scrittura.</p>
+<p>Allora Dio è dono infinito!</p>
+<p>Il mistero di Dio, infatti, è un infinito non-possedersi: il Padre si dona al Figlio e il Figlio si dona al Padre nell'abbraccio eterno dello Spirito, che è la persona-dono. In Dio esiste una sola azione: l'azione del donare!</p>
+<p>Ma chi dona, non possiede: proprio perché dona! E chi non possiede, è povero: infatti chi dona tutto, non ha nulla!</p>
+<p>Allora Dio, che è dono infinito di sé, è anche l'infinitamente povero.</p>
+<p>Il Natale è manifestazione di questo divino mistero, che avrà il suo meriggio sulla croce: nel dono totale di sé, nel dono fino al segno estremo.</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>Servo di Dio Paolo VI</h3>
+<p>Natale è vicino, e Natale è pace.</p>
+<p>Vuol dire pace con Dio, col quale Cristo ci ha riconciliati, e vuol dire pace interiore, dentro noi stessi, nelle coscienze, nei cuori: l'abbiamo noi questa pace?</p>
+<p>Vuol dire pace nelle famiglie. Non è il Natale la festa dell'intimità domestica?</p>
+<p>Vuol dire pace sociale. Non siamo tutti fratelli?</p>
+<p>Vuol dire ancora: pace fra le nazioni, della quale abbiamo ancora, dopo le ultime guerre, l'alto e ansioso ideale, ma lo andiamo tradendo e perdendo, con nuove interminabili guerre locali, con la gara ad armamenti sempre più costosi e formidabili, con l'insorgenza delle ideologie irriducibilmente avversarie, dei razzismi esclusivisti ed egoisti e con il facile ricorso alla oppressione e alla violenza.</p>
+<h2>Preghiamo</h2>
+<h3>Sotto il tuo sguardo</h3>
+<p>O Dio grande e buono, Dio onnipotente ed eterno, che per noi ti sei fatto Bambino, e ci allieti con l'annuale festività del Natale, purifica la nostra vita mediante i sacramenti, i celesti misteri; edifica in noi il regno del tuo santo amore e della pace tua soavissima; dirigi le nostre volontà al bene e le nostre azioni secondo il tuo beneplacito!</p>
+<p>Fa', o Signore, che camminiamo sempre per il retto cammino, sotto il tuo sguardo: sempre ai piedi della tua Chiesa, in umiltà grande, in semplicità ed esultanza.</p>
+<p>O Gesù dolce, Gesù amore!</p>
+<p>Noi ti vogliamo amare e servire in carità grande e santa letizia, sempre contenti per la beata speranza, amando e vivendo delle cose umili e povere, come, o Gesù, ci hai insegnato con la tua nascita, la tua vita e la tua morte.</p>
+<p>Far del bene sempre e del bene a tutti, o Gesù, benedicendo sempre e non maledicendo mai.</p>
+<p>Inebriati dalle celesti delizie del tuo santo Natale, null'altro ti domandiamo, o Gesù, che di amarti! Di amarti! Di amarti! E che la pace si diffonda consolatrice su tutta quanta la terra.</p>
+<p class="aut">San Luigi Orione</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g7" class="day">
+<div class="dh"><div class="wd" data-day="22"></div><h1>22 dicembre</h1><div class="ord">SETTIMO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>Lo stupore di Maria</h3>
+<p>Gli occhi di Maria dovevano brillare di stupore: con la nascita di Gesù, infatti, Maria si trova a convivere quotidianamente con il Mistero, con la Presenza, con la Pienezza del Tempo, con l'Avvenimento che dà senso a tutti gli avvenimenti della storia.</p>
+<p>Jean Paul Sartre, filosofo francese notoriamente ateo, durante la seconda guerra mondiale, mentre si trovava in un campo di concentramento, ha avuto un momento di autentica ispirazione e ha dato voce allo stupore del cuore di Maria.</p>
+<p>Sollecitato da alcuni sacerdoti prigionieri nel lager, il "filosofo della nausea" è stato capace di scrivere così: "Ciò che bisognerebbe dipingere sul viso di Maria è uno stupore ansioso che non è apparso che una volta su un viso umano. Poiché il Cristo è il suo bambino, la carne della sua carne e il frutto del suo ventre. L'ha portato nove mesi e gli darà il seno, e il suo latte diventerà il sangue di Dio. E in certi momenti, la tentazione è così forte che dimentica che è Dio. Lo stringe tra le sue braccia e dice: piccolo mio! Ma in altri momenti, rimane interdetta e pensa: Dio è là! E si sente presa da un orrore religioso per questo Dio muto, per questo bambino terrificante. Poiché tutte le madri sono così attratte a momenti davanti a questo frammento ribelle della loro carne che è il loro bambino e si sentono in esilio davanti a questa nuova vita che è stata fatta con la loro vita e che popolano di pensieri estranei. Ma nessun bambino è stato più crudelmente e più rapidamente strappato a sua madre poiché egli è Dio ed è oltre tutto ciò che lei può immaginare. Ed è una dura prova per una madre aver vergogna di sé e della sua condizione umana davanti a suo figlio. Ma penso che ci sono anche altri momenti, rapidi e difficili, in cui sente nello stesso tempo che il Cristo è suo figlio, il suo piccolo, e che è Dio. Lo guarda e pensa: Questo Dio è mio figlio. Questa carne divina è la mia carne. È fatta di me, ha i miei occhi e questa forma della sua bocca è la forma della mia. Mi rassomiglia. È Dio e mi assomiglia. E nessuna donna ha avuto dalla sorte il suo Dio per lei sola. Un Dio piccolo che si può prendere nelle braccia e coprire di baci, un Dio caldo che sorride e respira, un Dio che si può toccare e che vive. Ed è in quei momenti che dipingerei Maria, se fossi pittore, e cercherei di rendere l'espressione di tenera audacia e di timidezza con cui protende il dito per toccare la dolce piccola pelle di questo bambino-Dio di cui sente sulle ginocchia il peso tiepido e che le sorride. Questo è tutto su Gesù e sulla Vergine Maria".</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>San Pio da Pietrelcina</h3>
+<p>Una sola cosa è necessaria: essere vicini a Gesù. Voi sapete bene che nel giorno della nascita di Nostro Signore, i pastori hanno udito i canti degli spiriti celesti. Ma non dicono che la sua Vergine Madre e san Giuseppe, che erano le persone più vicine al Bambino, udirono le voci degli angeli o videro i miracoli dello splendore.</p>
+<p>Sentirono invece il Bambino piangere e videro, alla debole luce di una lanterna, gli occhi del Bambino divino pieni di lacrime, il Bambino che, sospirando, tremava per il freddo. Ora vi chiedo: non avreste preferito trovarvi nella stalla buia ad ascoltare i pianti del Bambino, piuttosto che con i pastori ad ascoltare le dolci melodie che venivano dal cielo, e ad ammirare la bellezza della luce splendente che il cielo emanava?</p>
+<h2>Preghiamo</h2>
+<h3>Povero di Betlemme</h3>
+<p>O Signore, mentre il tempo logora tutte le speranze, tu rimani l'unica speranza!</p>
+<p>Mentre si consumano i secoli e anche i millenni, tu resti perennemente giovane e conservi la freschezza di un fiore, di un'aurora, di una sorgente zampillante. Mentre le ricchezze svelano sempre di più il loro volto fragile e deludente, tu stupisci ancora e attiri con la sola, con la pura, con la totale povertà di Betlemme.</p>
+<p>Tu, povero di Betlemme, sei la risposta che noi non sentiamo; tu, povero di Betlemme, sei la ricchezza che noi non capiamo, tu, povero di Betlemme, sei la pace che drammaticamente ci manca.</p>
+<p>Signore, nato a Betlemme, la città della nostra povertà e della nostra piccolezza, noi ci accostiamo a Maria per guardarti con il suo sguardo e amarti con il suo amore ed essere finalmente felici con te, povero di Betlemme, unico capace di farci sorridere ancora! <b>Amen.</b></p>
+<p class="aut">Card. Angelo Comastri</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g8" class="day">
+<div class="dh"><div class="wd" data-day="23"></div><h1>23 dicembre</h1><div class="ord">OTTAVO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>E Giuseppe?</h3>
+<p>Ma, per aggiungere un'ultima tessera al mosaico mariano, mi sembra bello far conoscere quanto Sartre scrisse, mentre era nel lager di Treviri, riguardo allo Sposo della Vergine: "E Giuseppe? Giuseppe, non lo dipingerei. Non mostrerei che un'ombra in fondo al pagliaio e due occhi brillanti. Poiché non so cosa dire di Giuseppe e Giuseppe non sa che dire di se stesso. Adora ed è felice di adorare e si sente un po' in esilio. Credo che soffra senza confessarselo. Soffre perché vede quanto la donna che ama assomigli a Dio, quanto già sia vicina a Dio. Poiché Dio è scoppiato come una bomba nell'intimità di questa famiglia, Giuseppe e Maria sono separati per sempre da questo incendio di luce. E tutta la vita di Giuseppe, immagino, sarà per imparare ad accettare".</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>Beato Giovanni XXIII</h3>
+<p>Ahimé! È già tardi, sono stato sopraffatto dal sonno, e la penna mi scivola dalle dita.</p>
+<p>Lasciami dormire, o Gesù, mentre tua Madre e san Giuseppe ti preparano la culla. Mi sdraierò e riposerò all'aria aperta. Non appena arriverai, lo splendore della tua luce abbaglierà i miei occhi.</p>
+<p>I tuoi angeli mi sveglieranno con inni di gloria e pace, e io correrò da te con gioia, ti darò il benvenuto e ti offrirò i miei poveri doni, la mia casa, tutto il poco che ho.</p>
+<p>Ti adorerò e ti mostrerò tutto il mio amore, con gli altri pastori che si sono uniti a me e con gli angeli del cielo canteremo inni di gloria al tuo santo cuore.</p>
+<p>Vieni, ti aspetto impaziente.</p>
+<h2>Preghiamo</h2>
+<h3>Rendici veri fratelli</h3>
+<p>Gesù Bambino, che porterai la gioia nel cuore degli uomini con la tua venuta sulla terra, benedici tutti coloro che ricorrono a te con fiducia.</p>
+<p>Sii il sorriso dei bimbi innocenti, la speranza di chi è al termine della propria esistenza.</p>
+<p>Sii il conforto di tutti i sofferenti, dei carcerati, dei drogati, degli extracomunitari, dei barboni delle grandi o piccole città.</p>
+<p>Sii il conforto di tutti gli ammalati, la luce per coloro che camminano nelle tenebre del peccato e dell'errore.</p>
+<p>Dona speranza e sostegno a coloro che non vivono una vita dignitosamente.</p>
+<p>Benedici tutte le famiglie del mondo senza alcuna distinzione di razza o di religione.</p>
+<p>Soccorri la tua Chiesa che soffre e che prega, riporta la pace e l'amore nel cuore degli uomini e delle nazioni, perché tutti si sentano veri fratelli. <b>Amen.</b></p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="g9" class="day">
+<div class="dh"><div class="wd" data-day="24"></div><h1>24 dicembre</h1><div class="ord">NONO GIORNO</div></div>
+<h2>Preghiere iniziali</h2>
+<h4>Invocazione allo Spirito Santo</h4>
+<h4>Veni, Creator Spiritus</h4>
+<p class="v"><b>Vieni, o Spirito creatore,<br>visita le nostre menti,<br>riempi della tua grazia<br>i cuori che hai creato.</b></p>
+<p class="v">O dolce consolatore,<br>dono del Padre altissimo,<br>acqua viva, fuoco, amore,<br>santo crisma dell'anima.</p>
+<p class="v"><b>Dito della mano di Dio,<br>promesso dal Salvatore,<br>irradia i tuoi sette doni,<br>suscita in noi la parola.</b></p>
+<p class="v">Sii luce all'intelletto,<br>fiamma ardente nel cuore,<br>sana le nostre ferite<br>col balsamo del tuo amore.</p>
+<p class="v"><b>Difendici dal nemico,<br>reca in dono la pace,<br>la tua guida invincibile<br>ci preservi dal male.</b></p>
+<p class="v">Luce d'eterna sapienza,<br>svelaci il grande mistero<br>di Dio Padre e del Figlio<br>uniti in un solo Amore. Amen.</p>
+<p class="v"><b>Manda il tuo Spirito e sarà una nuova creazione.<br>E rinnoverai la faccia della terra.</b></p>
+<h2>Preghiamo</h2>
+<p>O Padre, che nella luce dello Spirito Santo guidi i credenti alla conoscenza piena della verità, donaci di gustare nel tuo Spirito la vera sapienza e di godere sempre del suo conforto. Per il nostro Signore Gesù Cristo, tuo Figlio, che è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli. <b>Amen.</b></p>
+<h4>Credo (Simbolo degli Apostoli)</h4>
+<p class="v">Io credo in <b>Dio, Padre</b> onnipotente,<br>creatore del cielo e della terra;<br>e in <b>Gesù Cristo</b>,<br>suo unico Figlio, nostro Signore,<br><i>(ci si inchina)</i><br>il quale fu concepito di Spirito Santo,<br>nacque da Maria Vergine,<br>patì sotto Ponzio Pilato, fu crocifisso,<br>morì e fu sepolto;<br>discese agli inferi;<br>il terzo giorno risuscitò da morte;<br>salì al cielo,<br>siede alla destra di Dio Padre onnipotente:<br>di là verrà a giudicare i vivi e i morti.<br>Credo nello <b>Spirito Santo</b>,<br>la santa Chiesa cattolica,<br>la comunione dei Santi,<br>la remissione dei peccati,<br>la Risurrezione della carne,<br>la vita eterna. <b>Amen.</b></p><h2>Meditazione</h2>
+<h3>Non c'è più posto per il Bambino di Betlemme?</h3>
+<p>Attorno al Bambino di Betlemme sono accadute cose incredibili e si ripetono fatti impressionanti.</p>
+<p>Voglio subito farvi notare alcune reazioni che, umanamente parlando, non sono spiegabili: questo Bambino nacque povero e fece spaventare i ricchi; questo Bambino nacque umile e fece allarmare i potenti; questo Bambino nacque mite e disarmato… eppure scatenò l'ira dei violenti. E questo fenomeno si ripete periodicamente. Perché? Qui c'è qualche cosa che merita di essere approfondito per non perdere il grande messaggio che sta dietro la vicenda di questo Bambino.</p>
+<p>Nel Natale dell'anno 2004 – voi certamente lo ricordate – alcune insegnanti pensarono di togliere il nome di "Gesù" da una canzone di Natale per sostituirlo con la parola "virtù": il nome di "Gesù" evidentemente dava fastidio. Altre insegnanti pensarono di sostituire la storia vera del Natale di Gesù con la favola di Cappuccetto Rosso: questo gesto è didatticamente inqualificabile, perché mette sullo stesso piano la storia e la favola!</p>
+<p>Da tempo, del resto, è in atto una subdola operazione per trasformare il Natale in una festa senza… il Bambino. Mi chiedo: perché c'è tanta paura nei confronti di questo Bambino?</p>
+<p>Eppure, proprio da questo Bambino è partita la più grande e benefica trasformazione dell'umanità, da questo Bambino è nata la civiltà dell'amore e del rispetto; mentre, ogni volta che ci si è allontanati da questo Bambino, è riemersa la barbarie del sopruso e del calpestamento della dignità umana.</p>
+<h2>Un pensiero sul Natale di…</h2>
+<h3>Santa Teresa di Lisieux</h3>
+<p>"In quella notte luminosa, che rischiara le delizie della Santa Trinità, il dolce Gesù, piccolo nato da un'ora, cambiò la notte della mia anima in torrenti di luce... In quella notte in cui egli si fece debole e sofferente per mio amore, mi rese forte e coraggiosa, mi rivestì delle sue armi, e dopo questa notte benedetta non fui più vinta in alcun combattimento, ma al contrario procedevo di vittoria in vittoria, cominciando, per così dire, 'una corsa da gigante!'...</p>
+<p>In quella notte di luce cominciò il terzo periodo della mia vita, il più bello di tutti, il più ricolmo di grazie celesti. Gesù fece in un istante il lavoro che io non avevo saputo compiere in dieci anni, accontentandosi della mia buona volontà, che non era mai venuta meno.</p>
+<p>A Betlemme, o Giuseppe, o Maria, io vi vedo respinti da tutti; non c'è chi voglia ospitare nella sua locanda dei poveri forestieri… c'è posto solo per i grandi; e la Regina del cielo deve partorire Dio in una stalla. Madre del Salvatore, quanto sei cara! E come ti vedo grande nella povertà del luogo!".</p>
+<h2>Preghiamo</h2>
+<p>Genitori benedetti del bambino Gesù, Maria e Giuseppe, con umiltà e fervore vi supplico di chiedere per me, alla culla del vostro Figlio, che io possa bramare, come sua discepola sincera e fedele, di vivere in vera umiltà, distaccata dalle creature, in disprezzo del mondo e delle sue vanità, nel ricordo costante della santa presenza di Dio, con fervore e fedeltà in tutti i miei doveri e nella pratica della carità più tenera verso ogni persona.</p>
+<p>Che io non mi vergogni mai dell'umiltà del presepio, né della povertà e semplicità di Betlemme.</p>
+<p>Che io gioisca sempre della felice sorte che ha fatto di me una figlia della vera Chiesa; che io guardi sempre, con tenera carità e con occhio compassionevole, coloro che vivono soltanto per questo mondo; e che io preghi sempre affinché tutti possano, un giorno, benedire, lodare e amare il Salvatore che viene a riscattarli.</p>
+<p class="aut">Beata Teresa di Calcutta</p><h2>Preghiere finali</h2>
+<h4>Bambino Gesù, vieni in mio aiuto</h4>
+<p><i>(Per impetrare una grazia)</i></p>
+<p>Bambino Gesù, ricorro a te e ti prego che, per intercessione della tua santa Madre, voglia assistermi in questa mia particolare circostanza <i>(chiedere umilmente la grazia)</i>.</p>
+<p>È un desiderio sincero e profondo, ma sottomesso in tutto alla sana e vera volontà di Dio.</p>
+<p>Spero con fiducia di ottenere questa grazia.</p>
+<p>Ti amo con tutto il cuore e con tutte le forze dell'anima mia.</p>
+<p>Mi pento sinceramente di tutti i miei peccati, e ti supplico, buon Gesù, di darmi la forza per vincere il male.</p>
+<p>Propongo di non offenderti mai più e mi offro disposto a soffrire anziché darti il minimo dispiacere.</p>
+<p>D'ora innanzi voglio servirti con tutta la mia fedeltà e per amor tuo, divino Bambino, amerò i miei fratelli come me stesso.</p>
+<p>Pargoletto onnipotente, Signore Gesù, di nuovo ti scongiuro, assistimi in questa circostanza particolare e donami la grazia di possederti eternamente con Maria e Giuseppe, e di adorarti con gli angeli e con i santi nella luce del cielo. <b>Amen.</b></p>
+<h4>Padre nostro, Ave Maria, Gloria al Padre</h4>
+<a class="next" href="#indice">« Torna all'indice</a>
+</section><section id="natale" class="day">
+<div class="dh"><div class="wd" data-day="25"></div><h1>25 dicembre</h1><div class="ord">RIFLESSIONE PER IL GIORNO DI NATALE</div></div>
+<h4>Buon compleanno Gesù</h4>
+<p>Mi sento emozionato, caro Gesù, nel farti gli auguri di buon compleanno. In ogni Natale tu sei il festeggiato, ma quante volte noi ci appropriamo della festa… e ti lasciamo nell'angolo di un vago ricordo: senza impegno, senza cuore e senza ospitalità sincera!</p>
+<p>Da più di duemila anni, ad ogni Natale, noi ci scambiamo gli auguri perché avvertiamo che la tua Nascita è anche la nostra nascita: la nascita della Speranza, la nascita della Vita, la nascita dell'Amore, la nascita di Dio nella grotta della nostra povertà.</p>
+<p>Però – quanto mi dispiace doverlo riconoscere! – il tuo Natale è minacciato da un falso natale, che prepotentemente ci invade e ci insidia e ci narcotizza fino al punto da non vedere più e non sentire più il richiamo del vero Natale: il tuo Natale, il Natale di cui abbiamo bisogno! Quante luci riempiono le vie e le vetrine nel periodo natalizio! Ma la gente sa che la Luce sei tu? E se interiormente gli uomini restano al buio, a che serve addobbare la notte con variopinte luminarie? Non è una beffa, o Gesù? Non è un tradimento del Natale?</p>
+<p>Queste domande, caro Gesù, si affollano nel mio cuore e diventano un invito forte alla conversione.</p>
+<p>E noi cristiani mandiamo luce con la nostra vita? E le famiglie e le parrocchie rassomigliano veramente a Betlemme? Si vede la stella cometa nei nostri occhi pieni di bontà?</p>
+<p>Dalle case e dai luoghi di divertimento, in questi giorni escono musiche che vorrebbero essere invito alla gioia. Ma di quale gioia si tratta?</p>
+<p>Gli uomini hanno scambiato il piacere con la gioia: quale mistificazione! Il piacere è il solletico della carne e, pertanto, sparisce subito e va continuamente e insaziabilmente ripetuto; la gioia, invece, è il fremito dell'anima che giunge a Betlemme e vede Dio e resta affascinata e coinvolta nella Festa dell'Amore puro.</p>
+<p>Sarà questa la nostra gioia? Sarà questo il nostro Natale? Gesù, come vorrei che fosse così!</p>
+<p>Ma c'è un altro pensiero che mi turba e mi fa sentire tanto distante il nostro natale dal tuo Natale. A Natale, o Gesù, tu non hai fatto il cenone e non hai prenotato una stanza in un lussuoso albergo di una rinomata stazione sciistica: tu sei nato povero, tu hai scelto l'umiltà di una grotta e le braccia di Maria ("la poverella" amava chiamarla Francesco d'Assisi, un grande esperto del Natale vero!). Come sarebbe bello se a Natale, invece di riempire le case di cose inutili, le svuotassimo per condividere con chi non ha, per fare l'esperienza meravigliosa del dono, per vivere il Natale insieme a te, o Gesù! Questo sarebbe il vero regalo natalizio!</p>
+<p>A questo punto io ti auguro ancora con tutto il cuore: buon compleanno, Gesù! Ma ho paura che la tua Festa non sia la nostra festa. Cambiaci il cuore, o Gesù, affinché noi diventiamo Betlemme e gustiamo la gioia del tuo Natale con Maria, con Giuseppe, con i pastori, con Francesco d'Assisi, con Francesco Saverio, con Vincenzo de' Paoli, con Teresa di Lisieux, con Carlo de Foucauld, con papa Giovanni, con Madre Teresa di Calcutta e con tante tante anime che, con il cuore, hanno preso domicilio a Betlemme.</p>
+<p>Buon Natale a tutti…, ma ora sapete di quale Natale intendo parlare.</p>
+<p class="aut">Card. Angelo Comastri</p>
+<h4>Aprite le porte al Salvatore</h4>
+<p>Vorrei che ognuno di noi avesse quattro chiavi.</p>
+<p>Una chiave per la porta che dà sul retro: il Signore viene, dove e come noi non lo sappiamo. Viene in coloro che non hanno il coraggio di accostarsi alla grande porta maestra. Una chiave per la porta che dà verso l'interno: il Signore ci è più intimo del più profondo dell'anima nostra. Da lì entra nella casa della nostra vita.</p>
+<p>Una chiave per la porta di comunicazione che è stata murata, ricoperta dall'intonaco, quella che dà su ciò che ci sta accanto: in coloro che ci sono più prossimi, che sono anche coloro che ci sono più estranei, il Signore bussa alla nostra porta. Una chiave per la porta principale, il portale: su quella porta Gesù, Maria e Giuseppe furono respinti. Non esitiamo a lasciarlo entrare nella nostra casa, nella nostra vita, nel nostro mondo! Sapremo essere, oggi, la sua Betlemme?</p>
+<p class="aut">Klaus Hemmerle (1929-1994), Vescovo di Aquisgrana</p>
+<a class="next" href="#indice">« Torna all'indice</a></section><section id="enatale" class="day">
+<div class="dh"><h1>È Natale</h1></div>
+<p class="v">È Natale ogni volta<br>che sorridi a un fratello<br>e gli tendi la mano.</p>
+<p class="v">È Natale ogni volta<br>che rimani in silenzio<br>per ascoltare l'altro.</p>
+<p class="v">È Natale ogni volta<br>che non accetti quei principi<br>che relegano gli oppressi<br>ai margini della società.</p>
+<p class="v">È Natale ogni volta<br>che speri con quelli che disperano<br>nella povertà fisica e spirituale.</p>
+<p class="v">È Natale ogni volta<br>che riconosci con umiltà<br>i tuoi limiti e la tua debolezza.</p>
+<p class="v">È Natale ogni volta<br>che permetti al Signore<br>di rinascere per donarlo agli altri.</p><p class="aut">Beata Teresa di Calcutta</p>
+<a class="next" href="#indice">« Torna all'indice</a></section>
+</main>
+<script>
+var WD=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+var inp=document.getElementById('anno');
+function defYear(){var d=new Date();return d.getMonth()==0&&d.getDate()<7?d.getFullYear()-1:d.getFullYear();}
+try{localStorage.removeItem('novena-anno');}catch(e){}
+var y=defYear();
+function setYear(v){
+  v=parseInt(v,10); if(!(v>=1900&&v<=2999)) return; y=v; inp.value=v;
+  document.querySelectorAll('.wd').forEach(function(el){
+    el.textContent=WD[new Date(y,11,parseInt(el.dataset.day,10)).getDay()];});
+  document.getElementById('ybar').textContent='Novena '+y;
+}
+inp.addEventListener('input',function(){setYear(inp.value);});
+inp.addEventListener('change',function(){inp.value=y;});
+inp.addEventListener('blur',function(){inp.value=y;});
+document.getElementById('ym').onclick=function(){setYear(y-1);};
+document.getElementById('yp').onclick=function(){setYear(y+1);};
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+function cur(){
+  var el=document.getElementById(location.hash.slice(1));
+  return el&&el.tagName=='SECTION'?el.id:'indice';
+}
+var pos={};
+function render(id,top){
+  var c=document.querySelector('section.on'); if(c) pos[c.id]=window.scrollY;
+  document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id==id);});
+  document.getElementById('back').style.visibility = id=='indice' ? 'hidden' : 'visible';
+  window.scrollTo(0,top||0);
+}
+function saveScroll(){
+  history.replaceState(Object.assign({},history.state,{s:window.scrollY}),'');
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var el=document.getElementById(a.getAttribute('href').slice(1));
+  if(!el||el.tagName!='SECTION') return;
+  e.preventDefault(); saveScroll();
+  if(el.id=='indice'){
+    if(history.state&&history.state.fromIndex){history.back();return;}
+    history.replaceState({s:0},'','#indice'); render('indice',0); return;
+  }
+  var top=pos[el.id]||0;
+  history.pushState({fromIndex:cur()=='indice',s:top},'','#'+el.id); render(el.id,top);
+});
+window.addEventListener('popstate',function(e){render(cur(),e.state&&e.state.s);});
+window.addEventListener('pagehide',saveScroll);
+function show(){render(cur(),history.state&&history.state.s);}
+setYear(y); show();
+</script>
+</body></html>

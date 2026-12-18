@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Santa Brigida con il testo dell'utente
+- Fatto: sostituite preghiera iniziale e sette orazioni con il testo fornito dall'utente; "Padre nostro, Ave Maria" ora si apre con un tocco e mostra le preghiere (anche in San Gregorio), al posto dei link a un sito esterno.
+
 ## 18/12/2026 - Tappa 2: impostazioni, animazioni, Rosario
 - Fatto: colori a variabili con tema scuro; testo regolabile a passi del 10% (prima tornava a 95/105 invece di 100); icona ingranaggio per le impostazioni; riordino dei capitoli con frecce e "Ripristina ordine"; animazioni di entrata delle pagine; capitolo Santo Rosario (riflessioni e preghiere scritte per il libro, citazioni brevi dai Vangeli).
 - Aperto: l'utente deve rileggere le riflessioni del Rosario.

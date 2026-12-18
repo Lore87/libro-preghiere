@@ -32,6 +32,12 @@ class TestLibro(unittest.TestCase):
             for frase in ("Nel nome del Padre", "Vieni, Spirito Santo,", "Vieni, o Spirito creatore", "Io credo in"):
                 self.assertIn(frase, testo, "g%d: manca '%s'" % (i, frase))
 
+    def test_santa_brigida_sette_orazioni(self):
+        testo = self.sez["brigida"][1]
+        self.assertEqual(testo.count('class="pg"'), 7)
+        self.assertIn("unendomi all'Amore", testo)
+        self.assertIn("anime purganti", testo)
+
     def test_rosario_venti_misteri(self):
         for serie in ("gaudiosi", "luminosi", "dolorosi", "gloriosi"):
             testo = self.sez[serie][1]

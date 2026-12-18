@@ -139,6 +139,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
 <a class="mini" href="#promemoria" id="vai-promemoria">Promemoria e notifiche ›</a>
+<div class="riga"><span id="ver">Versione 8</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1232,6 +1233,22 @@ ris.addEventListener('click',function(e){
 setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
+// Versione (va cambiata insieme a VERSIONE in sw.js): nelle impostazioni si vede quella della
+// pagina e quella della parte che gestisce notifiche e offline; devono essere uguali
+var VERSIONE='8';
+document.getElementById('ver').textContent='Versione '+VERSIONE;
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0){
+  navigator.serviceWorker.addEventListener('message',function(e){
+    if(e.data&&e.data.versione) document.getElementById('ver').textContent='Versione '+VERSIONE+' · notifiche '+e.data.versione;
+  });
+  navigator.serviceWorker.ready.then(function(r){if(r.active) r.active.postMessage('versione');});
+}
+document.getElementById('aggiorna').onclick=function(){
+  this.textContent='Aggiorno…';
+  var fatto=function(){location.reload();};
+  if(!('serviceWorker' in navigator)) return fatto();
+  navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).then(fatto,fatto);
+};
 // ---- Promemoria: impostazioni, attivazione notifiche e pulsanti "Fatto per oggi" ----
 // Impostazioni e stato di oggi stanno nella cache 'libro-dati', letta anche da sw.js
 var VAPID='BLsRHhez96T-fPeFVTisH9uDDxt0BP5TZXNRY5RpIkBuAZqcYX3J0FaJJMtR4hZGwaZstHMhmeexsxJHUGnZysU';
@@ -1241,7 +1258,7 @@ var PM=[['novena','Novena di Natale (avviso il 15, poi dal 16 al 25 dicembre)',1
 var PM_SEZ={brigida:'brigida',gregorio:'gregorio',giuseppe:'giuseppe',natale:'novena',
   gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario'};
 for(var gi=1;gi<=9;gi++) PM_SEZ['g'+gi]='novena';
-var pmOk='serviceWorker' in navigator&&'PushManager' in window&&'caches' in window&&location.protocol=='https:';
+var pmOk='serviceWorker' in navigator&&'PushManager' in window&&'caches' in window&&window.isSecureContext&&location.protocol.indexOf('http')==0;
 function pmGiorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function pmLeggi(){
   return caches.open('libro-dati').then(function(c){return c.match('./promemoria-dati');})

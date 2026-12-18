@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Versione visibile e aggiornamenti immediati
+- Fatto: numero di versione nelle impostazioni (pagina e service worker, devono coincidere) e pulsante "Aggiorna ora"; la pagina si prende dal sito quando c'è internet (prima si vedeva la versione nuova solo alla seconda apertura, e Chrome poteva dare copie vecchie); "Posticipa…" riapre l'app se non si riesce a riportarla in primo piano. Provato su server locale: finestra di posticipo e salvataggio funzionano.
+
 ## 18/12/2026 - Posticipa apre la scelta nell'app
 - Fatto: "Posticipa…" apre l'app con la finestra di scelta (Android chiude la tendina a ogni pulsante, quindi la notifica di scelta restava nascosta); conferma "Te lo ricordo verso le HH:MM".
 

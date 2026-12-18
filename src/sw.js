@@ -1,9 +1,13 @@
-// Fa funzionare l'app anche senza internet: risponde subito con la copia salvata
-// e intanto scarica la versione nuova, che si vedrà alla prossima apertura.
-var CACHE='libro-v3';
+// Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
+// internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
+// VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
+var VERSIONE='8';
+var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILE);}));
+  // cache 'reload': non usare copie vecchie rimaste nella memoria di Chrome
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return c.addAll(FILE.map(function(f){return new Request(f,{cache:'reload'});}));}));
   self.skipWaiting();
 });
 self.addEventListener('activate',function(e){
@@ -15,11 +19,12 @@ self.addEventListener('fetch',function(e){
   if(e.request.method!='GET') return;
   e.respondWith(caches.open(CACHE).then(function(c){
     return c.match(e.request,{ignoreSearch:true}).then(function(salvata){
-      var nuova=fetch(e.request).then(function(r){
-        if(r.ok) c.put(e.request,r.clone());
+      var nuova=fetch(e.request.url,{cache:'no-cache'}).then(function(r){
+        if(r.ok) c.put(e.request.mode=='navigate'?'./':e.request,r.clone());
         return r;
       }).catch(function(){return salvata;});
-      return salvata||nuova;
+      // la pagina: prima il sito; icone e altri file: subito la copia salvata
+      return e.request.mode=='navigate'?nuova:(salvata||nuova);
     });
   }));
 });
@@ -102,7 +107,10 @@ self.addEventListener('push',function(e){
   }
   e.waitUntil(controlla(true));
 });
-self.addEventListener('message',function(e){if(e.data=='controlla') e.waitUntil(controlla(false));});
+self.addEventListener('message',function(e){
+  if(e.data=='controlla') e.waitUntil(controlla(false));
+  if(e.data=='versione') e.source.postMessage({versione:VERSIONE});
+});
 self.addEventListener('notificationclick',function(e){
   var n=e.notification, id=n.data&&n.data.id;
   if(!id){n.close();return;}
@@ -121,9 +129,12 @@ self.addEventListener('notificationclick',function(e){
   // La notifica resta finché non si preme Completato o si sceglie il posticipo.
   var scegli=e.action=='scegli'||n.data.scegli;
   var msg=scegli?{posticipa:id}:{apri:n.data.url};
+  var url=scegli?'./?posticipa='+id:'./'+n.data.url;
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cl){
-    if(cl.length) return cl[0].focus().then(function(c){c.postMessage(msg);});
-    return self.clients.openWindow(scegli?'./?posticipa='+id:'./'+n.data.url);
+    if(!cl.length) return self.clients.openWindow(url);
+    // se Android non lascia riportare davanti l'app aperta in sottofondo, la riapre
+    cl[0].postMessage(msg);
+    return cl[0].focus().catch(function(){return self.clients.openWindow(url);});
   }));
 });
 // se la notifica viene tolta col dito senza scegliere, ritorna (senza suono)

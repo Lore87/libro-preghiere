@@ -91,6 +91,13 @@ class TestLibro(unittest.TestCase):
         for link in re.findall(r'<link[^>]*>', self.html):
             self.assertRegex(link, r'rel="(manifest|apple-touch-icon)"')
 
+    def test_versione_uguale_in_pagina_e_sw(self):
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        v_pagina = re.search(r"var VERSIONE='([^']+)'", self.html).group(1)
+        v_sw = re.search(r"var VERSIONE='([^']+)'", sw).group(1)
+        self.assertEqual(v_pagina, v_sw)
+        self.assertIn("Versione %s<" % v_pagina, self.html)
+
     def test_nascosto_vince_sugli_stili(self):
         # senza questa regola .te{display:block} mostrerebbe elementi con l'attributo hidden
         self.assertIn("[hidden]{display:none!important}", self.html)

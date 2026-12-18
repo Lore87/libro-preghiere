@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Novena: ogni giorno si completa a parte (versione 10)
+- Fatto: il pulsante in fondo a ogni giorno della novena segna solo quel giorno (salvato per anno, `2026-g3`, in `d.novena` dei dati promemoria) e si può annullare; se il giorno di oggi è completato la notifica non arriva. Nell'elenco dei giorni: ✓ verde se fatto, ✗ rosso se passato e saltato (solo nella novena in corso). Il pulsante dei giorni c'è anche senza promemoria attivo.
+
 ## 18/12/2026 - Versione visibile e aggiornamenti immediati
 - Fatto: numero di versione nelle impostazioni (pagina e service worker, devono coincidere) e pulsante "Aggiorna ora"; la pagina si prende dal sito quando c'è internet (prima si vedeva la versione nuova solo alla seconda apertura, e Chrome poteva dare copie vecchie); "Posticipa…" riapre l'app se non si riesce a riportarla in primo piano. Provato su server locale: finestra di posticipo e salvataggio funzionano.
 

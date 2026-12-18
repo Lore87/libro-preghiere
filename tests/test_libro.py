@@ -113,6 +113,16 @@ class TestLibro(unittest.TestCase):
         self.assertIn("n!=CACHE&&n!=DATI", sw)
         self.assertNotIn("VAPID_PRIVATE", self.html + sw)
 
+    def test_novena_giorni_completati_uno_per_uno(self):
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        # ogni giorno si segna a parte ('2026-g3'), e il giorno completato non manda la notifica
+        self.assertIn("d.novena[y+'-'+g]", self.html)
+        self.assertIn("b.dataset.giorno=sid", self.html)
+        self.assertIn("p.sez&&d.novena[ora.getFullYear()+'-'+p.sez]", sw)
+        # nell'elenco dei giorni: verde se fatto, rosso se saltato
+        self.assertIn('class="segno si"', self.html)
+        self.assertIn('class="segno no"', self.html)
+
     def test_invio_senza_chiave_non_fallisce(self):
         import importlib.util, io, contextlib, os
         spec = importlib.util.spec_from_file_location("invia", LIBRO.parent.parent / "tools" / "invia_promemoria.py")

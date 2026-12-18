@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='9';
+var VERSIONE='10';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -41,7 +41,8 @@ var PROMEMORIA={
   novena:{titolo:'Novena di Natale',oggi:function(d){
     var g=d.getDate(); if(d.getMonth()!=11||g<15||g>25) return null;
     if(g==15) return {corpo:'Domani inizia la Novena di Natale',url:'#novena'};
-    return g==25?{corpo:'Oggi è Natale',url:'#natale'}:{corpo:'Giorno '+(g-15)+' · '+g+' dicembre',url:'#g'+(g-15)};}},
+    // sez: la pagina del giorno, che si segna come completata da sola ('2026-g3' in d.novena)
+    return g==25?{corpo:'Oggi è Natale',url:'#natale',sez:'natale'}:{corpo:'Giorno '+(g-15)+' · '+g+' dicembre',url:'#g'+(g-15),sez:'g'+(g-15)};}},
   brigida:{titolo:'Preghiere di Santa Brigida',oggi:function(){return {corpo:'Le sette orazioni di oggi',url:'#brigida'};}},
   gregorio:{titolo:'Orazione di San Gregorio Papa',oggi:function(){return {corpo:"L'orazione di oggi per le anime del Purgatorio",url:'#gregorio'};}},
   giuseppe:{titolo:'Rosario di San Giuseppe',oggi:function(d){
@@ -52,7 +53,7 @@ function leggi(){
   return caches.open(DATI).then(function(c){return c.match(CHIAVE);})
     .then(function(r){return r?r.json():{};})
     .then(function(d){
-      d.conf=d.conf||{};
+      d.conf=d.conf||{}; d.novena=d.novena||{};
       if(!d.stato||d.stato.data!=giorno(new Date())) d.stato={data:giorno(new Date()),fatti:{},posticipa:{}};
       return d;
     });
@@ -69,6 +70,7 @@ function daMostrare(d,ora){
     if(!c||!c.on||!p||ora.getHours()<c.ora) return;
     // 15 minuti di margine: il segnale arriva una volta l'ora, non al minuto esatto
     if(d.stato.fatti[id]||(d.stato.posticipa[id]||0)-15*60000>ora.getTime()) return;
+    if(p.sez&&d.novena[ora.getFullYear()+'-'+p.sez]) return;
     r[id]=p;
   });
   return r;
@@ -79,7 +81,7 @@ function mostra(id,p,silenzioso){
     return self.registration.showNotification(PROMEMORIA[id].titolo,{
       body:p.corpo, tag:id, icon:'icona-192.png', requireInteraction:true, silent:!!silenzioso,
       actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
-      data:{id:id,url:p.url}});
+      data:{id:id,url:p.url,sez:p.sez}});
   });
 }
 function controlla(daPush){
@@ -118,7 +120,8 @@ self.addEventListener('notificationclick',function(e){
   if(e.action=='fatto'||e.action=='p1'||e.action=='p3'||e.action=='posticipa'){
     n.close();
     e.waitUntil(leggi().then(function(d){
-      if(e.action=='fatto') d.stato.fatti[id]=true;
+      if(e.action=='fatto'&&n.data.sez) d.novena[new Date().getFullYear()+'-'+n.data.sez]=true;
+      else if(e.action=='fatto') d.stato.fatti[id]=true;
       else d.stato.posticipa[id]=Date.now()+(e.action=='p3'?3:1)*ORA;
       return scrivi(d);
     }));

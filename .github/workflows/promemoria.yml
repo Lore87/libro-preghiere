@@ -1,0 +1,29 @@
+# Ogni ora (dalle 6 alle 22 in Italia) manda il segnale dei promemoria ai telefoni iscritti.
+# GitHub può ritardare di qualche minuto: l'orario dei promemoria è indicativo.
+name: Promemoria
+
+on:
+  schedule:
+    - cron: '0 5-21 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  segnale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install "pywebpush>=2,<3"
+      - name: Invia il segnale
+        run: python tools/invia_promemoria.py
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      # GitHub sospende i workflow a orario dopo 60 giorni senza modifiche al repository
+      - name: Tieni attivo il promemoria
+        run: gh workflow enable promemoria.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

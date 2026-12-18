@@ -9,6 +9,12 @@ Le scelte importanti e il loro perché, la più recente in alto. Fra qualche mes
 - Perché: ...
 -->
 
+## 18/12/2026 - Promemoria con segnale orario da GitHub Actions
+- Scelta: GitHub Actions manda ogni ora un web push vuoto; il service worker sul telefono decide cosa mostrare (impostazioni e stato nella cache 'libro-dati'). Notifiche con "Completato" e "Posticipa 1 ora"; se tolte col dito ricompaiono.
+- Alternative valutate: app Android vera con sveglie del telefono (orario esatto, offline, notifica fissa) ma da installare come apk; promemoria di Google Tasks/Calendar.
+- Perché: all'utente va bene un orario indicativo e vuole restare con l'app attuale. Le pagine web non possono programmare notifiche all'ora del telefono.
+- Nota: le iscrizioni dei telefoni stanno nel repository pubblico; senza la chiave privata (segreta) nessuno può inviare notifiche.
+
 ## 18/12/2026 - Pubblicazione su GitHub Pages, repository pubblico
 - Scelta: repository pubblico Lore87/libro-preghiere, sito pubblicato da GitHub Actions; app installabile (manifest + service worker) con funzionamento offline.
 - Alternative valutate: repository privato con GitHub Pro (a pagamento); privato + Netlify.

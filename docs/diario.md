@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Promemoria
+- Fatto: pagina Promemoria (attivazione notifiche, scelta di cosa ricordare e a che ora), pulsante "Fatto per oggi" in fondo alle preghiere, logica nel service worker (avviso novena il 15 dicembre, giorni 16-25, rosario, Brigida, Gregorio, primo mercoledì per San Giuseppe), workflow orario e script di invio.
+- Aperto: l'utente deve mettere la chiave VAPID_PRIVATE_KEY nei segreti di GitHub e mandare il codice del telefono da aggiungere a promemoria/iscrizioni.json.
+
 ## 18/12/2026 - Online come app
 - Fatto: icone, manifest, service worker (offline + aggiornamento automatico), workflow di pubblicazione; creato il repository pubblico su GitHub, attivato Pages, sito online e verificato.
 - Aperto: installazione da provare sul telefono dell'utente.

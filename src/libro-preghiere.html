@@ -68,6 +68,16 @@ p.aut{text-align:right;font-style:italic;color:var(--grey);font-size:.84em}
 .nota a{color:var(--red)}
 .pn{color:var(--red);font-style:italic;margin:4px 0 16px}
 .cerca{margin:0}
+a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:start}
+.avviso{background:var(--soft);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;text-align:left}
+.grande,.fatto{display:block;width:100%;margin:12px 0;padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--red);color:var(--bg);font-family:inherit;font-size:17px;font-weight:bold}
+.fatto{margin:30px 0 0}
+.fatto:disabled{background:var(--soft);color:var(--grey);border-color:var(--line)}
+#pm-codice{width:100%;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--fg);margin:6px 0}
+.pmriga{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pmriga label{flex:1;display:flex;align-items:center;gap:10px}
+.pmriga input{width:22px;height:22px;accent-color:var(--red)}
+.pmriga select{font-family:inherit;font-size:16px;padding:6px;border:1px solid var(--gold);border-radius:9px;background:var(--field);color:var(--red)}
 .cercapan{max-height:calc(100vh - 70px);overflow-y:auto;gap:4px}
 .cerca input{width:100%;height:48px;font-size:17px;font-family:inherit;padding:0 14px;border:1px solid var(--gold);border-radius:12px;background:var(--field);color:var(--fg)}
 .cerca input::placeholder{color:var(--grey);font-style:italic}
@@ -119,6 +129,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Testo</span><div class="seg"><button type="button" id="fm" aria-label="Testo più piccolo">A−</button><output id="fv">100%</output><button type="button" id="fp" aria-label="Testo più grande">A+</button></div></div>
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
+<a class="mini" href="#promemoria" id="vai-promemoria">Promemoria e notifiche ›</a>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -956,6 +967,24 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <h2 id="protezione">Sotto la tua protezione</h2>
 <p>Sotto la tua protezione cerchiamo rifugio, santa Madre di Dio: non disprezzare le suppliche di noi che siamo nella prova, ma liberaci da ogni pericolo, o Vergine gloriosa e benedetta.</p>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
+<section id="promemoria" data-up="indice">
+<div class="dh"><h1>Promemoria</h1></div>
+<p class="nota">Ogni ora il libro controlla se c'è una preghiera da ricordarti. La notifica resta finché non premi «Completato» o «Posticipa 1 ora»; toccandola si apre la preghiera.</p>
+<p class="avviso" id="pm-no" hidden>I promemoria funzionano solo nell'app installata dal sito <b>lore87.github.io/libro-preghiere</b>, non aprendo il file dal telefono.</p>
+<div id="pm-si" hidden>
+<h2>1. Notifiche</h2>
+<p id="pm-stato">Le notifiche non sono ancora attive.</p>
+<button type="button" class="grande" id="pm-attiva">Attiva le notifiche</button>
+<div id="pm-codice-box" hidden>
+<p>Questo è il codice del tuo telefono: va aggiunto al libro una volta sola (mandalo a chi lo gestisce) per ricevere i promemoria.</p>
+<textarea id="pm-codice" readonly rows="4" aria-label="Codice del telefono"></textarea>
+<button type="button" class="mini" id="pm-copia">Copia codice</button>
+</div>
+<h2>2. Cosa ricordare</h2>
+<div id="pm-lista"></div>
+<button type="button" class="mini" id="pm-prova">Prova una notifica</button>
+</div>
+<div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
 </main>
 <script>
 var WD=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
@@ -1155,7 +1184,7 @@ var qIn=document.getElementById('cerca'), ris=document.getElementById('risultati
 function norm(s){return s.split('').map(function(c){return c.normalize('NFD').charAt(0).toLowerCase();}).join('');}
 function indicizza(){
   voci=[];
-  document.querySelectorAll('section:not(#indice)').forEach(function(s){
+  document.querySelectorAll('section:not(#indice):not(#promemoria)').forEach(function(s){
     var t=titolo(s);
     s.querySelectorAll('h2,h3,h4,p').forEach(function(el){
       if(el.closest('details')||el.closest('.nav')) return;
@@ -1189,5 +1218,118 @@ ris.addEventListener('click',function(e){
 setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
+// ---- Promemoria: impostazioni, attivazione notifiche e pulsanti "Fatto per oggi" ----
+// Impostazioni e stato di oggi stanno nella cache 'libro-dati', letta anche da sw.js
+var VAPID='BLsRHhez96T-fPeFVTisH9uDDxt0BP5TZXNRY5RpIkBuAZqcYX3J0FaJJMtR4hZGwaZstHMhmeexsxJHUGnZysU';
+var PM=[['novena','Novena di Natale (avviso il 15, poi dal 16 al 25 dicembre)',18],['rosario','Santo Rosario',20],
+  ['brigida','Preghiere di Santa Brigida',9],['gregorio','Orazione di San Gregorio Papa',9],
+  ['giuseppe','Rosario di San Giuseppe (primo mercoledì del mese)',18]];
+var PM_SEZ={brigida:'brigida',gregorio:'gregorio',giuseppe:'giuseppe',natale:'novena',
+  gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario'};
+for(var gi=1;gi<=9;gi++) PM_SEZ['g'+gi]='novena';
+var pmOk='serviceWorker' in navigator&&'PushManager' in window&&'caches' in window&&location.protocol=='https:';
+function pmGiorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function pmLeggi(){
+  return caches.open('libro-dati').then(function(c){return c.match('./promemoria-dati');})
+    .then(function(r){return r?r.json():{};})
+    .then(function(d){
+      d.conf=d.conf||{};
+      if(!d.stato||d.stato.data!=pmGiorno(new Date())) d.stato={data:pmGiorno(new Date()),fatti:{},posticipa:{}};
+      return d;
+    });
+}
+function pmScrivi(d){
+  return caches.open('libro-dati').then(function(c){
+    return c.put('./promemoria-dati',new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}}));});
+}
+function pmControlla(){navigator.serviceWorker.ready.then(function(r){if(r.active) r.active.postMessage('controlla');});}
+function pmBottoni(d){
+  document.querySelectorAll('.fatto').forEach(function(b){
+    var id=b.dataset.pm, on=d.conf[id]&&d.conf[id].on;
+    b.hidden=!on; b.disabled=!!d.stato.fatti[id];
+    b.textContent=d.stato.fatti[id]?'✓ Completato per oggi':'✓ Fatto per oggi';
+  });
+}
+function pmLista(d){
+  var l=document.getElementById('pm-lista'); l.innerHTML='';
+  PM.forEach(function(p){
+    var c=d.conf[p[0]]||{on:false,ora:p[2]}, r=document.createElement('div'); r.className='pmriga';
+    var ore=''; for(var o=6;o<=22;o++) ore+='<option value="'+o+'"'+(o==c.ora?' selected':'')+'>'+o+':00</option>';
+    r.innerHTML='<label><input type="checkbox"'+(c.on?' checked':'')+'><span></span></label><select aria-label="Ora">'+ore+'</select>';
+    r.querySelector('span').textContent=p[1];
+    r.onchange=function(){
+      pmLeggi().then(function(d){
+        d.conf[p[0]]={on:r.querySelector('input').checked,ora:parseInt(r.querySelector('select').value,10)};
+        return pmScrivi(d).then(function(){pmBottoni(d); pmControlla();});
+      });
+    };
+    l.appendChild(r);
+  });
+}
+function pmB64(s){
+  s=s.replace(/-/g,'+').replace(/_/g,'/'); var r=atob(s+'==='.slice((s.length+3)%4)), a=new Uint8Array(r.length);
+  for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i);
+  return a;
+}
+function pmCodice(s){
+  document.getElementById('pm-stato').textContent='Notifiche attive su questo telefono.';
+  document.getElementById('pm-attiva').hidden=true;
+  document.getElementById('pm-codice-box').hidden=false;
+  document.getElementById('pm-codice').value=JSON.stringify(s);
+}
+Object.keys(PM_SEZ).forEach(function(sid){
+  var nav=document.querySelector('#'+sid+' .nav'), b=document.createElement('button');
+  b.type='button'; b.className='fatto'; b.dataset.pm=PM_SEZ[sid]; b.hidden=true;
+  nav.parentNode.insertBefore(b,nav);
+});
+if(!pmOk) document.getElementById('pm-no').hidden=false;
+else{
+  document.getElementById('pm-si').hidden=false;
+  pmLeggi().then(function(d){pmLista(d); pmBottoni(d);});
+  if(Notification.permission=='granted') navigator.serviceWorker.ready
+    .then(function(r){return r.pushManager.getSubscription();}).then(function(s){if(s) pmCodice(s);});
+  document.getElementById('pm-attiva').onclick=function(){
+    Notification.requestPermission().then(function(p){
+      if(p!='granted'){document.getElementById('pm-stato').textContent='Le notifiche sono bloccate: permettile nelle impostazioni del telefono per questa app.';return null;}
+      return navigator.serviceWorker.ready.then(function(r){
+        return r.pushManager.getSubscription().then(function(s){
+          return s||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pmB64(VAPID)});});
+      });
+    }).then(function(s){if(s){pmCodice(s); pmControlla();}})
+      .catch(function(e){document.getElementById('pm-stato').textContent='Attivazione non riuscita: '+e.message;});
+  };
+  document.getElementById('pm-copia').onclick=function(){
+    var b=this, t=document.getElementById('pm-codice');
+    (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject())
+      .catch(function(){t.select(); document.execCommand('copy');})
+      .then(function(){b.textContent='Copiato ✓';});
+  };
+  document.getElementById('pm-prova').onclick=function(){
+    if(Notification.permission!='granted'){document.getElementById('pm-stato').textContent='Prima attiva le notifiche.';return;}
+    navigator.serviceWorker.ready.then(function(r){
+      r.showNotification('Prova promemoria',{body:'Così apparirà un promemoria',tag:'prova',icon:'icona-192.png',
+        requireInteraction:true,actions:[{action:'fatto',title:'Completato'},{action:'posticipa',title:'Posticipa 1 ora'}]});
+    });
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.fatto'); if(!b) return;
+    var id=b.dataset.pm;
+    pmLeggi().then(function(d){
+      d.stato.fatti[id]=true;
+      return pmScrivi(d).then(function(){pmBottoni(d);});
+    }).then(function(){return navigator.serviceWorker.ready;})
+      .then(function(r){return r.getNotifications({tag:id});})
+      .then(function(n){n.forEach(function(x){x.close();});});
+  });
+  // se nel frattempo è stato premuto "Completato" su una notifica, aggiorna i pulsanti
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) pmLeggi().then(pmBottoni);});
+  // toccando la notifica: apre la preghiera
+  navigator.serviceWorker.addEventListener('message',function(e){
+    if(!e.data||!e.data.apri) return;
+    var a=document.createElement('a'); a.href=e.data.apri; document.body.appendChild(a); a.click(); a.remove();
+  });
+  pmControlla();
+}
+document.getElementById('vai-promemoria').addEventListener('click',function(){apri('');});
 </script>
 </body></html>

@@ -1,0 +1,38 @@
+"""Manda il segnale dei promemoria a ogni telefono iscritto: python tools/invia_promemoria.py
+
+Lo usa GitHub Actions ogni ora (.github/workflows/promemoria.yml). Il segnale è vuoto:
+è l'app sul telefono (src/sw.js) a decidere quali promemoria mostrare.
+Serve la variabile d'ambiente VAPID_PRIVATE_KEY (segreto su GitHub, file .env in locale).
+"""
+import json
+import os
+from pathlib import Path
+
+ISCRIZIONI = Path(__file__).resolve().parent.parent / "promemoria" / "iscrizioni.json"
+SITO = "https://lore87.github.io/libro-preghiere/"
+
+
+def main():
+    chiave = os.environ.get("VAPID_PRIVATE_KEY")
+    if not chiave:
+        print("Manca VAPID_PRIVATE_KEY: nessun segnale inviato")
+        return 0
+    iscrizioni = json.loads(ISCRIZIONI.read_text(encoding="utf-8"))
+    if not iscrizioni:
+        print("Nessun telefono iscritto")
+        return 0
+    from pywebpush import WebPushException, webpush
+
+    for i, iscrizione in enumerate(iscrizioni, 1):
+        try:
+            # vapid_claims nuovo ogni volta: webpush lo modifica con i dati del destinatario
+            webpush(iscrizione, data=None, vapid_private_key=chiave, vapid_claims={"sub": SITO}, ttl=3000)
+            print("telefono %d: segnale inviato" % i)
+        except WebPushException as e:
+            stato = e.response.status_code if e.response is not None else "?"
+            print("telefono %d: errore %s (se 404 o 410 l'iscrizione non vale più)" % (i, stato))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -27,7 +27,8 @@
       Verifica: test automatici + prova nel browser.
 - [x] 4. App installabile online (GitHub Pages)
       Verifica: workflow riuscito, sito online, service worker attivo.
-- [ ] 5. Nuovi capitoli o idee scelte dall'utente
+- [ ] 5. Promemoria con notifiche (in attivazione)
+- [ ] 6. Nuovi capitoli o idee scelte dall'utente
 <!-- Scritte nella tappa A4. Formato:
 - [ ] 1. Nome della tappa
       Obiettivo: ...

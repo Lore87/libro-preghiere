@@ -17,6 +17,7 @@ Istruzioni per qualsiasi assistente AI (Claude, Codex, Copilot, Cursor…). Tutt
 - Build / pacchetto: nessuna; il file da copiare sul telefono è `src/libro-preghiere.html`
 - Pubblicare: `git push` su `main`. GitHub Actions (`.github/workflows/pubblica.yml`) esegue i test e pubblica `src/` su https://lore87.github.io/libro-preghiere/ (`libro-preghiere.html` diventa anche `index.html`)
 - Icone dell'app: `python tools/icone.py`
+- Promemoria: `.github/workflows/promemoria.yml` ogni ora (6-22) esegue `tools/invia_promemoria.py`, che manda un segnale vuoto ai telefoni in `promemoria/iscrizioni.json` (segreto GitHub `VAPID_PRIVATE_KEY`; in locale è in `.env`). Cosa mostrare lo decide `src/sw.js` sul telefono. Per aggiungere un telefono: incollare in `iscrizioni.json` il codice mostrato nella pagina Promemoria dell'app.
 
 ## Regole del libro
 - Tutto deve restare in UN SOLO file HTML: niente file CSS/JS separati, niente immagini o font esterni.

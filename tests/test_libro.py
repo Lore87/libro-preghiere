@@ -91,6 +91,30 @@ class TestLibro(unittest.TestCase):
         for link in re.findall(r'<link[^>]*>', self.html):
             self.assertRegex(link, r'rel="(manifest|apple-touch-icon)"')
 
+    def test_promemoria(self):
+        self.assertIn("promemoria", self.sez)
+        self.assertIn('href="#promemoria"', self.html)
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        for evento in ("push", "notificationclick", "notificationclose"):
+            self.assertIn("addEventListener('%s'" % evento, sw)
+        self.assertIn("Domani inizia la Novena di Natale", sw)
+        # la cache dei dati dei promemoria non va cancellata all'aggiornamento
+        self.assertIn("n!=CACHE&&n!=DATI", sw)
+        self.assertNotIn("VAPID_PRIVATE", self.html + sw)
+
+    def test_invio_senza_chiave_non_fallisce(self):
+        import importlib.util, io, contextlib, os
+        spec = importlib.util.spec_from_file_location("invia", LIBRO.parent.parent / "tools" / "invia_promemoria.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        vecchia = os.environ.pop("VAPID_PRIVATE_KEY", None)
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(mod.main(), 0)
+            self.assertIn("Manca VAPID_PRIVATE_KEY", out.getvalue())
+        finally:
+            if vecchia: os.environ["VAPID_PRIVATE_KEY"] = vecchia
+
     def test_file_app_presenti(self):
         cartella = LIBRO.parent
         for nome in ("manifest.webmanifest", "sw.js", "icona-192.png", "icona-512.png"):

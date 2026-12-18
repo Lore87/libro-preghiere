@@ -15,10 +15,14 @@ Istruzioni per qualsiasi assistente AI (Claude, Codex, Copilot, Cursor…). Tutt
 - Avviare: aprire `src/libro-preghiere.html` con un browser (`start src/libro-preghiere.html`)
 - Test: `python -m unittest discover tests -v`
 - Build / pacchetto: nessuna; il file da copiare sul telefono è `src/libro-preghiere.html`
+- Pubblicare: `git push` su `main`. GitHub Actions (`.github/workflows/pubblica.yml`) esegue i test e pubblica `src/` su https://lore87.github.io/libro-preghiere/ (`libro-preghiere.html` diventa anche `index.html`)
+- Icone dell'app: `python tools/icone.py`
 
 ## Regole del libro
 - Tutto deve restare in UN SOLO file HTML: niente file CSS/JS separati, niente immagini o font esterni.
 - Ogni capitolo è una `<section id="..." data-up="indice">`, con un link nell'indice. Le pagine figlie indicano il genitore con `data-up` (es. i giorni della novena hanno `data-up="novena"`).
+- Il repository è PUBBLICO: niente dati personali nei file; i commit usano l'email anonima di GitHub (87223829+Lore87@users.noreply.github.com).
+- Se cambi l'elenco dei file in `src/`, aggiorna la lista `FILE` in `src/sw.js`.
 - `originali/` contiene il file di partenza ricevuto dall'utente: non modificarlo.
 
 ## Regole di lavoro

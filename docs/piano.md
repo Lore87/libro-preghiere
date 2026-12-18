@@ -2,7 +2,7 @@
 
 ## Stato attuale
 - Tappa in corso: nessuna
-- Prossima: 4 - Nuovi capitoli o idee scelte dall'utente
+- Prossima: 5 - Nuovi capitoli o idee scelte dall'utente
 - Ultimo aggiornamento: 18/12/2026
 - Ultima code review: nessuna (se ne fa una ogni 3 tappe; il punto viene segnato con il tag Git `review-tN`)
 - Note per la prossima sessione: l'avvio è stato fatto in un'unica sessione perché i requisiti erano già chiari; la tappa 1 è fatta. Chiedere all'utente quali miglioramenti della tappa 2 vuole.
@@ -25,7 +25,9 @@
       Verifica: test automatici + prova nel browser (anche in tema scuro su telefono).
 - [x] 3. Ricerca, riprendi, Preghiere comuni, Rosario di San Giuseppe
       Verifica: test automatici + prova nel browser.
-- [ ] 4. Nuovi capitoli o idee scelte dall'utente
+- [x] 4. App installabile online (GitHub Pages)
+      Verifica: workflow riuscito, sito online, service worker attivo.
+- [ ] 5. Nuovi capitoli o idee scelte dall'utente
 <!-- Scritte nella tappa A4. Formato:
 - [ ] 1. Nome della tappa
       Obiettivo: ...

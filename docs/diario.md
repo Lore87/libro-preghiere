@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Online come app
+- Fatto: icone, manifest, service worker (offline + aggiornamento automatico), workflow di pubblicazione; creato il repository pubblico su GitHub, attivato Pages, sito online e verificato.
+- Aperto: installazione da provare sul telefono dell'utente.
+
 ## 18/12/2026 - Ricerca dietro la lente
 - Fatto: la ricerca non è più nella pagina iniziale ma in un pannello che si apre con la lente in alto (accanto all'ingranaggio), da qualsiasi pagina.
 

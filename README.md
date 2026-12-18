@@ -8,6 +8,8 @@ Un qualsiasi browser (anche sul telefono). Per i test: Python 3.
 ## Come si avvia
 Apri `src/libro-preghiere.html`. È un file unico: puoi copiarlo dove vuoi (telefono, chiavetta, email) e funziona anche senza internet.
 
+**Online, come app installabile:** https://lore87.github.io/libro-preghiere/ — aprilo con Chrome sul telefono e scegli "Installa app" (o menu ⋮ → "Aggiungi a schermata Home"). Funziona anche offline e si aggiorna da solo quando c'è internet.
+
 Test: `python -m unittest discover tests -v`
 
 ## Documenti del progetto

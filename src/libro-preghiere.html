@@ -64,6 +64,17 @@ p.aut{text-align:right;font-style:italic;color:var(--grey);font-size:.84em}
 .nota{color:var(--grey);font-style:italic;text-align:center;font-size:.84em}
 .nota a{color:var(--red)}
 .pn{color:var(--red);font-style:italic;margin:4px 0 16px}
+.cerca{margin:14px 0 6px}
+.cerca input{width:100%;height:48px;font-size:17px;font-family:inherit;padding:0 14px;border:1px solid var(--gold);border-radius:12px;background:var(--field);color:var(--fg)}
+.cerca input::placeholder{color:var(--grey);font-style:italic}
+#risultati .te .s{font-style:normal;color:var(--fg)}
+#risultati mark{background:var(--gold);color:var(--bg);border-radius:3px;padding:0 2px}
+#risultati .vuoto{color:var(--grey);font-style:italic;text-align:center;margin:16px 0}
+.te.riprendi{background:var(--soft);border:1px solid var(--gold);border-radius:12px;margin:10px 0 6px;padding:10px 14px}
+.salti{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.salti button{border:1px solid var(--gold);background:var(--soft);color:var(--red);border-radius:18px;font-family:inherit;font-size:15px;padding:6px 12px}
+.trovato{border-radius:6px;animation:trovato 2.2s ease-out}
+@keyframes trovato{0%,40%{background:var(--soft);box-shadow:0 0 0 6px var(--soft)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 .pg{margin:4px 0 16px;border-left:3px solid var(--gold);padding-left:10px}
 .pg summary{color:var(--red);font-style:italic;cursor:pointer;list-style:none;padding:4px 0}
 .pg summary::-webkit-details-marker{display:none}
@@ -104,8 +115,11 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <main>
 <section id="indice" data-title="Indice">
 <h1>Libro di preghiere</h1>
+<div class="cerca"><input id="cerca" type="search" placeholder="Cerca una preghiera o una frase…" autocomplete="off" aria-label="Cerca nel libro"></div>
+<div id="risultati" hidden></div>
+<a class="te riprendi" id="riprendi" href="#indice" hidden><span class="t">Riprendi da dove eri</span><span class="s" id="riprendi-s"></span></a>
 <div class="dh"><div class="ord">CAPITOLI</div></div>
-<div id="capitoli"><a class="te" href="#novena"><span class="t">Novena di Natale</span><span class="s">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a><a class="te" href="#rosario"><span class="t">Santo Rosario</span><span class="s" id="rosario-oggi">I misteri con una breve riflessione</span></a><a class="te" href="#brigida"><span class="t">Preghiere di Santa Brigida</span><span class="s">Le sette orazioni da recitare ogni giorno per dodici anni</span></a><a class="te" href="#gregorio"><span class="t">Orazione di San Gregorio Papa</span><span class="s">Per la liberazione delle anime del Purgatorio · per un mese</span></a></div>
+<div id="capitoli"><a class="te" href="#novena"><span class="t">Novena di Natale</span><span class="s" id="novena-oggi">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a><a class="te" href="#rosario"><span class="t">Santo Rosario</span><span class="s" id="rosario-oggi">I misteri con una breve riflessione</span></a><a class="te" href="#giuseppe" id="giuseppe-voce"><span class="t">Rosario di San Giuseppe</span><span class="s">I sette dolori e gioie · con l'Ave Giuseppe</span></a><a class="te" href="#brigida"><span class="t">Preghiere di Santa Brigida</span><span class="s">Le sette orazioni da recitare ogni giorno per dodici anni</span></a><a class="te" href="#gregorio"><span class="t">Orazione di San Gregorio Papa</span><span class="s">Per la liberazione delle anime del Purgatorio · per un mese</span></a><a class="te" href="#comuni"><span class="t">Preghiere comuni</span><span class="s">Mattino e sera, atti di fede, speranza e carità, Angelus…</span></a></div>
 </section>
 <section id="novena" data-up="indice" data-title="Novena">
 <h1>Novena di Natale</h1>
@@ -682,26 +696,26 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p>O Gesù, desidero rivolgere al Padre questa tua orazione unendomi all'Amore con cui la santificasti nel tuo Cuore. Portala dalle mie labbra nel tuo Cuore. Migliorala e completala in modo perfetto così che possa portare alla Santissima Trinità tutto l'onore e la gioia che Tu Le tributasti quando elevasti questa orazione sulla terra; possano l'onore e la gioia scorrere sulla tua Sacra Umanità in glorificazione delle tue dolorosissime Piaghe e del Preziosissimo Sangue che da esse sgorgò.</p>
 <h2>1. La circoncisione</h2>
 <p>Eterno Padre, per le mani purissime di Maria e per il Cuore Divino di Gesù, Ti offro le prime ferite, i primi dolori e il primo sangue che Egli ha versato in espiazione dei miei peccati e di quelli di tutti i giovani, quale protezione contro il primo peccato mortale, in particolare dei miei consanguinei.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <h2>2. Le sofferenze di Gesù sul Monte degli Ulivi</h2>
 <p>Eterno Padre, per le mani purissime di Maria e per il Cuore Divino di Gesù, Ti offro le terribili sofferenze del Cuore Divino di Gesù sul Monte degli Ulivi e Ti offro ogni goccia del suo sudore di Sangue in espiazione di tutti i miei peccati del cuore e di tutti quelli dell'umanità, quale protezione contro tali peccati e per la diffusione dell'Amore divino e fraterno.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <h2>3. La flagellazione di Gesù</h2>
 <p>Eterno Padre, per le mani purissime di Maria e per il Cuore Divino di Gesù, Ti offro i mille e mille colpi, i dolori atroci e il Prezioso Sangue della Flagellazione in espiazione di tutti i miei peccati della carne e di tutti quelli dell'umanità, quale protezione contro di essi e per la salvaguardia dell'innocenza, in particolare tra i miei consanguinei.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <h2>4. La coronazione di spine di Gesù</h2>
 <p>Eterno Padre, per le mani purissime di Maria e per il Cuore Divino di Gesù, Ti offro le ferite, i dolori e il Preziosissimo Sangue sceso dal Capo di Gesù quando fu coronato di spine, in espiazione dei miei peccati dello spirito e di quelli di tutta l'umanità, quale protezione contro di essi e per la costruzione del Regno di Dio su questa terra.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <h2>5. La salita di Gesù carico della croce al Calvario</h2>
 <p>Eterno Padre, per le mani purissime di Maria e per il Cuore Divino di Gesù, Ti offro le sofferenze patite da Gesù lungo la salita al monte Calvario e, in particolare, la Santa Piaga della Spalla e il Prezioso Sangue che da essa uscì, in espiazione dei miei ed altrui peccati di ribellione alla croce, di rifiuto dei tuoi santi disegni e di ogni altro peccato della lingua, quale protezione contro di essi e per un amore autentico alla santa Croce.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <h2>6. La crocifissione di Gesù</h2>
 <p>Eterno Padre, per le mani purissime di Maria e per il Cuore Divino di Gesù, Ti offro tuo Figlio inchiodato sulla Croce e innalzato su di essa, le sue ferite alle mani e ai piedi e il Prezioso Sangue che da esse uscì per noi, i suoi terribili tormenti del Corpo e dello Spirito, la sua preziosa Morte e l'incruento suo rinnovarsi in tutte le Sante Messe celebrate sulla terra. Ti offro tutto questo in espiazione di tutte le mancanze fatte ai voti e alle regole negli Ordini religiosi, in riparazione di tutti i miei e altrui peccati, per i malati e i moribondi, per i sacerdoti e per i laici, per le intenzioni del Santo Padre riguardanti la costruzione della famiglia cristiana, il rafforzamento della Fede, il nostro Paese, l'unità in Cristo tra le nazioni e all'interno della sua Chiesa, e per la Diaspora.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <h2>7. La ferita del costato di Gesù</h2>
 <p>Eterno Padre, accetta, per le necessità della Santa Chiesa e in espiazione dei peccati di tutta l'umanità, l'Acqua e il Sangue Preziosissimi usciti dalla ferita inflitta al Cuore Divino di Gesù e gli infiniti meriti che essi effondono. Ti supplichiamo, sii buono e misericordioso verso di noi!</p>
 <p>Sangue di Cristo, ultimo prezioso contenuto del Sacro Cuore di Gesù, purificami e purifica tutti i fratelli da ogni colpa! Acqua di Cristo, liberami da ogni pena meritata per i miei peccati e spegni le fiamme del Purgatorio per me e per tutte le anime purganti. <b>Amen.</b></p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
 <section id="gregorio" data-up="indice">
 <div class="dh"><h1>Orazione di San Gregorio Papa</h1><div class="ord">PER LA LIBERAZIONE DELLE ANIME DEL PURGATORIO</div></div>
@@ -709,11 +723,11 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="namebox"><label for="defunto">Nome del defunto (facoltativo)</label>
 <input id="defunto" type="text" autocomplete="off" placeholder="…"></div>
 <p>O Signore Gesù Cristo, questa orazione sia fatta a lode della tua ultima agonia, di tutte le piaghe, dei tuoi dolori, dei sudori e delle pene che tu soffristi sul Calvario per amore nostro. Ti prego di offrire tutto il tuo sudore, il tuo Sangue, le tue Piaghe al celeste Padre per i peccati commessi dall'anima di <span class="anima">…</span>.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <p>O Signore Gesù Cristo, questa orazione sia fatta a lode della tua ultima agonia, delle grandi pene, dei martìri e di tutto ciò che per noi hai sofferto, specialmente allorché il tuo Cuore fu squarciato. Ti prego di offrire i martìri e le pene tue al celeste Padre per tutti i peccati che ha commesso l'anima di <span class="anima">…</span> in pensieri, parole, opere ed omissioni.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <p>O Signore Gesù Cristo, questa orazione sia offerta in lode al grande amore che avesti per il genere umano e che ti spinse a venire dal Cielo in terra a patire pene, martìri e la morte stessa. Ti prego, per quell'amore con cui apristi all'uomo il Paradiso che con il peccato aveva perduto, degnati di offrire al tuo celeste Padre i meriti infiniti per liberare l'anima di <span class="anima">…</span> da tutte le pene del Purgatorio.</p>
-<details class="pg"><summary>Padre nostro, Ave Maria</summary><p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</p><p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</p></details>
+<p class="pn">Padre nostro, Ave Maria</p>
 <h2>Offerta</h2>
 <p>Amabilissimo mio Gesù, ti offro l'anima di <span class="anima">…</span> e imploro sopra di lei, uno ad uno, tutti i momenti, i patimenti, le azioni, le virtù, i meriti, le suppliche, i sospiri e i gemiti della tua Vita santissima, Passione e Morte penosissima sulla Croce, il sacro Sangue che spargesti per la nostra salvezza e redenzione, con tutti i meriti del Cuore Divino di Maria santissima, di San Giuseppe e di tutti i Santi. <b>Amen.</b></p>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
@@ -731,10 +745,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p class="v">Gloria al Padre e al Figlio e allo Spirito Santo.<br><b>Come era nel principio, e ora e sempre, nei secoli dei secoli. Amen.</b></p>
 <h2>Per ogni mistero</h2>
 <p class="nota">Si annuncia il mistero, si legge la breve riflessione e si recita una decina.</p>
-<h4>Padre nostro</h4>
-<p class="v">Padre nostro, che sei nei cieli,<br>sia santificato il tuo nome,<br>venga il tuo regno,<br>sia fatta la tua volontà,<br>come in cielo così in terra.<br><b>Dacci oggi il nostro pane quotidiano,<br>e rimetti a noi i nostri debiti<br>come anche noi li rimettiamo ai nostri debitori,<br>e non abbandonarci alla tentazione,<br>ma liberaci dal male. Amen.</b></p>
-<h4>Ave Maria <i>(dieci volte)</i></h4>
-<p class="v">Ave, o Maria, piena di grazia,<br>il Signore è con te.<br>Tu sei benedetta fra le donne<br>e benedetto è il frutto del tuo seno, Gesù.<br><b>Santa Maria, Madre di Dio,<br>prega per noi peccatori,<br>adesso e nell'ora della nostra morte. Amen.</b></p>
+<p class="pn">Padre nostro, dieci Ave Maria</p>
 <h4>Gloria al Padre</h4>
 <p class="v">Gloria al Padre e al Figlio e allo Spirito Santo.<br><b>Come era nel principio, e ora e sempre, nei secoli dei secoli. Amen.</b></p>
 <h4>O Gesù perdona</h4>
@@ -881,6 +892,64 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p><i>Regina del cielo, prega per noi, per le nostre famiglie e per la pace nel mondo.</i></p>
 <p class="pn">Padre nostro, dieci Ave Maria, Gloria al Padre, O Gesù perdona…</p>
 <div class="nav"><a class="next" href="#rosario">« Rosario</a><a class="next" href="#gaudiosi">Misteri gaudiosi »</a></div></section>
+<section id="giuseppe" data-up="indice">
+<div class="dh"><h1>Rosario di San Giuseppe</h1><div class="ord">DEI SETTE DOLORI E GIOIE</div></div>
+<p>San Giuseppe si rivolge così a Edson Glauber:</p>
+<p><i>«Dì ai tuoi fratelli che preghino il rosario dei miei sette dolori e gioie, perché io desidero essere il loro intercessore nelle loro maggiori difficoltà. Se voi sapeste quante grazie Dio Mi permette di donarvi non chiudereste i vostri cuori e non smettereste mai di pregare questo rosario tanto potente.»</i></p>
+<p class="aut">San Giuseppe, 05/12/2007, Paderno Franciacorta</p>
+<p>Il rosario dei sette dolori e gioie di San Giuseppe dovrà essere recitato con la preghiera Ave Giuseppe, affinché possiamo essere beneficiati per la sua intercessione, invocando il suo nome santissimo e potente che fa tremare tutto l'inferno e mettere in fuga i demoni, come fu rivelato da Gesù in una apparizione (Gesù, 27/11/1997, Itapiranga).</p>
+<p>I gruppi dei giovani dell'Associazione Regina del Rosario e della Pace di Itapiranga pregano il Rosario di San Giuseppe tutti i primi mercoledì del mese: è un appuntamento ormai irrinunciabile… grazie San Giuseppe!</p>
+<h2>Come si recita</h2>
+<p>Il rosario è composto da sette misteri nei quali si contemplano i sette dolori e le sette gioie che San Giuseppe ebbe nel mondo. Ad ogni mistero si recita un Padre nostro, dieci Ave Giuseppe e un Gloria.</p>
+<h2>Ave Giuseppe</h2>
+<p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p>
+<h2>I sette dolori e gioie</h2>
+<h4>Primo mistero</h4>
+<p>Giuseppe santo, per il dolore e gioia che provasti in occasione della maternità di Maria Vergine, assistimi paternamente in vita e in morte.</p>
+<details class="pg"><summary>Padre nostro, dieci Ave Giuseppe, Gloria</summary><p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p></details>
+<h4>Secondo mistero</h4>
+<p>Giuseppe santo, per il dolore e gioia che provasti in occasione della nascita di Gesù, assistimi paternamente in vita e in morte.</p>
+<details class="pg"><summary>Padre nostro, dieci Ave Giuseppe, Gloria</summary><p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p></details>
+<h4>Terzo mistero</h4>
+<p>Giuseppe santo, per il dolore e gioia che provasti in occasione della circoncisione di Gesù Bambino, assistimi paternamente in vita e in morte.</p>
+<details class="pg"><summary>Padre nostro, dieci Ave Giuseppe, Gloria</summary><p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p></details>
+<h4>Quarto mistero</h4>
+<p>Giuseppe santo, per il dolore e gioia che provasti in occasione della profezia di Simeone, assistimi paternamente in vita e in morte.</p>
+<details class="pg"><summary>Padre nostro, dieci Ave Giuseppe, Gloria</summary><p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p></details>
+<h4>Quinto mistero</h4>
+<p>Giuseppe santo, per il dolore e gioia che provasti in occasione della fuga in Egitto, assistimi paternamente in vita e in morte.</p>
+<details class="pg"><summary>Padre nostro, dieci Ave Giuseppe, Gloria</summary><p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p></details>
+<h4>Sesto mistero</h4>
+<p>Giuseppe santo, per il dolore e gioia che provasti in occasione del ritorno dall'Egitto, assistimi paternamente in vita e in morte.</p>
+<details class="pg"><summary>Padre nostro, dieci Ave Giuseppe, Gloria</summary><p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p></details>
+<h4>Settimo mistero</h4>
+<p>Giuseppe santo, per il dolore e gioia che provasti in occasione dello smarrimento e ritrovamento di Gesù nel tempio, assistimi paternamente in vita e in morte.</p>
+<details class="pg"><summary>Padre nostro, dieci Ave Giuseppe, Gloria</summary><p class="v">Ave Giuseppe, figlio di Davide,<br>uomo giusto e verginale, la Sapienza è con te,<br>tu sei benedetto fra tutti gli uomini e benedetto è Gesù,<br>il frutto di Maria tua sposa fedele.<br><b>San Giuseppe,<br>degno Padre e protettore di Gesù Cristo e della Santa Chiesa,<br>prega per noi peccatori e ottienici da Dio la divina Sapienza,<br>adesso e nell'ora della nostra morte. Amen!</b></p></details>
+<div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
+<section id="comuni" data-up="indice">
+<div class="dh"><h1>Preghiere comuni</h1></div>
+<div class="salti"><button type="button" data-vai="mattino">Preghiera del mattino</button><button type="button" data-vai="sera">Preghiera della sera</button><button type="button" data-vai="gloria">Gloria al Padre</button><button type="button" data-vai="fede">Atto di fede</button><button type="button" data-vai="speranza">Atto di speranza</button><button type="button" data-vai="carita">Atto di carità</button><button type="button" data-vai="dolore">Atto di dolore</button><button type="button" data-vai="angelus">Angelus</button><button type="button" data-vai="reginacoeli">Regina Coeli</button><button type="button" data-vai="protezione">Sotto la tua protezione</button></div>
+<h2 id="mattino">Preghiera del mattino</h2>
+<p>Ti adoro, mio Dio, e ti amo con tutto il cuore. Ti ringrazio di avermi creato, fatto cristiano e conservato in questa notte. Ti offro le azioni della giornata: fa' che siano tutte secondo la tua santa volontà e per la maggior tua gloria. Preservami dal peccato e da ogni male. La tua grazia sia sempre con me e con tutti i miei cari. <b>Amen.</b></p>
+<h2 id="sera">Preghiera della sera</h2>
+<p>Ti adoro, mio Dio, e ti amo con tutto il cuore. Ti ringrazio di avermi creato, fatto cristiano e conservato in questo giorno. Perdonami il male oggi commesso e, se qualche bene ho compiuto, accettalo. Custodiscimi nel riposo e liberami dai pericoli. La tua grazia sia sempre con me e con tutti i miei cari. <b>Amen.</b></p>
+<h2 id="gloria">Gloria al Padre</h2>
+<p class="v">Gloria al Padre e al Figlio e allo Spirito Santo.<br><b>Come era nel principio, e ora e sempre, nei secoli dei secoli. Amen.</b></p>
+<h2 id="fede">Atto di fede</h2>
+<p>Mio Dio, perché sei verità infallibile, credo fermamente tutto quello che tu hai rivelato e la santa Chiesa ci propone a credere. Ed espressamente credo in te, unico vero Dio in tre Persone uguali e distinte, Padre, Figlio e Spirito Santo. E credo in Gesù Cristo, Figlio di Dio incarnato, morto e risorto per noi, il quale darà a ciascuno, secondo i meriti, il premio o la pena eterna. Conforme a questa fede voglio sempre vivere. Signore, accresci la mia fede. <b>Amen.</b></p>
+<h2 id="speranza">Atto di speranza</h2>
+<p>Mio Dio, spero dalla tua bontà, per le tue promesse e per i meriti di Gesù Cristo, nostro Salvatore, la vita eterna e le grazie necessarie per meritarla con le buone opere, che io debbo e voglio fare. Signore, che io possa goderti in eterno. <b>Amen.</b></p>
+<h2 id="carita">Atto di carità</h2>
+<p>Mio Dio, ti amo con tutto il cuore sopra ogni cosa, perché sei bene infinito e nostra eterna felicità; e per amor tuo amo il prossimo mio come me stesso, e perdono le offese ricevute. Signore, che io ti ami sempre più. <b>Amen.</b></p>
+<h2 id="dolore">Atto di dolore</h2>
+<p>Mio Dio, mi pento e mi dolgo con tutto il cuore dei miei peccati, perché peccando ho meritato i tuoi castighi, e molto più perché ho offeso te, infinitamente buono e degno di essere amato sopra ogni cosa. Propongo con il tuo santo aiuto di non offenderti mai più e di fuggire le occasioni prossime di peccato. Signore, misericordia, perdonami.</p>
+<h2 id="angelus">Angelus</h2>
+<p class="nota">Al mattino, a mezzogiorno e alla sera (fuori dal tempo pasquale).</p><p class="v">L'angelo del Signore portò l'annuncio a Maria.<br><b>Ed ella concepì per opera dello Spirito Santo.</b></p><p class="pn">Ave Maria</p><p class="v">Eccomi, sono la serva del Signore.<br><b>Si compia in me la tua parola.</b></p><p class="pn">Ave Maria</p><p class="v">E il Verbo si fece carne.<br><b>E venne ad abitare in mezzo a noi.</b></p><p class="pn">Ave Maria</p><p class="v">Prega per noi, santa Madre di Dio.<br><b>Perché siamo resi degni delle promesse di Cristo.</b></p><p>Preghiamo. Infondi nel nostro spirito la tua grazia, o Padre; tu, che nell'annuncio dell'angelo ci hai rivelato l'incarnazione del tuo Figlio, per la sua passione e la sua croce guidaci alla gloria della risurrezione. Per Cristo nostro Signore. <b>Amen.</b></p>
+<h2 id="reginacoeli">Regina Coeli</h2>
+<p class="nota">Nel tempo pasquale, al posto dell'Angelus.</p><p class="v">Regina dei cieli, rallegrati, alleluia.<br><b>Cristo, che hai portato nel grembo, alleluia,</b><br>è risorto, come aveva promesso, alleluia.<br><b>Prega il Signore per noi, alleluia.</b></p><p class="v">Rallegrati, Vergine Maria, alleluia.<br><b>Il Signore è veramente risorto, alleluia.</b></p><p>Preghiamo. O Dio, che nella gloriosa risurrezione del tuo Figlio hai ridato la gioia al mondo intero, per intercessione di Maria Vergine concedi a noi di godere la gioia della vita senza fine. Per Cristo nostro Signore. <b>Amen.</b></p>
+<h2 id="protezione">Sotto la tua protezione</h2>
+<p>Sotto la tua protezione cerchiamo rifugio, santa Madre di Dio: non disprezzare le suppliche di noi che siamo nella prova, ma liberaci da ogni pericolo, o Vergine gloriosa e benedetta.</p>
+<div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
 </main>
 <script>
 var WD=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
@@ -892,7 +961,17 @@ function setYear(v){
   v=parseInt(v,10); if(!(v>=1900&&v<=2999)) return; y=v; inp.value=v;
   document.querySelectorAll('.wd').forEach(function(el){
     el.textContent=WD[new Date(y,11,parseInt(el.dataset.day,10)).getDay()];});
+  segnaOggiNovena();
   setBar(cur());
+}
+// Novena: segna il giorno di oggi nell'indice dei giorni (se l'anno scelto è quello attuale)
+function segnaOggiNovena(){
+  document.querySelectorAll('#novena .te.oggi').forEach(function(a){
+    a.classList.remove('oggi'); var b=a.querySelector('.badge'); if(b) b.remove();});
+  var d=new Date(), g=d.getDate();
+  if(d.getFullYear()!=y||d.getMonth()!=11||g<16||g>25) return;
+  var a=document.querySelector('#novena .te .wd[data-day="'+g+'"]').closest('a');
+  a.classList.add('oggi'); a.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
 }
 // In alto: la data completa del giorno della novena (es. "Mercoledì 16 dicembre 2026")
 function setBar(id){
@@ -928,7 +1007,9 @@ function render(id,top,dir){
 }
 function saveScroll(){
   history.replaceState(Object.assign({},history.state,{s:window.scrollY}),'');
+  var c=cur(); if(c!='indice') salva('ultimo',c+'|'+Math.round(window.scrollY));
 }
+document.addEventListener('visibilitychange',function(){if(document.hidden) saveScroll();});
 document.addEventListener('click',function(e){
   var a=e.target.closest('a[href^="#"]'); if(!a) return;
   var el=document.getElementById(a.getAttribute('href').slice(1));
@@ -1021,6 +1102,77 @@ var OGGI=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gau
 var vo=document.querySelector('[data-serie="'+OGGI+'"]');
 vo.classList.add('oggi'); vo.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
 document.getElementById('rosario-oggi').textContent='Oggi: '+vo.querySelector('.t').firstChild.textContent;
+// Indice: giorno della novena e primo mercoledì del mese (Rosario di San Giuseppe)
+(function(){
+  var d=new Date(), g=d.getDate();
+  if(d.getMonth()==11&&g>=16&&g<=25)
+    document.getElementById('novena-oggi').textContent='Oggi: '+WD[d.getDay()]+' '+g+' dicembre · '+(g==25?'Natale':'giorno '+(g-15));
+  if(d.getDay()==3&&g<=7){
+    var v=document.getElementById('giuseppe-voce'); v.classList.add('oggi');
+    v.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    v.querySelector('.s').textContent='Oggi è il primo mercoledì del mese';
+  }
+})();
+// Titolo leggibile di una sezione, es. "Novena · 16 dicembre"
+function titolo(s){
+  var t=s.querySelector('h1').textContent, u=s.dataset.up;
+  return u&&u!='indice'?document.getElementById(u).dataset.title+' · '+t:t;
+}
+function vaiA(el){
+  var d=el.closest('details'); if(d) d.open=true;
+  window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-80);
+  el.classList.remove('trovato'); void el.offsetWidth; el.classList.add('trovato');
+}
+// Pulsanti di salto dentro una pagina (Preghiere comuni)
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-vai]'); if(b) vaiA(document.getElementById(b.dataset.vai));
+});
+// Riprendi da dove eri: all'apertura propone l'ultima pagina letta, nello stesso punto
+var rip=document.getElementById('riprendi'), ult=null;
+try{ult=(localStorage.getItem('ultimo')||'').split('|');}catch(e){}
+if(ult&&ult[0]&&document.getElementById(ult[0])&&cur()=='indice'){
+  rip.href='#'+ult[0]; rip.hidden=false;
+  document.getElementById('riprendi-s').textContent=titolo(document.getElementById(ult[0]));
+  rip.addEventListener('click',function(){
+    rip.hidden=true; setTimeout(function(){window.scrollTo(0,parseInt(ult[1],10)||0);},0);});
+}
+// Ricerca in tutto il libro (senza distinguere maiuscole e accenti)
+var qIn=document.getElementById('cerca'), ris=document.getElementById('risultati'), voci=null;
+function norm(s){return s.split('').map(function(c){return c.normalize('NFD').charAt(0).toLowerCase();}).join('');}
+function indicizza(){
+  voci=[];
+  document.querySelectorAll('section:not(#indice)').forEach(function(s){
+    var t=titolo(s);
+    s.querySelectorAll('h2,h3,h4,p').forEach(function(el){
+      if(el.closest('details')||el.closest('.nav')) return;
+      var x=el.textContent.replace(/\s+/g,' ').trim(); if(x) voci.push({s:s.id,t:t,el:el,x:x,n:norm(x)});
+    });
+  });
+}
+function cerca(){
+  var q=norm(qIn.value.trim());
+  document.getElementById('capitoli').hidden=!!q; if(q) rip.hidden=true;
+  ris.hidden=!q; ris.innerHTML=''; if(!q) return;
+  if(q.length<3){ris.innerHTML='<p class="vuoto">Scrivi almeno 3 lettere</p>';return;}
+  if(!voci) indicizza();
+  var n=0;
+  voci.forEach(function(v,k){
+    var i=v.n.indexOf(q); if(i<0||n>=40) return; n++;
+    var a=document.createElement('a'); a.className='te'; a.href='#'+v.s; a.dataset.k=k;
+    var t=document.createElement('span'); t.className='t'; t.textContent=v.t;
+    var s=document.createElement('span'); s.className='s';
+    var da=Math.max(0,i-45), m=document.createElement('mark');
+    m.textContent=v.x.substr(i,q.length);
+    s.append((da?'…':'')+v.x.slice(da,i), m, v.x.slice(i+q.length,i+q.length+60)+'…');
+    a.append(t,s); ris.appendChild(a);
+  });
+  if(!n) ris.innerHTML='<p class="vuoto">Nessun risultato</p>';
+}
+qIn.addEventListener('input',cerca);
+ris.addEventListener('click',function(e){
+  var a=e.target.closest('a[data-k]'); if(!a) return;
+  var el=voci[a.dataset.k].el; setTimeout(function(){vaiA(el);},0);
+});
 setYear(y); show();
 </script>
 </body></html>

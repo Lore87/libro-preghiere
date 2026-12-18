@@ -9,6 +9,10 @@ Le scelte importanti e il loro perché, la più recente in alto. Fra qualche mes
 - Perché: ...
 -->
 
+## 18/12/2026 - Niente testo per Padre nostro, Ave Maria, Angelo di Dio, L'eterno riposo
+- Scelta: queste preghiere compaiono solo come richiamo (es. "Padre nostro, Ave Maria"), senza testo.
+- Perché: l'utente le sa a memoria e preferisce un libro più snello.
+
 ## 18/12/2026 - Un unico file HTML
 - Scelta: tutto il libro in `src/libro-preghiere.html`, senza file esterni.
 - Alternative valutate: sito con più pagine; app.

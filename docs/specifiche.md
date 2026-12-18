@@ -11,6 +11,8 @@ Un libro di preghiere personale in un unico file HTML, comodo da leggere sul tel
 - Preghiere di Santa Brigida (12 anni) e Orazione di San Gregorio Papa.
 - Santo Rosario: come si recita, 20 misteri con citazione, breve riflessione e preghiera; evidenziati i misteri del giorno.
 - Impostazioni (ingranaggio in alto): dimensione del testo, tema chiaro/scuro/automatico, ordine dei capitoli.
+- Ricerca in tutto il libro dalla pagina iniziale; "Riprendi da dove eri" all'apertura.
+- Rosario di San Giuseppe e Preghiere comuni (senza Padre nostro, Ave Maria, Angelo di Dio, L'eterno riposo).
 - Animazioni leggere di passaggio tra le pagine (disattivate se il telefono chiede "riduci movimento").
 
 ## Fuori dallo scopo

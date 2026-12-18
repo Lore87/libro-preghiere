@@ -2,7 +2,7 @@
 
 ## Stato attuale
 - Tappa in corso: nessuna
-- Prossima: 3 - Nuovi capitoli o idee scelte dall'utente
+- Prossima: 4 - Nuovi capitoli o idee scelte dall'utente
 - Ultimo aggiornamento: 18/12/2026
 - Ultima code review: nessuna (se ne fa una ogni 3 tappe; il punto viene segnato con il tag Git `review-tN`)
 - Note per la prossima sessione: l'avvio è stato fatto in un'unica sessione perché i requisiti erano già chiari; la tappa 1 è fatta. Chiedere all'utente quali miglioramenti della tappa 2 vuole.
@@ -23,7 +23,9 @@
 - [x] 2. Impostazioni, animazioni e Rosario
       Obiettivo: pannello impostazioni (ingranaggio) con dimensione testo a passi del 10%, tema Auto/Chiaro/Scuro, ordine dei capitoli; animazioni di passaggio tra le pagine; capitolo Santo Rosario con i 20 misteri, citazione, riflessione e preghiera.
       Verifica: test automatici + prova nel browser (anche in tema scuro su telefono).
-- [ ] 3. Nuovi capitoli, uno per tappa
+- [x] 3. Ricerca, riprendi, Preghiere comuni, Rosario di San Giuseppe
+      Verifica: test automatici + prova nel browser.
+- [ ] 4. Nuovi capitoli o idee scelte dall'utente
 <!-- Scritte nella tappa A4. Formato:
 - [ ] 1. Nome della tappa
       Obiettivo: ...

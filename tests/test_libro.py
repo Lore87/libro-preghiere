@@ -32,9 +32,29 @@ class TestLibro(unittest.TestCase):
             for frase in ("Nel nome del Padre", "Vieni, Spirito Santo,", "Vieni, o Spirito creatore", "Io credo in"):
                 self.assertIn(frase, testo, "g%d: manca '%s'" % (i, frase))
 
+    def test_capitoli_nuovi(self):
+        indice = self.sez["indice"][1]
+        for cap in ("giuseppe", "comuni"):
+            self.assertIn('href="#%s"' % cap, indice)
+        giuseppe = self.sez["giuseppe"][1]
+        self.assertEqual(giuseppe.count("assistimi paternamente"), 7)
+        self.assertIn("Ave Giuseppe, figlio di Davide", giuseppe)
+        comuni = self.sez["comuni"][1]
+        for t in ("Atto di dolore", "Angelus", "Regina Coeli", "Preghiera della sera"):
+            self.assertIn(t, comuni)
+        # Padre nostro, Ave Maria, Angelo di Dio, L'eterno riposo: l'utente li sa, niente testo
+        self.assertNotIn("Angelo di Dio", self.html)
+        self.assertNotIn("L'eterno riposo", self.html)
+        self.assertNotIn("sia santificato il tuo nome", self.html)
+        self.assertNotIn("piena di grazia", self.html)
+
+    def test_ricerca_e_riprendi(self):
+        for id_ in ("cerca", "risultati", "riprendi"):
+            self.assertIn('id="%s"' % id_, self.sez["indice"][1])
+
     def test_santa_brigida_sette_orazioni(self):
         testo = self.sez["brigida"][1]
-        self.assertEqual(testo.count('class="pg"'), 7)
+        self.assertEqual(testo.count("Padre nostro, Ave Maria"), 7)
         self.assertIn("unendomi all'Amore", testo)
         self.assertIn("anime purganti", testo)
 

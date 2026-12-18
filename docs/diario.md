@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Tappa 3: ricerca, riprendi, nuovi capitoli
+- Fatto: giorno di oggi evidenziato nella novena (e nell'indice); ricerca in tutto il libro nella pagina iniziale; "Riprendi da dove eri"; capitolo Preghiere comuni; capitolo Rosario di San Giuseppe (testo dell'utente, Ave Giuseppe apribile a ogni mistero, "Oggi" il primo mercoledì del mese). Tolti i testi di Padre nostro e Ave Maria (l'utente li sa): restano solo i richiami.
+- Aperto: "Riprendi" non è verificabile nel browser di prova (blocca il salvataggio): da provare sul telefono.
+
 ## 18/12/2026 - Santa Brigida con il testo dell'utente
 - Fatto: sostituite preghiera iniziale e sette orazioni con il testo fornito dall'utente; "Padre nostro, Ave Maria" ora si apre con un tocco e mostra le preghiere (anche in San Gregorio), al posto dei link a un sito esterno.
 

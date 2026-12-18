@@ -13,7 +13,11 @@ ISCRIZIONI = Path(__file__).resolve().parent.parent / "promemoria" / "iscrizioni
 SITO = "https://lore87.github.io"
 
 
-def main():
+def main(argv=()):
+    # con --prova "testo" il telefono mostra subito una notifica con quel testo
+    messaggio = None
+    if len(argv) >= 2 and argv[0] == "--prova":
+        messaggio = json.dumps({"titolo": "Libro di preghiere", "corpo": argv[1]})
     chiave = os.environ.get("VAPID_PRIVATE_KEY")
     if not chiave:
         print("Manca VAPID_PRIVATE_KEY: nessun segnale inviato")
@@ -27,7 +31,9 @@ def main():
     for i, iscrizione in enumerate(iscrizioni, 1):
         try:
             # vapid_claims nuovo ogni volta: webpush lo modifica con i dati del destinatario
-            webpush(iscrizione, data=None, vapid_private_key=chiave, vapid_claims={"sub": SITO}, ttl=3000)
+            # Urgency high: altrimenti Android, col telefono fermo, trattiene il segnale e scade
+            webpush(iscrizione, data=messaggio, vapid_private_key=chiave, vapid_claims={"sub": SITO},
+                    ttl=3000, headers={"Urgency": "high"})
             print("telefono %d: segnale inviato" % i)
         except WebPushException as e:
             stato = e.response.status_code if e.response is not None else "?"
@@ -36,4 +42,6 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+
+    raise SystemExit(main(sys.argv[1:]))

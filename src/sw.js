@@ -101,7 +101,15 @@ function controlla(daPush){
     });
   });
 }
-self.addEventListener('push',function(e){e.waitUntil(controlla(true));});
+self.addEventListener('push',function(e){
+  // un segnale con testo (invia_promemoria.py --prova "...") si mostra così com'è
+  var m=null; try{m=e.data&&e.data.json();}catch(x){}
+  if(m&&m.titolo){
+    e.waitUntil(self.registration.showNotification(m.titolo,{body:m.corpo,tag:'messaggio',icon:'icona-192.png'}));
+    return;
+  }
+  e.waitUntil(controlla(true));
+});
 self.addEventListener('message',function(e){if(e.data=='controlla') e.waitUntil(controlla(false));});
 self.addEventListener('notificationclick',function(e){
   var n=e.notification, id=n.data&&n.data.id;

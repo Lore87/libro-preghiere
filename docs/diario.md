@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Notifiche non arrivate: priorità alta
+- Fatto: i segnali partono con "Urgency: high" (col telefono fermo Android tratteneva quelli normali, che poi scadevano); `invia_promemoria.py --prova "testo"` manda una notifica con testo libero per verificare la consegna.
+
 ## 18/12/2026 - Promemoria attivi
 - Fatto: segreto VAPID_PRIVATE_KEY inserito dall'utente su GitHub; aggiunto il primo telefono in promemoria/iscrizioni.json; segnale di prova inviato da locale e dal workflow (riuscito). Corretto il mittente (py_vapid vuole https://dominio senza percorso).
 - Nota: ogni telefono ha il suo codice; se si reinstalla l'app o si cancellano i dati il codice cambia e va aggiunto di nuovo.

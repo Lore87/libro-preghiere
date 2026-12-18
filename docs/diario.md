@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 18/12/2026 - Promemoria attivi
+- Fatto: segreto VAPID_PRIVATE_KEY inserito dall'utente su GitHub; aggiunto il primo telefono in promemoria/iscrizioni.json; segnale di prova inviato da locale e dal workflow (riuscito). Corretto il mittente (py_vapid vuole https://dominio senza percorso).
+- Nota: ogni telefono ha il suo codice; se si reinstalla l'app o si cancellano i dati il codice cambia e va aggiunto di nuovo.
+
 ## 18/12/2026 - Posticipa a scelta
 - Fatto: la notifica ha "Completato" e "Posticipa…"; "Posticipa…" la trasforma in "1 ora" / "3 ore", toccandola si apre una finestra con 1-4 ore o "Stasera alle 21". Margine di 15 minuti sul posticipo. Corretto: gli elementi con hidden restavano visibili (es. scheda "Riprendi" vuota).
 

@@ -139,7 +139,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
 <a class="mini" href="#promemoria" id="vai-promemoria">Promemoria e notifiche ›</a>
-<div class="riga"><span id="ver">Versione 8</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 9</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1235,7 +1235,7 @@ setYear(y); show();
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
 // Versione (va cambiata insieme a VERSIONE in sw.js): nelle impostazioni si vede quella della
 // pagina e quella della parte che gestisce notifiche e offline; devono essere uguali
-var VERSIONE='8';
+var VERSIONE='9';
 document.getElementById('ver').textContent='Versione '+VERSIONE;
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0){
   navigator.serviceWorker.addEventListener('message',function(e){
@@ -1312,7 +1312,7 @@ function pmCodice(s){
 function pmPosticipa(id){
   var dlg=document.getElementById('pm-dlg'), bx=document.getElementById('pm-dlg-b'), ora=new Date();
   var voce=PM.filter(function(p){return p[0]==id;})[0];
-  document.getElementById('pm-dlg-s').textContent=voce?voce[1]:'';
+  document.getElementById('pm-dlg-s').textContent=voce?voce[1]:'Notifica di prova';
   var scelte=[[1,'1 ora'],[2,'2 ore'],[3,'3 ore'],[4,'4 ore']];
   var sera=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate(),21);
   if(ora<sera) scelte.push([(sera-ora)/3600000,'Stasera alle 21']);
@@ -1368,7 +1368,8 @@ else{
     if(Notification.permission!='granted'){document.getElementById('pm-stato').textContent='Prima attiva le notifiche.';return;}
     navigator.serviceWorker.ready.then(function(r){
       r.showNotification('Prova promemoria',{body:'Così apparirà un promemoria',tag:'prova',icon:'icona-192.png',
-        requireInteraction:true,actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}]});
+        requireInteraction:true,actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
+        data:{id:'prova',url:'#promemoria'}});
     });
   };
   document.addEventListener('click',function(e){

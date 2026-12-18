@@ -115,11 +115,12 @@ self.addEventListener('notificationclick',function(e){
   var n=e.notification, id=n.data&&n.data.id;
   if(!id){n.close();return;}
   if(e.action=='scegli'){e.waitUntil(scelta(n));return;}
-  if(e.action=='fatto'||e.action=='p1'||e.action=='p3'){
+  // 'posticipa' è il pulsante delle notifiche create dalla versione precedente (1 ora)
+  if(e.action=='fatto'||e.action=='p1'||e.action=='p3'||e.action=='posticipa'){
     n.close();
     e.waitUntil(leggi().then(function(d){
       if(e.action=='fatto') d.stato.fatti[id]=true;
-      else d.stato.posticipa[id]=Date.now()+(e.action=='p1'?1:3)*ORA;
+      else d.stato.posticipa[id]=Date.now()+(e.action=='p3'?3:1)*ORA;
       return scrivi(d);
     }));
     return;

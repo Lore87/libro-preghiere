@@ -9,7 +9,8 @@ import os
 from pathlib import Path
 
 ISCRIZIONI = Path(__file__).resolve().parent.parent / "promemoria" / "iscrizioni.json"
-SITO = "https://lore87.github.io/libro-preghiere/"
+# mittente delle notifiche: py_vapid accetta solo l'indirizzo del sito senza percorso
+SITO = "https://lore87.github.io"
 
 
 def main():

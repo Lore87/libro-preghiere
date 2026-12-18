@@ -2,6 +2,9 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Libro di preghiere</title>
+<meta name="theme-color" content="#8b1a1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-192.png">
 <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;var f=parseInt(localStorage.getItem('testo'),10);if(f>=80&&f<=160)document.documentElement.style.setProperty('--fs',(19*f/100)+'px');}catch(e){}</script>
 <style>
 :root{--red:#8b1a1a;--gold:#a8842f;--grey:#666;--bg:#fffdf8;--fg:#1a1a1a;--line:#e6dcc3;--soft:#f6efe0;--field:#fff;--fs:19px}
@@ -1184,5 +1187,7 @@ ris.addEventListener('click',function(e){
   var el=voci[a.dataset.k].el; apri(''); setTimeout(function(){vaiA(el);},0);
 });
 setYear(y); show();
+// Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
 </script>
 </body></html>

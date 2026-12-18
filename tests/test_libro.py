@@ -87,7 +87,14 @@ class TestLibro(unittest.TestCase):
 
     def test_file_unico_senza_risorse_esterne(self):
         self.assertNotRegex(self.html, r'(src|href)="(https?:)?//')
-        self.assertNotIn('<link', self.html)
+        # gli unici <link> sono per l'app installabile: se mancano, il file funziona lo stesso
+        for link in re.findall(r'<link[^>]*>', self.html):
+            self.assertRegex(link, r'rel="(manifest|apple-touch-icon)"')
+
+    def test_file_app_presenti(self):
+        cartella = LIBRO.parent
+        for nome in ("manifest.webmanifest", "sw.js", "icona-192.png", "icona-512.png"):
+            self.assertTrue((cartella / nome).exists(), nome)
 
     def test_data_completa_in_alto(self):
         self.assertIn("' dicembre '+y", self.html)

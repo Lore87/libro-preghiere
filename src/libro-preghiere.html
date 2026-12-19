@@ -15,11 +15,11 @@
 [hidden]{display:none!important}
 html{scroll-behavior:auto;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55}
-main{max-width:680px;margin:0 auto;padding:0 18px 60px;font-size:var(--fs);overflow-x:hidden}
+main{max-width:680px;margin:0 auto;padding:0 18px 100px;font-size:var(--fs);overflow-x:hidden}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 18px;max-width:680px;margin:0 auto}
 .bar a{color:var(--red);font-weight:bold;text-decoration:none;font-size:17px;padding:6px 0;white-space:nowrap}
 .bar .y{flex:1;text-align:right;color:var(--gold);font-style:italic;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#opt,#lente{flex:none;width:42px;height:38px;border-radius:10px;border:1px solid var(--gold);background:var(--soft);color:var(--red);display:flex;align-items:center;justify-content:center;padding:0}
+#opt,#lente,.ico{flex:none;width:42px;height:38px;border-radius:10px;border:1px solid var(--gold);background:var(--soft);color:var(--red);display:flex;align-items:center;justify-content:center;padding:0}
 #opt svg{transition:transform .35s ease}
 #opt[aria-expanded="true"] svg{transform:rotate(90deg)}
 .pan{position:sticky;top:55px;z-index:4;max-width:680px;margin:0 auto;background:var(--soft);border-bottom:1px solid var(--line);padding:12px 18px;display:grid;gap:12px}
@@ -97,12 +97,26 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:
 .og-frase{font-style:italic;color:var(--gold);text-align:left;margin:8px 0;font-size:.9em}
 .og-titolo{color:var(--gold);letter-spacing:.06em;font-size:.72em;margin-top:6px}
 #og-lista a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--red);text-decoration:none;padding:7px 0;border-top:1px solid var(--line);font-size:.95em}
-.azioni{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 14px}
-.azioni button{border:1px solid var(--gold);background:var(--soft);color:var(--red);border-radius:18px;font-family:inherit;font-size:14px;padding:5px 12px}
-.azioni button.sel{background:var(--gold);color:var(--bg)}
+.ico.on svg{fill:currentColor}
+.bar .ico+.ico,.bar .ico+#lente{margin-left:-4px}
+.aggiungi{display:block;width:100%;margin:30px 0 0;padding:12px;border:1px dashed var(--gold);border-radius:12px;background:var(--soft);color:var(--red);font-family:inherit;font-size:16px}
+#nota-breve{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:8;background:var(--fg);color:var(--bg);border-radius:20px;padding:8px 16px;font-size:15px;max-width:90%;text-align:center}
+/* schede in basso: Preghiere e Calendario */
+.schede{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.schede a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;color:var(--grey);text-decoration:none;font-size:13px}
+.schede a.sel{color:var(--red);font-weight:bold}
+.cal-mese{margin:22px 0 6px;font-size:1.05em}
+.cal-voce{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.cal-voce.oggi{background:var(--soft);border-radius:10px;padding:9px 8px}
+.cal-g{flex:none;width:42px;text-align:center;line-height:1.1}
+.cal-g b{display:block;color:var(--red);font-size:1.25em}
+.cal-g small{color:var(--grey);font-size:.72em}
+.cal-t{flex:1}
+.cal-t small{display:block;color:var(--grey);font-style:italic;font-size:.78em}
+a.cal-voce .cal-t span{color:var(--red);font-weight:bold}
 .ng .ngd{color:var(--gold);font-weight:normal;font-style:italic;font-size:.8em}
 /* Modalità preghiera: niente barra, testo più grande */
-body.preghiera .bar,body.preghiera .pan,body.preghiera .azioni{display:none!important}
+body.preghiera .bar,body.preghiera .pan,body.preghiera .schede{display:none!important}
 body.preghiera main{font-size:calc(var(--fs) * 1.2);padding-top:14px}
 #esci-preghiera{display:none;position:fixed;right:14px;bottom:14px;z-index:6;border:1px solid var(--gold);background:var(--soft);color:var(--red);border-radius:20px;padding:10px 16px;font-family:inherit;font-size:16px;opacity:.9}
 body.preghiera #esci-preghiera{display:block}
@@ -162,12 +176,12 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 @keyframes evidenzia{from{background:var(--soft)}to{background:transparent}}
 .velo:not([hidden]) .dlg{animation:scende .25s ease-out}
 .te,.next,.yr button,.seg button,#opt,#lente{transition:transform .12s,background-color .2s}
-.next:active,.yr button:active,.seg button:active,#opt:active,#lente:active{transform:scale(.96)}
+.next:active,.yr button:active,.seg button:active,#opt:active,#lente:active,.ico:active{transform:scale(.96)}
 .te:active{transform:translateX(4px)}
 }
 </style></head>
 <body>
-<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span><button type="button" id="lente" aria-label="Cerca" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button type="button" id="opt" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span><button type="button" class="ico" id="b-pref" aria-label="Aggiungi ai preferiti" title="Preferiti" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button type="button" class="ico" id="b-cond" aria-label="Condividi" title="Condividi" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><button type="button" class="ico" id="b-preg" aria-label="Modalità preghiera: schermo acceso e testo grande" title="Modalità preghiera" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="lente" aria-label="Cerca" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button type="button" id="opt" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 <div class="pan cercapan" id="cercapan" hidden>
 <div class="cerca"><input id="cerca" type="search" placeholder="Cerca una preghiera o una frase…" autocomplete="off" aria-label="Cerca nel libro"></div>
 <div id="risultati"></div>
@@ -180,7 +194,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 <p class="nota" id="bk-msg" hidden></p>
-<div class="riga"><span id="ver">Versione 19</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 20</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1130,7 +1144,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <h1>Novene</h1>
 <div class="dh"><div class="ord">DURANTE L'ANNO</div></div>
 <p class="nota">Ogni novena si prega per nove giorni prima della festa. Quella in corso è evidenziata.</p>
-<a class="te" href="#calnovene"><span class="t">Calendario delle novene</span><span class="s">Tutte le date dei prossimi dodici mesi</span></a>
+<a class="te" href="#calendario"><span class="t">Calendario</span><span class="s">Tutte le feste e le novene dei prossimi dodici mesi</span></a>
 <a class="te" href="#novena" data-nov="natale"><span class="t">Novena di Natale</span><span class="s">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a>
 <a class="te" href="#nov-immacolata" data-nov="nov-immacolata"><span class="t">Novena dell'Immacolata</span><span class="s"></span></a>
 <a class="te" href="#nov-giuseppe" data-nov="nov-giuseppe"><span class="t">Novena di San Giuseppe</span><span class="s"></span></a>
@@ -1591,11 +1605,12 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p><i>Maria, mi affido a te: portami a Gesù.</i></p>
 <div class="nav"><a class="next" href="#novene">« Novene</a></div>
 </section>
-<section id="calnovene" data-up="novene">
-<div class="dh"><h1>Calendario delle novene</h1><div class="ord">I PROSSIMI DODICI MESI</div></div>
-<p class="nota">Le date di Pentecoste e del Sacro Cuore cambiano ogni anno: il libro le calcola da solo.</p>
-<div id="calnov-lista"></div>
-<div class="nav"><a class="next" href="#novene">« Novene</a></div></section>
+<section id="calendario" data-up="indice" data-title="Calendario">
+<h1>Calendario</h1>
+<div class="dh"><div class="ord">FESTE E NOVENE DEI PROSSIMI DODICI MESI</div></div>
+<p class="nota">Solennità, feste, giorni speciali dell'anno liturgico e inizio delle novene. Toccando una novena si apre.</p>
+<div id="cal-lista"></div>
+</section>
 <section id="promemoria" data-up="indice">
 <div class="dh"><h1>Le mie preghiere</h1><div class="ord">E PROMEMORIA</div></div>
 <p class="nota">Scegli quali preghiere vuoi pregare: compaiono in «Da pregare oggi» e hanno il pulsante per segnarle fatte. Per ognuna decidi anche se vuoi la notifica e a che ora. Quelle che non preghi non mandano notifiche.</p>
@@ -1615,6 +1630,8 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 </div>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
 </main>
+<nav class="schede"><a href="#indice" id="sk-libro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Preghiere</span></a><a href="#calendario" id="sk-cal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendario</span></a></nav>
+<div id="nota-breve" role="status" hidden></div>
 <button type="button" id="esci-preghiera" aria-label="Esci dalla modalità preghiera">✕ Esci</button>
 <div class="velo" id="pm-dlg" hidden><div class="dlg" role="dialog" aria-labelledby="pm-dlg-t">
 <h2 id="pm-dlg-t">Posticipa</h2><p class="nota" id="pm-dlg-s"></p>
@@ -1624,7 +1641,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <script>
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='19';
+var VERSIONE='20';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -1806,6 +1823,13 @@ function render(id,top,dir){
   b.style.visibility = u ? 'visible' : 'hidden';
   if(u){b.href='#'+u; b.textContent='« '+document.getElementById(u).dataset.title;}
   setBar(id);
+  // icone in alto solo nelle pagine di preghiera (negli elenchi solo la stella)
+  var pag=id!='indice'&&id!='promemoria'&&id!='calendario', elenco=ELENCHI.indexOf(id)>=0;
+  document.getElementById('b-pref').hidden=!pag; document.getElementById('b-cond').hidden=!pag||elenco;
+  document.getElementById('b-preg').hidden=!pag||elenco; statoStella();
+  if(id=='calendario'){b.style.visibility='hidden'; costruisciCalendario();}
+  document.getElementById('sk-cal').classList.toggle('sel',id=='calendario');
+  document.getElementById('sk-libro').classList.toggle('sel',id!='calendario');
   if(id=='indice'&&window.modoPreghiera) modoPreghiera(false);
   if(!top){var o=document.querySelector('#'+id+' .ng[data-oggi]'); if(o) top=o.getBoundingClientRect().top+window.scrollY-70;}
   window.scrollTo(0,top||0);
@@ -1951,7 +1975,7 @@ var qIn=document.getElementById('cerca'), ris=document.getElementById('risultati
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function indicizza(){
   voci=[];
-  document.querySelectorAll('section:not(#indice):not(#promemoria)').forEach(function(s){
+  document.querySelectorAll('section:not(#indice):not(#promemoria):not(#calendario)').forEach(function(s){
     var t=titolo(s);
     s.querySelectorAll('h2,h3,h4,p').forEach(function(el){
       if(el.closest('details')||el.closest('.nav')) return;
@@ -2075,7 +2099,7 @@ function liturgia(d){
   Object.keys(sposta).forEach(function(k){if(+sposta[k]==+d) s=SANTI[k];});
   if(!s&&!r.santo&&ALTRI_SANTI[chiave]) r.santo=ALTRI_SANTI[chiave];
   if(s){
-    s=s.split('|'); r.santo=s[1];
+    s=s.split('|'); r.santo=s[1]; if(s[0]) r.grado=s[0]==s[0].toUpperCase()?'Solennità':'Festa';
     // la festa dà il suo colore, ma non prevale sulla domenica (la solennità sì); nel Triduo niente feste
     if(s[0]&&(s[0]==s[0].toUpperCase()||!dom)&&!(q>=-3&&q<0)) r.colore=s[0].toLowerCase()=='r'?'rosso':'bianco';
   }
@@ -2161,24 +2185,38 @@ function disegnaOggi(d){
   // Preghiere comuni: Regina Coeli nel tempo pasquale, Angelus nel resto dell'anno
   badgeOggi(document.getElementById(LIT.pasquale?'reginacoeli':'angelus'));
 })();
-// Calendario delle novene: le prossime, in ordine di inizio, con quanto manca
-(function(){
-  var oggi=new Date(), tutte=noveneDi(oggi), l=document.getElementById('calnov-lista');
-  Object.keys(NOVENE).map(function(id){var f=prossimaFesta(id,oggi); return {id:id,f:f,i:addG(f,-9)};})
-    .sort(function(a,b){return a.i-b.i;}).forEach(function(v){
-      var a=document.createElement('a'), tra=diffG(v.i,oggi), nv=tutte.filter(function(x){return x.id==v.id;})[0], corso=nv&&nv.giorno;
-      var anno=v.f.getFullYear()!=oggi.getFullYear()?' '+v.f.getFullYear():'';
-      a.className='te'; a.href='#'+novPagina(v.id,corso?nv.giorno:0);
-      a.innerHTML='<span class="t"></span><span class="s"></span>';
-      a.firstChild.textContent=NOVENE[v.id].titolo;
-      a.lastChild.textContent=(corso?(nv.giorno==10?'Oggi è Natale':'In corso · oggi è il giorno '+nv.giorno):tra==1?'Inizia domani':'Tra '+tra+' giorni')+
-        ' · dal '+WD[v.i.getDay()].toLowerCase()+' '+fmtG(v.i)+' al '+fmtG(addG(v.f,-1))+anno+' · festa il '+fmtG(v.f);
-      if(corso) badgeOggi(a);
+// Calendario: solennità, feste, giorni speciali e inizio delle novene dei prossimi dodici mesi (si prepara alla prima apertura)
+function costruisciCalendario(){
+  var l=document.getElementById('cal-lista'); if(l.childNodes.length) return;
+  var oggi=soloG(new Date()), mese=-1;
+  for(var i=0;i<366;i++){
+    var d=addG(oggi,i), L=liturgia(d), voci=[];
+    // giorni con un nome (Ceneri, Pasqua, Pentecoste…), ma non le domeniche numerate tranne l'inizio dell'Avvento
+    if(L.nome&&(!/^[IVX]+ domenica/.test(L.nome)||/^I domenica di Avvento|·/.test(L.nome))) voci.push({t:L.nome,s:L.tempo});
+    if(L.grado) voci.push({t:L.santo,s:L.grado});
+    noveneDi(d).forEach(function(nv){
+      // oggi: anche le novene già in corso
+      if(!i&&nv.giorno>1&&nv.giorno<10) voci.push({t:NOVENE[nv.id].titolo+' · giorno '+nv.giorno,s:'In corso',h:'#'+novPagina(nv.id,nv.giorno)});
+      else if(nv.giorno==1) voci.push({t:'Inizia la '+NOVENE[nv.id].titolo,s:'Fino al '+fmtG(addG(nv.festa,(NOVENE[nv.id].ultimo||9)-10)),h:'#'+novPagina(nv.id,1)});
+    });
+    if(!i&&!L.grado) voci.unshift({t:L.santo||L.tempo,s:L.tempo}); // oggi c'è sempre, con il santo del giorno
+    if(!voci.length) continue;
+    if(d.getMonth()!=mese){
+      mese=d.getMonth(); var m=document.createElement('h2'); m.className='cal-mese';
+      m.textContent=MESI[mese].charAt(0).toUpperCase()+MESI[mese].slice(1)+' '+d.getFullYear(); l.appendChild(m);
+    }
+    voci.forEach(function(v){
+      var a=document.createElement(v.h?'a':'div'); a.className='cal-voce'+(i?'':' oggi'); if(v.h) a.href=v.h;
+      a.innerHTML='<span class="cal-g"><b></b><small></small></span><span class="cal-t"><span></span><small></small></span><span class="pallino"></span>';
+      a.querySelector('b').textContent=d.getDate(); a.querySelector('.cal-g small').textContent=WD[d.getDay()].slice(0,3).toLowerCase();
+      a.querySelector('.cal-t span').textContent=v.t; a.querySelector('.cal-t small').textContent=(i?'':'Oggi · ')+v.s;
+      a.querySelector('.pallino').style.background=COLORI[L.colore];
       l.appendChild(a);
     });
-})();
+  }
+}
 disegnaOggi(null);
-// ---- Preferiti, condivisione e modalità preghiera: una riga di pulsanti in cima a ogni pagina ----
+// ---- Preferiti, condivisione e modalità preghiera: icone nella barra in alto ----
 var PREF=[]; try{PREF=JSON.parse(localStorage.getItem('preferiti')||'[]');}catch(e){}
 function disegnaPreferiti(){
   var box=document.getElementById('preferiti'); box.innerHTML='';
@@ -2188,26 +2226,26 @@ function disegnaPreferiti(){
     a.firstChild.textContent='★ '+titolo(document.getElementById(id)); box.appendChild(a);
   });
   document.getElementById('preferiti-box').hidden=!PREF.length;
-  document.querySelectorAll('.az-pref').forEach(function(b){
-    var on=PREF.indexOf(b.dataset.s)>=0; b.textContent=on?'★ Nei preferiti':'☆ Preferito'; b.classList.toggle('sel',on);});
+  statoStella();
+}
+function statoStella(){
+  var on=PREF.indexOf(cur())>=0, b=document.getElementById('b-pref');
+  b.classList.toggle('on',on); b.setAttribute('aria-label',on?'Togli dai preferiti':'Aggiungi ai preferiti');
+}
+// avviso breve in basso (es. "Aggiunta ai preferiti")
+var tNota=null;
+function notaBreve(t){
+  var n=document.getElementById('nota-breve'); n.textContent=t; n.hidden=false;
+  clearTimeout(tNota); tNota=setTimeout(function(){n.hidden=true;},2500);
 }
 // le pagine-elenco hanno solo la stella
-var ELENCHI=['novena','novene','rosario','calnovene'];
-document.querySelectorAll('main section').forEach(function(s){
-  if(s.id=='indice'||s.id=='promemoria') return;
-  var el=s.firstElementChild, r=document.createElement('div');
-  while(el.nextElementSibling&&el.nextElementSibling.matches('h1,.dh')) el=el.nextElementSibling;
-  r.className='azioni';
-  r.innerHTML='<button type="button" class="az-pref" data-s="'+s.id+'"></button>'+(ELENCHI.indexOf(s.id)>=0?'':
-    '<button type="button" class="az-cond">Condividi</button><button type="button" class="az-preg">Modalità preghiera</button>');
-  el.parentNode.insertBefore(r,el.nextSibling);
-});
+var ELENCHI=['novena','novene','rosario'];
 disegnaPreferiti();
 // testo della pagina da mandare (WhatsApp o altre app scelte dal telefono)
 function testoDi(s){
   var righe=[titolo(s)];
   s.querySelectorAll('h2,h3,h4,p').forEach(function(el){
-    if(el.closest('details,.nav,.azioni,.namebox')) return;
+    if(el.closest('details,.nav,.namebox')) return;
     var t=el.innerText.replace(/\s*Oggi$/,'').trim(); if(t) righe.push(t);
   });
   return righe.join('\n\n');
@@ -2232,18 +2270,17 @@ document.getElementById('esci-preghiera').onclick=function(){modoPreghiera(false
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&document.body.classList.contains('preghiera')) tieniAcceso();});
 // uscendo dallo schermo intero (es. col tasto indietro) si esce anche dalla modalità
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement) modoPreghiera(false);});
-document.addEventListener('click',function(e){
-  var b=e.target.closest('.azioni button'); if(!b) return;
-  var s=b.closest('section');
-  if(b.classList.contains('az-pref')){
-    var i=PREF.indexOf(s.id); if(i<0) PREF.push(s.id); else PREF.splice(i,1);
-    salva('preferiti',PREF.length?JSON.stringify(PREF):''); disegnaPreferiti();
-  } else if(b.classList.contains('az-cond')){
-    var t=testoDi(s);
-    if(navigator.share) navigator.share({title:titolo(s),text:t}).catch(function(){});
-    else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
-  } else if(b.classList.contains('az-preg')) modoPreghiera(true);
-});
+document.getElementById('b-pref').onclick=function(){
+  var id=cur(), i=PREF.indexOf(id); if(i<0) PREF.push(id); else PREF.splice(i,1);
+  salva('preferiti',PREF.length?JSON.stringify(PREF):''); disegnaPreferiti();
+  notaBreve(i<0?'Aggiunta ai preferiti: la trovi in cima all\'indice':'Tolta dai preferiti');
+};
+document.getElementById('b-cond').onclick=function(){
+  var s=document.getElementById(cur()), t=testoDi(s);
+  if(navigator.share) navigator.share({title:titolo(s),text:t}).catch(function(){});
+  else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+};
+document.getElementById('b-preg').onclick=function(){modoPreghiera(true);};
 setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
@@ -2319,8 +2356,7 @@ function pmBottoni(d){
     b.hidden=!on; b.classList.toggle('si',!!d.stato.fatti[id]);
     b.textContent=d.stato.fatti[id]?'✓ Fatto per oggi · tocca per annullare':'Segna come fatto oggi';
   });
-  document.querySelectorAll('.az-prega').forEach(function(b){
-    var si=pmPrega(d,b.dataset.pm); b.textContent=si?'✓ Nelle mie preghiere':'+ Nelle mie preghiere'; b.classList.toggle('sel',si);});
+  document.querySelectorAll('.az-prega').forEach(function(b){b.hidden=pmPrega(d,b.dataset.pm);});
   novenaSegni(d); disegnaOggi(d); disegnaGregorio(d);
 }
 // per ogni preghiera: la prego sì/no, notifica sì/no e ora (le modifiche si salvano subito)
@@ -2398,9 +2434,10 @@ PM_FATTO.forEach(function(sid){
 if(!pmOk) document.getElementById('pm-no').hidden=false;
 else{
   document.getElementById('pm-si').hidden=false;
-  document.querySelectorAll('.azioni').forEach(function(r){
-    var id=pmDiSezione(r.closest('section').id); if(!id) return;
-    var b=document.createElement('button'); b.type='button'; b.className='az-prega'; b.dataset.pm=id; r.appendChild(b);
+  document.querySelectorAll('main section').forEach(function(s){
+    var id=pmDiSezione(s.id), nav=s.querySelector('.nav'); if(!id||!nav) return;
+    var b=document.createElement('button'); b.type='button'; b.className='az-prega aggiungi'; b.dataset.pm=id; b.hidden=true;
+    b.textContent='+ Aggiungi alle mie preghiere'; nav.parentNode.insertBefore(b,nav);
   });
   leggiDati().then(function(d){pmLista(d); pmBottoni(d);});
   if(Notification.permission=='granted') navigator.serviceWorker.ready
@@ -2435,7 +2472,10 @@ else{
       var id=b.dataset.pm, c=d.conf[id]||{on:false,ora:pmVoce(id)[2]};
       c.prega=!pmPrega(d,id); if(!c.prega) c.on=false; // chi non la prega non riceve la notifica
       d.conf[id]=c;
-      return scriviDati(d).then(function(){pmLista(d); pmBottoni(d); pmControlla();});
+      return scriviDati(d).then(function(){
+        pmLista(d); pmBottoni(d); pmControlla();
+        if(c.prega) notaBreve('Aggiunta alle mie preghiere: puoi scegliere la notifica in ⚙️ › Le mie preghiere');
+      });
     });
   });
   document.getElementById('greg-fatto').onclick=function(){

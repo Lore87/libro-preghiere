@@ -87,10 +87,21 @@ class TestLibro(unittest.TestCase):
             for g in range(1, calendar.monthrange(2028, m)[1] + 1):  # 2028: anno bisestile
                 self.assertIn("%d-%d" % (m, g), chiavi)
 
-    def test_calendario_delle_novene(self):
-        self.assertIn('href="#calnovene"', self.sez["novene"][1])
-        self.assertIn('data-up="novene"', self.sez["calnovene"][0])
-        self.assertIn('id="calnov-lista"', self.sez["calnovene"][1])
+    def test_pagina_calendario_e_schede(self):
+        # seconda pagina con le schede in basso: feste, solennità e novene
+        self.assertIn('id="cal-lista"', self.sez["calendario"][1])
+        self.assertIn('class="schede"', self.html)
+        for dest in ("#indice", "#calendario"):
+            self.assertRegex(self.html, r'<nav class="schede">.*href="%s"' % dest)
+        self.assertIn("function costruisciCalendario(", self.html)
+        self.assertIn('href="#calendario"', self.sez["novene"][1])
+
+    def test_icone_in_alto(self):
+        # preferito, condividi e modalità preghiera nella barra in alto (non più una riga sotto il titolo)
+        for id_ in ("b-pref", "b-cond", "b-preg"):
+            self.assertIn('id="%s"' % id_, self.html)
+        self.assertNotIn("class=\"azioni\"", self.html)
+        self.assertNotIn("r.className='azioni'", self.html)
 
     def test_via_crucis_coroncina_litanie(self):
         indice = self.sez["indice"][1]

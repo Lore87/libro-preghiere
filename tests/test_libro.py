@@ -56,6 +56,23 @@ class TestLibro(unittest.TestCase):
         self.assertIn("function migra(", sw)
         self.assertNotIn("novene:{titolo", sw)
 
+    def test_capitoli_del_punto_8(self):
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        novene = self.sez["novene"][1]
+        for nov in ("nov-antonio", "nov-rita", "nov-pompei"):
+            self.assertIn('href="#%s"' % nov, novene)
+            self.assertEqual(self.sez[nov][1].count('class="ng"'), 9, nov)
+            self.assertIn("'%s':" % nov, sw)
+        self.assertIn('href="#rosario-defunti"', self.sez["rosario"][1])
+        self.assertIn("Dal profondo a te grido", self.sez["rosario-defunti"][1])
+        self.assertIn('href="#addolorata"', self.sez["indice"][1])
+        self.assertEqual(self.sez["addolorata"][1].count(" dolore</h2>"), 7)
+        for id_ in ("tedeum", "magnificat", "benedictus"):
+            self.assertIn('<h2 id="%s">' % id_, self.sez["comuni"][1])
+        # più novene nello stesso giorno (es. Santa Rita e Pentecoste)
+        self.assertIn("function noveneDi(", self.html)
+        self.assertNotIn("novenaDi(", self.html)
+
     def test_copia_di_sicurezza(self):
         for id_ in ("bk-salva", "bk-ripr", "bk-file"):
             self.assertIn('id="%s"' % id_, self.html)
@@ -113,7 +130,7 @@ class TestLibro(unittest.TestCase):
             self.assertIn(t, comuni)
         # Padre nostro, Ave Maria, Angelo di Dio, L'eterno riposo: l'utente li sa, niente testo
         self.assertNotIn("Angelo di Dio", self.html)
-        self.assertNotIn("L'eterno riposo", self.html)
+        self.assertNotIn("splenda ad essi la luce perpetua", self.html)  # si può nominare, non scriverne il testo
         self.assertNotIn("sia santificato il tuo nome", self.html)
         self.assertNotIn("piena di grazia", self.html)
 

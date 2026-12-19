@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='16';
+var VERSIONE='17';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -47,7 +47,10 @@ function pasqua(y){
 var NOVENE={'nov-immacolata':["Novena dell'Immacolata",function(y){return new Date(y,11,8);}],
   'nov-giuseppe':['Novena di San Giuseppe',function(y){return new Date(y,2,19);}],
   'nov-pentecoste':['Novena di Pentecoste',function(y){return addG(pasqua(y),49);}],
-  'nov-sacrocuore':['Novena del Sacro Cuore',function(y){return addG(pasqua(y),68);}]};
+  'nov-sacrocuore':['Novena del Sacro Cuore',function(y){return addG(pasqua(y),68);}],
+  'nov-antonio':["Novena di Sant'Antonio",function(y){return new Date(y,5,13);}],
+  'nov-rita':['Novena di Santa Rita',function(y){return new Date(y,4,22);}],
+  'nov-pompei':['Novena alla Madonna di Pompei',function(y){return new Date(y,4,8);}]};
 // San Gregorio: giorni recitati di fila (fino a oggi se già recitata, altrimenti fino a ieri);
 // saltato = un mese iniziato e interrotto prima dei 30 giorni. Uguale in sw.js
 function serieGregorio(fatti,oggi){
@@ -72,6 +75,7 @@ var PROMEMORIA={
     return {corpo:s.saltato?"Ieri non l'hai recitata: si riparte dal giorno 1":'Giorno '+(s.n%30+1)+' di 30',url:'#gregorio'};}},
   giuseppe:{titolo:'Rosario di San Giuseppe',oggi:function(d){
     return d.getDay()==3&&d.getDate()<=7?{corpo:'Oggi è il primo mercoledì del mese',url:'#giuseppe'}:null;}},
+  addolorata:{titolo:"Coroncina dell'Addolorata",oggi:function(d){return d.getDay()==5?{corpo:'I sette dolori di Maria',url:'#addolorata'}:null;}},
   coroncina:{titolo:'Coroncina della Divina Misericordia',oggi:function(){return {corpo:"È l'ora della Misericordia",url:'#coroncina'};}},
   viacrucis:{titolo:'Via Crucis',oggi:function(d){
     var q=diffG(d,pasqua(d.getFullYear()));

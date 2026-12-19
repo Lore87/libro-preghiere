@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Santi verificati e nuovi capitoli (versione 17)
+- Fatto: i 260 santi "popolari" e le feste del calendario sono stati controllati su santiebeati.it (pagina di ogni giorno) e sul Calendario romano generale: 29 voci corrette (giorno sbagliato o nome non italiano); le feste liturgiche erano giuste. Nuovi: novene di Sant'Antonio (4-12 giugno), Santa Rita (13-21 maggio), Madonna di Pompei (29 aprile-7 maggio, per la Supplica dell'8 maggio), ciascuna con promemoria; Rosario per i defunti (dentro il Rosario, con De profundis); Coroncina dell'Addolorata (capitolo, promemoria il venerdì); Te Deum, Magnificat e Benedictus nelle Preghiere comuni. Più novene possono essere in corso lo stesso giorno (`noveneDi`), con notifiche e pulsanti per ciascuna.
+
 ## 19/12/2026 - Copia di sicurezza e santo di ogni giorno (versione 16)
 - Fatto: nelle impostazioni "Copia di sicurezza": «Salva» scarica un file JSON (impostazioni, preferiti, preghiere scelte, giorni completati delle novene, giorni di San Gregorio); «Ripristina» lo ricarica dopo conferma, accettando solo dati controllati (`bkPulisci`). Tabella `ALTRI_SANTI` con un santo per ogni giorno che non ha festa o memoria nel calendario romano (test: tutti i 366 giorni coperti).
 - Aperto: i santi dei giorni "popolari" vanno ricontrollati con una fonte affidabile se l'utente nota errori.

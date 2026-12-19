@@ -32,3 +32,11 @@ Le scelte importanti e il loro perché, la più recente in alto. Fra qualche mes
 ## 18/12/2026 - Titoli dei santi aggiornati
 - Scelta: "Beato Giovanni XXIII", "Beata Teresa di Calcutta", "Servo di Dio Paolo VI" diventano San/Santa (canonizzati nel 2014, 2016, 2018).
 - Perché: il testo originale era precedente alle canonizzazioni.
+
+## 19/12/2026 - Calendario liturgico calcolato nel libro
+- Scelta: tempi, colori e feste mobili si calcolano dalla data di Pasqua direttamente nel file; i santi sono una tabella con le sole feste e memorie principali del calendario romano.
+- Perché: il libro deve funzionare anche offline e senza servizi esterni; un santo per ogni giorno dell'anno avrebbe richiesto una fonte esterna da mantenere.
+
+## 19/12/2026 - Un solo capitolo per tutte le novene
+- Scelta: la Novena di Natale e le altre novene stanno nel capitolo "Novene"; le altre novene hanno una pagina ciascuna con i nove giorni e un unico promemoria "Altre novene".
+- Perché: richiesta dell'utente, per non avere le novene sparse nell'indice.

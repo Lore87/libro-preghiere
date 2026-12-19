@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Nuovi capitoli, preghiera del giorno e comodità (versione 11)
+- Fatto: capitolo unico "Novene" (Natale, Immacolata, San Giuseppe, Pentecoste, Sacro Cuore, con date calcolate e giorno di oggi evidenziato); Via Crucis, Coroncina della Divina Misericordia, Litanie lauretane; preghiera del giorno in cima all'indice (data, tempo e colore liturgico, festa o santo, frase, cosa pregare oggi con ✓); Regina Coeli/Angelus evidenziati secondo il tempo; preferiti (stella), modalità preghiera (schermo acceso, testo grande, niente barra), condividi; promemoria per altre novene, Coroncina (15) e Via Crucis (venerdì di Quaresima). Nelle impostazioni si vede solo "Versione N".
+- Aperto: il calendario dei santi contiene solo feste e memorie principali; il punto 9 (testi dell'utente) aspetta che l'utente mandi le preghiere.
+
 ## 18/12/2026 - Novena: ogni giorno si completa a parte (versione 10)
 - Fatto: il pulsante in fondo a ogni giorno della novena segna solo quel giorno (salvato per anno, `2026-g3`, in `d.novena` dei dati promemoria) e si può annullare; se il giorno di oggi è completato la notifica non arriva. Nell'elenco dei giorni: ✓ verde se fatto, ✗ rosso se passato e saltato (solo nella novena in corso). Il pulsante dei giorni c'è anche senza promemoria attivo.
 

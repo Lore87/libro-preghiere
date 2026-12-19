@@ -78,6 +78,24 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:
 .segno{display:inline-block;width:1.4em;height:1.4em;line-height:1.4em;margin-left:8px;border-radius:50%;text-align:center;color:#fff;font-size:.72em;vertical-align:middle}
 .segno.si{background:#2e8b3e}
 .segno.no{background:#c0392b}
+.oggi-card{background:var(--soft);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:12px 0 6px}
+.og-data{color:var(--red);font-weight:bold;font-size:1.05em}
+.og-tempo{color:var(--grey);font-style:italic;font-size:.84em;display:flex;align-items:center;gap:8px}
+.pallino{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid var(--grey)}
+.og-nome{font-weight:bold;font-size:.92em;margin-top:4px}
+.og-santo{font-size:.9em;margin-top:2px}
+.og-frase{font-style:italic;color:var(--gold);text-align:left;margin:8px 0;font-size:.9em}
+.og-titolo{color:var(--gold);letter-spacing:.06em;font-size:.72em;margin-top:6px}
+#og-lista a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--red);text-decoration:none;padding:7px 0;border-top:1px solid var(--line);font-size:.95em}
+.azioni{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 14px}
+.azioni button{border:1px solid var(--gold);background:var(--soft);color:var(--red);border-radius:18px;font-family:inherit;font-size:14px;padding:5px 12px}
+.azioni button.sel{background:var(--gold);color:var(--bg)}
+.ng .ngd{color:var(--gold);font-weight:normal;font-style:italic;font-size:.8em}
+/* Modalità preghiera: niente barra, testo più grande */
+body.preghiera .bar,body.preghiera .pan,body.preghiera .azioni{display:none!important}
+body.preghiera main{font-size:calc(var(--fs) * 1.2);padding-top:14px}
+#esci-preghiera{display:none;position:fixed;right:14px;bottom:14px;z-index:6;border:1px solid var(--gold);background:var(--soft);color:var(--red);border-radius:20px;padding:10px 16px;font-family:inherit;font-size:16px;opacity:.9}
+body.preghiera #esci-preghiera{display:block}
 #pm-codice{width:100%;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--fg);margin:6px 0}
 .velo{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px}
 .velo[hidden]{display:none}
@@ -143,16 +161,18 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
 <a class="mini" href="#promemoria" id="vai-promemoria">Promemoria e notifiche ›</a>
-<div class="riga"><span id="ver">Versione 10</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 11</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
 <h1>Libro di preghiere</h1>
+<div class="oggi-card" id="oggi"><div class="og-data" id="og-data"></div><div class="og-tempo"><span class="pallino" id="og-pallino"></span><span id="og-tempo"></span></div><div class="og-nome" id="og-nome"></div><div class="og-santo" id="og-santo"></div><p class="og-frase" id="og-frase"></p><div class="og-titolo">DA PREGARE OGGI</div><div id="og-lista"></div></div>
+<div id="preferiti-box" hidden><div class="dh"><div class="ord">PREFERITI</div></div><div id="preferiti"></div></div>
 <a class="te riprendi" id="riprendi" href="#indice" hidden><span class="t">Riprendi da dove eri</span><span class="s" id="riprendi-s"></span></a>
 <div class="dh"><div class="ord">CAPITOLI</div></div>
-<div id="capitoli"><a class="te" href="#novena"><span class="t">Novena di Natale</span><span class="s" id="novena-oggi">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a><a class="te" href="#rosario"><span class="t">Santo Rosario</span><span class="s" id="rosario-oggi">I misteri con una breve riflessione</span></a><a class="te" href="#giuseppe" id="giuseppe-voce"><span class="t">Rosario di San Giuseppe</span><span class="s">I sette dolori e gioie · con l'Ave Giuseppe</span></a><a class="te" href="#brigida"><span class="t">Preghiere di Santa Brigida</span><span class="s">Le sette orazioni da recitare ogni giorno per dodici anni</span></a><a class="te" href="#gregorio"><span class="t">Orazione di San Gregorio Papa</span><span class="s">Per la liberazione delle anime del Purgatorio · per un mese</span></a><a class="te" href="#comuni"><span class="t">Preghiere comuni</span><span class="s">Mattino e sera, atti di fede, speranza e carità, Angelus…</span></a></div>
+<div id="capitoli"><a class="te" href="#novene" id="novene-voce"><span class="t">Novene</span><span class="s" id="novena-oggi">Natale, Immacolata, San Giuseppe, Pentecoste, Sacro Cuore</span></a><a class="te" href="#rosario"><span class="t">Santo Rosario</span><span class="s" id="rosario-oggi">I misteri con una breve riflessione</span></a><a class="te" href="#litanie"><span class="t">Litanie lauretane</span><span class="s">Da recitare dopo il Rosario</span></a><a class="te" href="#giuseppe" id="giuseppe-voce"><span class="t">Rosario di San Giuseppe</span><span class="s">I sette dolori e gioie · con l'Ave Giuseppe</span></a><a class="te" href="#coroncina"><span class="t">Coroncina della Divina Misericordia</span><span class="s">Ogni giorno alle tre del pomeriggio</span></a><a class="te" href="#viacrucis"><span class="t">Via Crucis</span><span class="s">Le quattordici stazioni · i venerdì di Quaresima</span></a><a class="te" href="#brigida"><span class="t">Preghiere di Santa Brigida</span><span class="s">Le sette orazioni da recitare ogni giorno per dodici anni</span></a><a class="te" href="#gregorio"><span class="t">Orazione di San Gregorio Papa</span><span class="s">Per la liberazione delle anime del Purgatorio · per un mese</span></a><a class="te" href="#comuni"><span class="t">Preghiere comuni</span><span class="s">Mattino e sera, atti di fede, speranza e carità, Angelus…</span></a></div>
 </section>
-<section id="novena" data-up="indice" data-title="Novena">
+<section id="novena" data-up="novene" data-title="Novena">
 <h1>Novena di Natale</h1>
 <div class="yearbox"><label for="anno">Anno</label>
 <div class="yr"><button type="button" id="ym" aria-label="Anno precedente">−</button>
@@ -786,6 +806,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p class="v">Salve, Regina, madre di misericordia,<br>vita, dolcezza e speranza nostra, salve.<br>A te ricorriamo, esuli figli di Eva;<br>a te sospiriamo, gementi e piangenti<br>in questa valle di lacrime.<br>Orsù dunque, avvocata nostra,<br>rivolgi a noi gli occhi tuoi misericordiosi.<br>E mostraci, dopo questo esilio,<br>Gesù, il frutto benedetto del tuo seno.<br>O clemente, o pia, o dolce Vergine Maria.</p>
 <p class="v">Prega per noi, santa Madre di Dio.<br><b>E saremo degni delle promesse di Cristo.</b></p>
 <p class="nota">Si conclude con un Padre nostro, un'Ave Maria e un Gloria secondo le intenzioni del Santo Padre.</p>
+<p class="nota">Dopo la Salve Regina si possono recitare le <a href="#litanie">Litanie lauretane</a>.</p>
 <div class="nav"><a class="next" href="#rosario">« Rosario</a></div></section>
 <section id="gaudiosi" data-up="rosario">
 <div class="dh"><h1>Misteri gaudiosi</h1><div class="ord">LUNEDÌ E SABATO</div></div>
@@ -981,6 +1002,329 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <h2 id="protezione">Sotto la tua protezione</h2>
 <p>Sotto la tua protezione cerchiamo rifugio, santa Madre di Dio: non disprezzare le suppliche di noi che siamo nella prova, ma liberaci da ogni pericolo, o Vergine gloriosa e benedetta.</p>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
+<section id="novene" data-up="indice" data-title="Novene">
+<h1>Novene</h1>
+<div class="dh"><div class="ord">DURANTE L'ANNO</div></div>
+<p class="nota">Ogni novena si prega per nove giorni prima della festa. Quella in corso è evidenziata.</p>
+<a class="te" href="#novena" data-nov="natale"><span class="t">Novena di Natale</span><span class="s">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a>
+<a class="te" href="#nov-immacolata" data-nov="nov-immacolata"><span class="t">Novena dell'Immacolata</span><span class="s"></span></a>
+<a class="te" href="#nov-giuseppe" data-nov="nov-giuseppe"><span class="t">Novena di San Giuseppe</span><span class="s"></span></a>
+<a class="te" href="#nov-pentecoste" data-nov="nov-pentecoste"><span class="t">Novena di Pentecoste</span><span class="s"></span></a>
+<a class="te" href="#nov-sacrocuore" data-nov="nov-sacrocuore"><span class="t">Novena del Sacro Cuore</span><span class="s"></span></a>
+<div class="nav"><a class="next" href="#indice">« Indice</a></div>
+</section>
+<section id="nov-immacolata" data-up="novene" data-title="Novena dell'Immacolata">
+<div class="dh"><h1>Novena dell'Immacolata</h1><div class="ord" data-date="nov-immacolata">IN PREPARAZIONE A L'IMMACOLATA CONCEZIONE (8 DICEMBRE)</div></div>
+<p class="nota">Si prega dal 29 novembre al 7 dicembre, in preparazione alla solennità dell'Immacolata Concezione.</p>
+<h2>Preghiera di ogni giorno</h2>
+<p class="nota">Si recita ogni giorno, dopo la riflessione del giorno.</p>
+<p>Vergine Immacolata, Dio ti ha preservata da ogni macchia di peccato perché fossi la degna Madre del suo Figlio. Guarda a noi, tuoi figli, che camminiamo tra tante fatiche e debolezze. Ottienici un cuore puro, una fede semplice e la forza di dire ogni giorno il nostro sì al Signore, come lo hai detto tu. <b>Amen.</b></p>
+<p class="v">O Maria, concepita senza peccato,<br><b>prega per noi che ricorriamo a te.</b></p>
+<p class="pn">Tre Ave Maria, Gloria al Padre</p>
+<h2 id="nov-immacolata-1" class="ng">Primo giorno<span class="ngd"></span></h2>
+<h3>Pensata da Dio fin dall'eternità</h3>
+<p>Prima ancora della creazione del mondo, Dio aveva pensato a Maria come Madre del Salvatore. Anche ciascuno di noi è voluto e amato da sempre: nessuna vita è un caso.</p>
+<p><i>Maria, aiutami a credere che Dio mi ama da sempre.</i></p>
+<h2 id="nov-immacolata-2" class="ng">Secondo giorno<span class="ngd"></span></h2>
+<h3>Colmata di grazia</h3>
+<p>L'angelo non chiama Maria per nome, ma «colmata di grazia»: è il suo vero nome davanti a Dio. In lei non c'è spazio vuoto, tutto è dono del Signore.</p>
+<p><i>Maria, insegnami ad accogliere i doni di Dio con gratitudine.</i></p>
+<h2 id="nov-immacolata-3" class="ng">Terzo giorno<span class="ngd"></span></h2>
+<h3>Senza macchia di peccato</h3>
+<p>In Maria la vittoria di Cristo sul male arriva prima di ogni altro: è la prima dei salvati. In lei vediamo ciò che la grazia vuole fare anche in noi.</p>
+<p><i>Vergine Immacolata, liberami da ciò che mi allontana da Dio.</i></p>
+<h2 id="nov-immacolata-4" class="ng">Quarto giorno<span class="ngd"></span></h2>
+<h3>L'umile serva del Signore</h3>
+<p>Maria non si mette al centro: si dichiara serva. La sua grandezza è nell'umiltà di chi lascia fare a Dio.</p>
+<p><i>Maria, dammi un cuore umile e disponibile.</i></p>
+<h2 id="nov-immacolata-5" class="ng">Quinto giorno<span class="ngd"></span></h2>
+<h3>Madre di Gesù e Madre nostra</h3>
+<p>Sotto la croce Gesù ci ha affidati a Maria. Da allora lei ci accompagna con la cura di una madre che non dimentica nessuno dei suoi figli.</p>
+<p><i>Madre mia, prendimi per mano e portami a Gesù.</i></p>
+<h2 id="nov-immacolata-6" class="ng">Sesto giorno<span class="ngd"></span></h2>
+<h3>Donna dell'ascolto</h3>
+<p>Maria custodiva ogni cosa meditandola nel suo cuore. Sa fare silenzio per ascoltare la Parola e riconoscere Dio nei fatti di ogni giorno.</p>
+<p><i>Maria, insegnami ad ascoltare la Parola di Dio.</i></p>
+<h2 id="nov-immacolata-7" class="ng">Settimo giorno<span class="ngd"></span></h2>
+<h3>Ai piedi della croce</h3>
+<p>Maria rimane accanto al Figlio fino alla fine, nel dolore più grande, senza fuggire. È la fedeltà di chi ama fino in fondo.</p>
+<p><i>Madre addolorata, sostienimi nelle prove della vita.</i></p>
+<h2 id="nov-immacolata-8" class="ng">Ottavo giorno<span class="ngd"></span></h2>
+<h3>Donna vestita di sole</h3>
+<p>L'Apocalisse mostra una donna vestita di sole, con una corona di dodici stelle: è la Chiesa ed è Maria, segno di speranza per tutti noi.</p>
+<p><i>Maria, stella di speranza, illumina il mio cammino.</i></p>
+<h2 id="nov-immacolata-9" class="ng">Nono giorno<span class="ngd"></span></h2>
+<h3>Stella dell'Avvento</h3>
+<p>Maria è la Madre dell'attesa: con lei la Chiesa si prepara al Natale. Ci insegna ad attendere il Signore con un cuore vigilante e pieno di fiducia.</p>
+<p><i>Maria, preparami ad accogliere Gesù che viene.</i></p>
+<div class="nav"><a class="next" href="#novene">« Novene</a></div>
+</section>
+<section id="nov-giuseppe" data-up="novene" data-title="Novena di San Giuseppe">
+<div class="dh"><h1>Novena di San Giuseppe</h1><div class="ord" data-date="nov-giuseppe">IN PREPARAZIONE A SAN GIUSEPPE (19 MARZO)</div></div>
+<p class="nota">Si prega dal 10 al 18 marzo, in preparazione alla solennità di San Giuseppe, sposo della Beata Vergine Maria.</p>
+<h2>Preghiera di ogni giorno</h2>
+<p class="nota">Si recita ogni giorno, dopo la riflessione del giorno.</p>
+<p>A te, o beato Giuseppe, stretti dalla tribolazione ricorriamo, e fiduciosi invochiamo il tuo patrocinio, dopo quello della tua santissima Sposa. Per quel sacro vincolo di carità che ti strinse all'Immacolata Vergine Madre di Dio, e per l'amore paterno che portasti al fanciullo Gesù, riguarda, te ne preghiamo, con occhio benigno, la cara eredità che Gesù Cristo acquistò col suo sangue, e col tuo potere ed aiuto sovvieni ai nostri bisogni.</p>
+<p>Proteggi, o provvido custode della divina Famiglia, l'eletta prole di Gesù Cristo; allontana da noi, o padre amatissimo, la peste di errori e di vizi che ammorba il mondo; assistici propizio dal cielo in questa lotta col potere delle tenebre, o nostro fortissimo protettore; e come un tempo salvasti dalla morte la minacciata vita del pargoletto Gesù, così ora difendi la santa Chiesa di Dio dalle ostili insidie e da ogni avversità; e stendi ognora sopra ciascuno di noi il tuo patrocinio, affinché a tuo esempio e mediante il tuo soccorso possiamo virtuosamente vivere, piamente morire e conseguire l'eterna beatitudine in cielo. <b>Amen.</b></p>
+<p class="aut">Papa Leone XIII</p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="nov-giuseppe-1" class="ng">Primo giorno<span class="ngd"></span></h2>
+<h3>Uomo giusto</h3>
+<p>Il Vangelo dice di Giuseppe una cosa sola: era giusto. Non per le parole, ma per una vita che cerca in tutto la volontà di Dio.</p>
+<p><i>San Giuseppe, insegnami a vivere con rettitudine.</i></p>
+<h2 id="nov-giuseppe-2" class="ng">Secondo giorno<span class="ngd"></span></h2>
+<h3>Il silenzio di Giuseppe</h3>
+<p>Di Giuseppe non è riportata nemmeno una parola. Il suo silenzio è ascolto, preghiera, disponibilità: lascia parlare Dio.</p>
+<p><i>San Giuseppe, aiutami a fare silenzio per ascoltare Dio.</i></p>
+<h2 id="nov-giuseppe-3" class="ng">Terzo giorno<span class="ngd"></span></h2>
+<h3>Sposo di Maria</h3>
+<p>Giuseppe accoglie Maria con amore rispettoso e fedele, anche quando non capisce tutto. È custode della sua sposa e del mistero che porta in grembo.</p>
+<p><i>San Giuseppe, proteggi le nostre famiglie.</i></p>
+<h2 id="nov-giuseppe-4" class="ng">Quarto giorno<span class="ngd"></span></h2>
+<h3>Custode del Redentore</h3>
+<p>A Giuseppe Dio affida ciò che ha di più prezioso: suo Figlio. Lo custodisce, lo nutre, lo difende con il lavoro delle sue mani.</p>
+<p><i>San Giuseppe, custodisci Gesù nel mio cuore.</i></p>
+<h2 id="nov-giuseppe-5" class="ng">Quinto giorno<span class="ngd"></span></h2>
+<h3>Padre nella tenerezza</h3>
+<p>Gesù ha imparato da Giuseppe a dire «padre». Nella sua tenerezza paziente vediamo un riflesso della tenerezza di Dio.</p>
+<p><i>San Giuseppe, insegnami la tenerezza verso chi mi è affidato.</i></p>
+<h2 id="nov-giuseppe-6" class="ng">Sesto giorno<span class="ngd"></span></h2>
+<h3>Obbediente nella prova</h3>
+<p>Nei sogni Giuseppe riceve indicazioni difficili: prendere Maria con sé, fuggire in Egitto, tornare. Si alza e fa ciò che Dio chiede, senza rimandare.</p>
+<p><i>San Giuseppe, dammi il coraggio di fidarmi di Dio.</i></p>
+<h2 id="nov-giuseppe-7" class="ng">Settimo giorno<span class="ngd"></span></h2>
+<h3>Il lavoratore di Nazaret</h3>
+<p>Giuseppe guadagna il pane con il lavoro di falegname. Nella bottega di Nazaret il lavoro di ogni giorno diventa luogo di santità.</p>
+<p><i>San Giuseppe, benedici il mio lavoro e chi non ne ha.</i></p>
+<h2 id="nov-giuseppe-8" class="ng">Ottavo giorno<span class="ngd"></span></h2>
+<h3>Patrono della Chiesa</h3>
+<p>Come ha custodito Gesù e Maria, Giuseppe custodisce la Chiesa, che è il corpo di Cristo. A lui affidiamo il Papa, i sacerdoti e tutti i fedeli.</p>
+<p><i>San Giuseppe, proteggi la santa Chiesa.</i></p>
+<h2 id="nov-giuseppe-9" class="ng">Nono giorno<span class="ngd"></span></h2>
+<h3>Patrono della buona morte</h3>
+<p>Secondo la tradizione Giuseppe morì assistito da Gesù e Maria. Per questo lo invochiamo come patrono della buona morte.</p>
+<p><i>San Giuseppe, assistimi nell'ora della mia morte.</i></p>
+<div class="nav"><a class="next" href="#novene">« Novene</a></div>
+</section>
+<section id="nov-pentecoste" data-up="novene" data-title="Novena di Pentecoste">
+<div class="dh"><h1>Novena di Pentecoste</h1><div class="ord" data-date="nov-pentecoste">IN PREPARAZIONE A PENTECOSTE</div></div>
+<p class="nota">È la prima novena della Chiesa: gli Apostoli, con Maria, pregarono nel Cenacolo in attesa dello Spirito Santo. Si prega nei nove giorni tra l'Ascensione e la Pentecoste.</p>
+<h2>Preghiera di ogni giorno</h2>
+<p class="nota">Si recita ogni giorno, dopo la riflessione del giorno.</p>
+<p class="v">Vieni, Santo Spirito, riempi i cuori dei tuoi fedeli<br>e accendi in essi il fuoco del tuo amore.<br>Manda il tuo Spirito e tutto sarà creato.<br><b>E rinnoverai la faccia della terra.</b></p>
+<p>Preghiamo. O Dio, che hai istruito i cuori dei fedeli con la luce dello Spirito Santo, concedici di gustare nello stesso Spirito la vera sapienza e di godere sempre del suo conforto. Per Cristo nostro Signore. <b>Amen.</b></p>
+<p class="pn">Padre nostro, Ave Maria, sette Gloria al Padre</p>
+<h2 id="nov-pentecoste-1" class="ng">Primo giorno<span class="ngd"></span></h2>
+<h3>Lo Spirito Santo, dono del Padre</h3>
+<p>Gesù ha promesso di non lasciarci orfani: lo Spirito è il Consolatore che rimane sempre con noi. Chiediamo di desiderarlo davvero.</p>
+<p><i>Vieni, Spirito Santo, e abita nel mio cuore.</i></p>
+<h2 id="nov-pentecoste-2" class="ng">Secondo giorno<span class="ngd"></span></h2>
+<h3>Il dono della sapienza</h3>
+<p>La sapienza ci fa gustare le cose di Dio e vedere ogni cosa con i suoi occhi. Non è erudizione, ma il sapore della vita vissuta con Lui.</p>
+<p><i>Spirito Santo, donami la sapienza del cuore.</i></p>
+<h2 id="nov-pentecoste-3" class="ng">Terzo giorno<span class="ngd"></span></h2>
+<h3>Il dono dell'intelletto</h3>
+<p>L'intelletto ci fa entrare nel senso profondo della Parola e dei misteri della fede, come una luce che si accende dentro.</p>
+<p><i>Spirito Santo, aprimi alla comprensione della tua Parola.</i></p>
+<h2 id="nov-pentecoste-4" class="ng">Quarto giorno<span class="ngd"></span></h2>
+<h3>Il dono del consiglio</h3>
+<p>Il consiglio ci aiuta a scegliere bene nelle situazioni concrete, a riconoscere la strada che piace a Dio.</p>
+<p><i>Spirito Santo, guidami nelle mie scelte.</i></p>
+<h2 id="nov-pentecoste-5" class="ng">Quinto giorno<span class="ngd"></span></h2>
+<h3>Il dono della fortezza</h3>
+<p>La fortezza ci sostiene nella prova e ci dà coraggio per restare fedeli anche quando è difficile.</p>
+<p><i>Spirito Santo, sostienimi quando sono debole.</i></p>
+<h2 id="nov-pentecoste-6" class="ng">Sesto giorno<span class="ngd"></span></h2>
+<h3>Il dono della scienza</h3>
+<p>La scienza ci fa riconoscere nelle creature l'opera di Dio, senza farne idoli: tutto parla del Creatore.</p>
+<p><i>Spirito Santo, insegnami a lodare Dio nelle sue opere.</i></p>
+<h2 id="nov-pentecoste-7" class="ng">Settimo giorno<span class="ngd"></span></h2>
+<h3>Il dono della pietà</h3>
+<p>La pietà ci fa sentire figli amati di Dio e fratelli di tutti. Dà alla preghiera il calore della fiducia.</p>
+<p><i>Spirito Santo, fammi pregare come un figlio.</i></p>
+<h2 id="nov-pentecoste-8" class="ng">Ottavo giorno<span class="ngd"></span></h2>
+<h3>Il dono del timore di Dio</h3>
+<p>Il timore di Dio non è paura: è il rispetto di chi ama e non vuole perdere l'Amato.</p>
+<p><i>Spirito Santo, custodiscimi nell'amore di Dio.</i></p>
+<h2 id="nov-pentecoste-9" class="ng">Nono giorno<span class="ngd"></span></h2>
+<h3>I frutti dello Spirito</h3>
+<p>Amore, gioia, pace, pazienza, benevolenza, bontà, fedeltà, mitezza, dominio di sé: sono i segni che lo Spirito è all'opera in noi.</p>
+<p><i>Spirito Santo, fa' maturare in me i tuoi frutti.</i></p>
+<div class="nav"><a class="next" href="#novene">« Novene</a></div>
+</section>
+<section id="nov-sacrocuore" data-up="novene" data-title="Novena del Sacro Cuore">
+<div class="dh"><h1>Novena del Sacro Cuore</h1><div class="ord" data-date="nov-sacrocuore">IN PREPARAZIONE A IL SACRO CUORE DI GESÙ</div></div>
+<p class="nota">Si prega nei nove giorni che precedono la solennità del Sacratissimo Cuore di Gesù, il venerdì dopo la seconda domenica dopo Pentecoste.</p>
+<h2>Preghiera di ogni giorno</h2>
+<p class="nota">Si recita ogni giorno, dopo la riflessione del giorno.</p>
+<p>Cuore sacratissimo di Gesù, che tanto hai amato gli uomini, accogli la nostra preghiera. Ti affidiamo noi stessi, le nostre famiglie e tutti quelli che ci sono cari. Trasforma i nostri cuori di pietra in cuori di carne, capaci di amare come tu ami. Ricevi nel tuo Cuore ferito le nostre fatiche e consolaci con la tua pace. <b>Amen.</b></p>
+<p class="v">Gesù, mite e umile di cuore,<br><b>rendi il nostro cuore simile al tuo.</b></p>
+<p class="v">Sacro Cuore di Gesù,<br><b>confido in te.</b></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="nov-sacrocuore-1" class="ng">Primo giorno<span class="ngd"></span></h2>
+<h3>Il Cuore che ci ha amati per primo</h3>
+<p>Non siamo noi ad aver amato Dio, ma è Lui che ha amato noi per primo. Il Cuore di Gesù è il segno di questo amore che precede ogni nostro merito.</p>
+<p><i>Sacro Cuore di Gesù, fammi sentire il tuo amore.</i></p>
+<h2 id="nov-sacrocuore-2" class="ng">Secondo giorno<span class="ngd"></span></h2>
+<h3>Mite e umile di cuore</h3>
+<p>Gesù non chiede di imparare da Lui grandi imprese, ma la mitezza e l'umiltà. Lì il cuore trova riposo.</p>
+<p><i>Gesù, rendimi mite e umile come te.</i></p>
+<h2 id="nov-sacrocuore-3" class="ng">Terzo giorno<span class="ngd"></span></h2>
+<h3>Il Cuore trafitto</h3>
+<p>Sulla croce il costato di Gesù viene aperto da una lancia: ne escono sangue e acqua. È un cuore che si lascia ferire pur di donarsi tutto.</p>
+<p><i>Gesù, nascondimi nella ferita del tuo Cuore.</i></p>
+<h2 id="nov-sacrocuore-4" class="ng">Quarto giorno<span class="ngd"></span></h2>
+<h3>Sorgente di misericordia</h3>
+<p>Dal Cuore di Gesù sgorga una misericordia che non si esaurisce mai. Nessun peccato è più grande del suo perdono.</p>
+<p><i>Sacro Cuore, abbi misericordia di me peccatore.</i></p>
+<h2 id="nov-sacrocuore-5" class="ng">Quinto giorno<span class="ngd"></span></h2>
+<h3>Il Cuore e l'Eucaristia</h3>
+<p>Nell'Eucaristia il Cuore di Gesù batte ancora per noi: si fa pane per restare con noi tutti i giorni.</p>
+<p><i>Gesù, fa' che io ti riceva con amore.</i></p>
+<h2 id="nov-sacrocuore-6" class="ng">Sesto giorno<span class="ngd"></span></h2>
+<h3>Ristoro degli stanchi</h3>
+<p>«Venite a me, voi tutti che siete stanchi e oppressi, e io vi darò ristoro.» Il Cuore di Gesù è il luogo dove posare ogni peso.</p>
+<p><i>Gesù, ti affido le mie stanchezze.</i></p>
+<h2 id="nov-sacrocuore-7" class="ng">Settimo giorno<span class="ngd"></span></h2>
+<h3>Il Re delle famiglie</h3>
+<p>Molte famiglie si consacrano al Sacro Cuore e ne espongono l'immagine in casa. Gesù vuole abitare le nostre case e le nostre relazioni.</p>
+<p><i>Sacro Cuore, regna nella mia famiglia.</i></p>
+<h2 id="nov-sacrocuore-8" class="ng">Ottavo giorno<span class="ngd"></span></h2>
+<h3>Consolare il Cuore di Gesù</h3>
+<p>A Santa Margherita Maria Gesù mostrò il suo Cuore ferito dall'indifferenza. Possiamo consolarlo con l'amore, la preghiera e la riparazione.</p>
+<p><i>Gesù, voglio consolarti con il mio amore.</i></p>
+<h2 id="nov-sacrocuore-9" class="ng">Nono giorno<span class="ngd"></span></h2>
+<h3>Confidare in Lui</h3>
+<p>Tutta la devozione al Sacro Cuore si riassume in una parola: fiducia. Gesù ci chiede di affidarci a Lui in ogni circostanza.</p>
+<p><i>Sacro Cuore di Gesù, confido in te.</i></p>
+<div class="nav"><a class="next" href="#novene">« Novene</a></div>
+</section>
+<section id="viacrucis" data-up="indice">
+<div class="dh"><h1>Via Crucis</h1><div class="ord">LE QUATTORDICI STAZIONI</div></div>
+<p class="nota">Si prega soprattutto il venerdì, in particolare nei venerdì di Quaresima. A ogni stazione ci si ferma, si medita e si prega.</p>
+<h2>Preghiera iniziale</h2>
+<p><i>Nel nome del Padre e del Figlio e dello Spirito Santo. Amen.</i></p>
+<p>Signore Gesù, vogliamo seguirti lungo la via della croce. Donaci di accompagnarti con amore, di comprendere quanto ci hai amati e di unire le nostre sofferenze alle tue. <b>Amen.</b></p>
+<h2 id="stazione-1">I stazione</h2>
+<h3>Gesù è condannato a morte</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Pilato sa che Gesù è innocente, ma ha paura della folla e se ne lava le mani. Gesù tace e accetta una condanna ingiusta per amore nostro.</p>
+<p><i>Signore, perdonami quando giudico gli altri o mi tiro indietro per paura.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-2">II stazione</h2>
+<h3>Gesù è caricato della croce</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Gesù abbraccia la croce: non la subisce soltanto, la prende su di sé. Su quel legno porta i peccati e le sofferenze di tutti.</p>
+<p><i>Gesù, aiutami a portare con pazienza le croci di ogni giorno.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-3">III stazione</h2>
+<h3>Gesù cade la prima volta</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Il peso è troppo grande e Gesù cade. Il Figlio di Dio conosce la nostra debolezza, perché l'ha provata.</p>
+<p><i>Signore, quando cado, dammi la forza di rialzarmi.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-4">IV stazione</h2>
+<h3>Gesù incontra sua Madre</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Gli sguardi di Gesù e di Maria si incontrano. Nessuna parola: solo un amore che soffre insieme e non si arrende.</p>
+<p><i>Maria, stammi vicino nei momenti di dolore.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-5">V stazione</h2>
+<h3>Gesù è aiutato dal Cireneo</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Simone di Cirene torna dai campi ed è costretto a portare la croce. Quello che inizia per forza diventa un incontro che gli cambia la vita.</p>
+<p><i>Gesù, rendimi pronto ad aiutare chi è nel bisogno.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-6">VI stazione</h2>
+<h3>La Veronica asciuga il volto di Gesù</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Una donna si fa strada tra la folla e asciuga il volto di Gesù. Un piccolo gesto di tenerezza in mezzo a tanta crudeltà.</p>
+<p><i>Signore, fa' che io riconosca il tuo volto in chi soffre.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-7">VII stazione</h2>
+<h3>Gesù cade la seconda volta</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Gesù cade di nuovo, più stanco di prima. Ma si rialza ancora: il suo amore è più forte della fatica.</p>
+<p><i>Gesù, non permettere che mi scoraggi davanti ai miei sbagli.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-8">VIII stazione</h2>
+<h3>Gesù incontra le donne di Gerusalemme</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Le donne piangono per Lui, e Gesù, anche nel suo dolore, pensa a loro e le invita a guardare al proprio cuore.</p>
+<p><i>Signore, donami lacrime di vero pentimento.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-9">IX stazione</h2>
+<h3>Gesù cade la terza volta</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Vicino alla cima del Calvario Gesù cade ancora, a terra, senza forze. Eppure va fino in fondo, per noi.</p>
+<p><i>Gesù, sostienimi quando non ce la faccio più.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-10">X stazione</h2>
+<h3>Gesù è spogliato delle vesti</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>A Gesù tolgono anche le vesti: non gli resta più nulla. Si fa povero di tutto per arricchire noi.</p>
+<p><i>Signore, liberami dall'attaccamento alle cose.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-11">XI stazione</h2>
+<h3>Gesù è inchiodato sulla croce</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Le mani che hanno guarito e benedetto vengono inchiodate. E dalla croce Gesù prega: «Padre, perdona loro».</p>
+<p><i>Gesù, insegnami a perdonare come tu perdoni.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-12">XII stazione</h2>
+<h3>Gesù muore in croce</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>«Tutto è compiuto.» Gesù consegna il suo spirito al Padre. Nella sua morte il mondo riceve la vita.</p>
+<p><i>Signore Gesù, grazie per aver dato la vita per me.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-13">XIII stazione</h2>
+<h3>Gesù è deposto dalla croce</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Il corpo di Gesù viene posto tra le braccia di Maria. La Madre accoglie il Figlio morto, con un dolore pieno di fede.</p>
+<p><i>Maria, accogli anche me tra le tue braccia.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2 id="stazione-14">XIV stazione</h2>
+<h3>Gesù è deposto nel sepolcro</h3>
+<p class="v">Ti adoriamo, o Cristo, e ti benediciamo.<br><b>Perché con la tua santa croce hai redento il mondo.</b></p>
+<p>Il corpo di Gesù viene avvolto in un lenzuolo e posto nel sepolcro. Tutto sembra finito, ma è il silenzio che precede la risurrezione.</p>
+<p><i>Signore, fa' che nell'attesa io custodisca la speranza.</i></p>
+<p class="pn">Padre nostro, Ave Maria, Gloria al Padre</p>
+<h2>Preghiera finale</h2>
+<p>Signore Gesù, che per amore nostro hai percorso la via del Calvario, fa' che non dimentichiamo mai quanto ti siamo costati. Rendici forti nelle prove, pazienti nelle sofferenze e pronti ad aiutare chi porta una croce pesante. Per la tua passione e la tua morte, conduci noi e tutti i defunti alla gioia della risurrezione. <b>Amen.</b></p>
+<p class="nota">Si conclude con un Padre nostro, un'Ave Maria e un Gloria secondo le intenzioni del Santo Padre.</p>
+<div class="nav"><a class="next" href="#indice">« Indice</a></div>
+</section>
+<section id="coroncina" data-up="indice">
+<div class="dh"><h1>Coroncina della Divina Misericordia</h1><div class="ord">ALLE TRE DEL POMERIGGIO</div></div>
+<p class="nota">Gesù la insegnò a Santa Faustina Kowalska. Si recita con la corona del Rosario, soprattutto alle tre del pomeriggio, l'ora della sua morte in croce.</p>
+<h2>All'inizio</h2>
+<p><i>Nel nome del Padre e del Figlio e dello Spirito Santo. Amen.</i></p>
+<p class="v">O Sangue e Acqua, che scaturisti dal Cuore di Gesù<br>come sorgente di misericordia per noi,<br><b>confido in te.</b></p>
+<p class="pn">Padre nostro, Ave Maria, Credo</p>
+<h2>Sui grani del Padre nostro</h2>
+<p>Eterno Padre, ti offro il Corpo e il Sangue, l'Anima e la Divinità del tuo dilettissimo Figlio e Signore nostro Gesù Cristo, in espiazione dei nostri peccati e di quelli del mondo intero.</p>
+<h2>Sui grani dell'Ave Maria</h2>
+<p class="nota">Dieci volte.</p>
+<p class="v">Per la sua dolorosa Passione,<br><b>abbi misericordia di noi e del mondo intero.</b></p>
+<p class="nota">Si ripete per cinque decine.</p>
+<h2>Alla fine</h2>
+<p class="nota">Tre volte.</p>
+<p class="v">Santo Dio, Santo Forte, Santo Immortale,<br><b>abbi pietà di noi e del mondo intero.</b></p>
+<p class="v">Gesù, confido in te.</p>
+<div class="nav"><a class="next" href="#indice">« Indice</a></div>
+</section>
+<section id="litanie" data-up="indice">
+<div class="dh"><h1>Litanie lauretane</h1><div class="ord">LITANIE DELLA BEATA VERGINE MARIA</div></div>
+<p class="nota">Si recitano di solito al termine del Rosario, dopo la Salve Regina.</p>
+<p class="v">Signore, pietà. <b>Signore, pietà.</b><br>Cristo, pietà. <b>Cristo, pietà.</b><br>Signore, pietà. <b>Signore, pietà.</b><br>Cristo, ascoltaci. <b>Cristo, ascoltaci.</b><br>Cristo, esaudiscici. <b>Cristo, esaudiscici.</b></p>
+<p class="v">Padre del cielo, che sei Dio, <b>abbi pietà di noi.</b><br>Figlio, Redentore del mondo, che sei Dio,<br>Spirito Santo, che sei Dio,<br>Santa Trinità, unico Dio,</p>
+<p class="nota">A ogni invocazione si risponde: prega per noi.</p>
+<p class="v">Santa Maria, <b>prega per noi.</b><br>Santa Madre di Dio,<br>Santa Vergine delle vergini,<br>Madre di Cristo,<br>Madre della Chiesa,<br>Madre della misericordia,<br>Madre della divina grazia,<br>Madre della speranza,<br>Madre purissima,<br>Madre castissima,<br>Madre sempre vergine,<br>Madre immacolata,<br>Madre degna d'amore,<br>Madre ammirabile,<br>Madre del buon consiglio,<br>Madre del Creatore,<br>Madre del Salvatore,<br>Vergine prudentissima,<br>Vergine degna di onore,<br>Vergine degna di lode,<br>Vergine potente,<br>Vergine clemente,<br>Vergine fedele,<br>Specchio della santità divina,<br>Sede della Sapienza,<br>Causa della nostra letizia,<br>Tempio dello Spirito Santo,<br>Tabernacolo dell'eterna gloria,<br>Dimora tutta consacrata a Dio,<br>Rosa mistica,<br>Torre di Davide,<br>Torre d'avorio,<br>Casa d'oro,<br>Arca dell'alleanza,<br>Porta del cielo,<br>Stella del mattino,<br>Salute degli infermi,<br>Rifugio dei peccatori,<br>Conforto dei migranti,<br>Consolatrice degli afflitti,<br>Aiuto dei cristiani,<br>Regina degli Angeli,<br>Regina dei Patriarchi,<br>Regina dei Profeti,<br>Regina degli Apostoli,<br>Regina dei Martiri,<br>Regina dei veri cristiani,<br>Regina delle Vergini,<br>Regina di tutti i Santi,<br>Regina concepita senza peccato originale,<br>Regina assunta in cielo,<br>Regina del santo Rosario,<br>Regina della famiglia,<br>Regina della pace,</p>
+<p class="v">Agnello di Dio, che togli i peccati del mondo, <b>perdonaci, o Signore.</b><br>Agnello di Dio, che togli i peccati del mondo, <b>ascoltaci, o Signore.</b><br>Agnello di Dio, che togli i peccati del mondo, <b>abbi pietà di noi.</b></p>
+<p class="v">Prega per noi, santa Madre di Dio.<br><b>E saremo degni delle promesse di Cristo.</b></p>
+<p>Preghiamo. Concedi ai tuoi fedeli, Signore Dio nostro, di godere sempre la salute del corpo e dello spirito; per la gloriosa intercessione di Maria santissima, sempre vergine, salvaci dai mali che ora ci rattristano e guidaci alla gioia senza fine. Per Cristo nostro Signore. <b>Amen.</b></p>
+<div class="nav"><a class="next" href="#rosario">« Rosario</a><a class="next" href="#indice">Indice »</a></div>
+</section>
 <section id="promemoria" data-up="indice">
 <div class="dh"><h1>Promemoria</h1></div>
 <p class="nota">Ogni ora il libro controlla se c'è una preghiera da ricordarti. La notifica resta finché non premi «Completato» o «Posticipa 1 ora»; toccandola si apre la preghiera.</p>
@@ -1000,6 +1344,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 </div>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
 </main>
+<button type="button" id="esci-preghiera" aria-label="Esci dalla modalità preghiera">✕ Esci</button>
 <div class="velo" id="pm-dlg" hidden><div class="dlg" role="dialog" aria-labelledby="pm-dlg-t">
 <h2 id="pm-dlg-t">Posticipa</h2><p class="nota" id="pm-dlg-s"></p>
 <div class="scelte" id="pm-dlg-b"></div>
@@ -1069,6 +1414,7 @@ function render(id,top,dir){
   b.style.visibility = u ? 'visible' : 'hidden';
   if(u){b.href='#'+u; b.textContent='« '+document.getElementById(u).dataset.title;}
   setBar(id);
+  if(id=='indice'&&window.modoPreghiera) modoPreghiera(false);
   window.scrollTo(0,top||0);
 }
 function saveScroll(){
@@ -1161,7 +1507,7 @@ function salvaOrdine(mosso){
   salva('ordine',o.join(',')==ORIG.join(',')?'':o.join(','));
   disegnaOrdine(mosso);
 }
-var salvato=[]; try{salvato=(localStorage.getItem('ordine')||'').split(',');}catch(e){}
+var salvato=[]; try{salvato=(localStorage.getItem('ordine')||'').replace('#novena,','#novene,').replace(/#novena$/,'#novene').split(',');}catch(e){}
 if(salvato[0]){
   // prima i capitoli nell'ordine salvato, poi gli eventuali capitoli nuovi
   salvato.concat(ORIG.filter(function(h){return salvato.indexOf(h)<0;})).forEach(function(h){
@@ -1176,12 +1522,10 @@ var OGGI=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gau
 var vo=document.querySelector('[data-serie="'+OGGI+'"]');
 vo.classList.add('oggi'); vo.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
 document.getElementById('rosario-oggi').textContent='Oggi: '+vo.querySelector('.t').firstChild.textContent;
-// Indice: giorno della novena e primo mercoledì del mese (Rosario di San Giuseppe)
+// Indice: primo mercoledì del mese (Rosario di San Giuseppe)
 (function(){
-  var d=new Date(), g=d.getDate();
-  if(d.getMonth()==11&&g>=16&&g<=25)
-    document.getElementById('novena-oggi').textContent='Oggi: '+WD[d.getDay()]+' '+g+' dicembre · '+(g==25?'Natale':'giorno '+(g-15));
-  if(d.getDay()==3&&g<=7){
+  var d=new Date();
+  if(d.getDay()==3&&d.getDate()<=7){
     var v=document.getElementById('giuseppe-voce'); v.classList.add('oggi');
     v.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
     v.querySelector('.s').textContent='Oggi è il primo mercoledì del mese';
@@ -1246,19 +1590,259 @@ ris.addEventListener('click',function(e){
   var a=e.target.closest('a[data-k]'); if(!a) return;
   var el=voci[a.dataset.k].el; apri(''); setTimeout(function(){vaiA(el);},0);
 });
+// ---- Calendario: Pasqua, tempi liturgici, novene dell'anno ----
+var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function diffG(a,b){return Math.round((soloG(a)-soloG(b))/864e5);}
+function fmtG(d){return d.getDate()+' '+MESI[d.getMonth()];}
+// data di Pasqua (calendario gregoriano)
+function pasqua(y){
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+    h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
+  return new Date(y,Math.floor(n/31)-1,n%31+1);
+}
+// giorno della festa di ogni novena (la novena sono i nove giorni prima)
+var NOVENE={natale:function(y){return new Date(y,11,25);},'nov-immacolata':function(y){return new Date(y,11,8);},
+  'nov-giuseppe':function(y){return new Date(y,2,19);},'nov-pentecoste':function(y){return addG(pasqua(y),49);},
+  'nov-sacrocuore':function(y){return addG(pasqua(y),68);}};
+// novena in corso il giorno d: giorno 0 = vigilia (domani inizia), 1…9 = giorni della novena
+function novenaDi(d){
+  var r=null;
+  Object.keys(NOVENE).forEach(function(id){
+    var f=NOVENE[id](d.getFullYear()), n=10-diffG(f,d);
+    if(n>=0&&n<=9) r={id:id,giorno:n,festa:f};
+  });
+  return r;
+}
+// la prossima festa (quest'anno o, se è passata, l'anno prossimo)
+function prossimaFesta(id,d){var f=NOVENE[id](d.getFullYear()); return diffG(f,d)<0?NOVENE[id](d.getFullYear()+1):f;}
+var ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX',
+  'XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX','XXXI','XXXII','XXXIII','XXXIV'];
+// Feste e memorie del calendario romano a data fissa. b/r: festa (colore bianco o rosso); B/R: solennità
+var SANTI={'1-1':'B|Maria Santissima Madre di Dio','1-2':'|Santi Basilio Magno e Gregorio Nazianzeno','1-6':'B|Epifania del Signore',
+  '1-17':'|Sant\'Antonio abate','1-21':'|Sant\'Agnese','1-24':'|San Francesco di Sales','1-25':'b|Conversione di San Paolo apostolo',
+  '1-26':'|Santi Timoteo e Tito','1-28':'|San Tommaso d\'Aquino','1-31':'|San Giovanni Bosco','2-2':'b|Presentazione del Signore',
+  '2-3':'|San Biagio','2-5':'|Sant\'Agata','2-6':'|San Paolo Miki e compagni','2-10':'|Santa Scolastica',
+  '2-11':'|Beata Vergine Maria di Lourdes','2-14':'b|Santi Cirillo e Metodio, patroni d\'Europa','2-22':'b|Cattedra di San Pietro apostolo',
+  '3-7':'|Sante Perpetua e Felicita','3-19':'B|San Giuseppe, sposo della Beata Vergine Maria','3-25':'B|Annunciazione del Signore',
+  '4-23':'|San Giorgio','4-25':'r|San Marco evangelista','4-29':'b|Santa Caterina da Siena, patrona d\'Italia',
+  '5-1':'|San Giuseppe lavoratore','5-2':'|Sant\'Atanasio','5-3':'r|Santi Filippo e Giacomo apostoli','5-13':'|Beata Vergine Maria di Fatima',
+  '5-14':'r|San Mattia apostolo','5-26':'|San Filippo Neri','5-31':'b|Visitazione della Beata Vergine Maria','6-1':'|San Giustino',
+  '6-3':'|Santi Carlo Lwanga e compagni','6-11':'|San Barnaba apostolo','6-13':'|Sant\'Antonio di Padova','6-21':'|San Luigi Gonzaga',
+  '6-24':'B|Natività di San Giovanni Battista','6-28':'|Sant\'Ireneo','6-29':'R|Santi Pietro e Paolo apostoli',
+  '7-3':'r|San Tommaso apostolo','7-11':'b|San Benedetto, patrono d\'Europa','7-16':'|Beata Vergine Maria del Monte Carmelo',
+  '7-22':'b|Santa Maria Maddalena','7-23':'b|Santa Brigida, patrona d\'Europa','7-25':'r|San Giacomo apostolo',
+  '7-26':'|Santi Gioacchino e Anna','7-29':'|Santi Marta, Maria e Lazzaro','7-31':'|Sant\'Ignazio di Loyola',
+  '8-1':'|Sant\'Alfonso Maria de\' Liguori','8-4':'|San Giovanni Maria Vianney','8-6':'b|Trasfigurazione del Signore',
+  '8-8':'|San Domenico','8-9':'b|Santa Teresa Benedetta della Croce, patrona d\'Europa','8-10':'r|San Lorenzo','8-11':'|Santa Chiara',
+  '8-14':'|San Massimiliano Maria Kolbe','8-15':'B|Assunzione della Beata Vergine Maria','8-20':'|San Bernardo','8-21':'|San Pio X',
+  '8-22':'|Beata Vergine Maria Regina','8-24':'r|San Bartolomeo apostolo','8-27':'|Santa Monica','8-28':'|Sant\'Agostino',
+  '8-29':'|Martirio di San Giovanni Battista','9-3':'|San Gregorio Magno','9-5':'|Santa Teresa di Calcutta',
+  '9-8':'b|Natività della Beata Vergine Maria','9-12':'|Santissimo Nome di Maria','9-13':'|San Giovanni Crisostomo',
+  '9-14':'r|Esaltazione della Santa Croce','9-15':'|Beata Vergine Maria Addolorata','9-16':'|Santi Cornelio e Cipriano',
+  '9-20':'|Santi Andrea Kim e compagni','9-21':'r|San Matteo apostolo','9-23':'|San Pio da Pietrelcina','9-27':'|San Vincenzo de\' Paoli',
+  '9-29':'b|Santi Arcangeli Michele, Gabriele e Raffaele','9-30':'|San Girolamo','10-1':'|Santa Teresa di Gesù Bambino',
+  '10-2':'|Santi Angeli custodi','10-4':'b|San Francesco d\'Assisi, patrono d\'Italia','10-7':'|Beata Vergine Maria del Rosario',
+  '10-15':'|Santa Teresa di Gesù','10-17':'|Sant\'Ignazio di Antiochia','10-18':'r|San Luca evangelista','10-22':'|San Giovanni Paolo II',
+  '10-28':'r|Santi Simone e Giuda apostoli','11-1':'B|Tutti i Santi','11-2':'|Commemorazione di tutti i fedeli defunti',
+  '11-4':'|San Carlo Borromeo','11-9':'b|Dedicazione della Basilica Lateranense','11-10':'|San Leone Magno','11-11':'|San Martino di Tours',
+  '11-17':'|Santa Elisabetta d\'Ungheria','11-21':'|Presentazione della Beata Vergine Maria','11-22':'|Santa Cecilia',
+  '11-30':'r|Sant\'Andrea apostolo','12-3':'|San Francesco Saverio','12-7':'|Sant\'Ambrogio','12-8':'B|Immacolata Concezione della Beata Vergine Maria',
+  '12-13':'|Santa Lucia','12-14':'|San Giovanni della Croce','12-25':'B|Natale del Signore','12-26':'r|Santo Stefano, primo martire',
+  '12-27':'b|San Giovanni apostolo ed evangelista','12-28':'r|Santi Innocenti martiri'};
+var COLORI={viola:'#7b4fa8',rosa:'#e58fb4',bianco:'#ffffff',verde:'#2e8b3e',rosso:'#c0392b'};
+// tempo liturgico, colore e nome del giorno
+function liturgia(d){
+  d=soloG(d);
+  var y=d.getFullYear(), E=pasqua(y), q=diffG(d,E), dom=d.getDay()==0, sett=['Domenica','Lunedì','Martedì','Mercoledì'];
+  var n25=new Date(y,11,25), adv1=addG(n25,-(n25.getDay()||7)-21), ep=new Date(y,0,6), batt=addG(ep,7-ep.getDay());
+  var r={tempo:'Tempo ordinario',colore:'verde',nome:'',santo:'',pasquale:false,quaresima:false};
+  if(d>=adv1&&d<n25){
+    var w=Math.floor(diffG(d,adv1)/7); r.tempo='Tempo di Avvento'; r.colore='viola';
+    if(dom){r.nome=ROM[w]+' domenica di Avvento'; if(w==2) r.colore='rosa';}
+  } else if(d>=n25||d<=batt){
+    r.tempo='Tempo di Natale'; r.colore='bianco';
+    if(+d==+batt) r.nome='Battesimo del Signore';
+    if(d.getMonth()==11){ // Santa Famiglia: la domenica fra Natale e Capodanno, altrimenti il 30 dicembre
+      var sf=new Date(y,11,30); for(var g=26;g<=31;g++) if(new Date(y,11,g).getDay()==0) sf=new Date(y,11,g);
+      if(+d==+sf) r.nome='Santa Famiglia di Gesù, Maria e Giuseppe';
+    }
+  } else if(q>=-46&&q<0){
+    r.quaresima=true; r.colore='viola'; r.tempo=q<-7?'Tempo di Quaresima':q<-3?'Settimana santa':'Triduo pasquale';
+    if(q==-46) r.nome='Mercoledì delle Ceneri';
+    else if(q==-7){r.nome='Domenica delle Palme'; r.colore='rosso';}
+    else if(q>-7&&q<-3) r.nome=sett[q+7]+' santo';
+    else if(q==-3){r.nome='Giovedì santo'; r.colore='bianco';}
+    else if(q==-2){r.nome='Venerdì santo'; r.colore='rosso';}
+    else if(q==-1) r.nome='Sabato santo';
+    else if(dom){var lq=(q+42)/7; r.nome=ROM[lq]+' domenica di Quaresima'; if(lq==3) r.colore='rosa';}
+  } else if(q>=0&&q<=49){
+    r.pasquale=true; r.tempo='Tempo di Pasqua'; r.colore='bianco';
+    if(q==0) r.nome='Pasqua di Risurrezione';
+    else if(q==1) r.nome='Lunedì dell\'Angelo';
+    else if(q==7) r.nome='II domenica di Pasqua · della Divina Misericordia';
+    else if(q==42) r.nome='Ascensione del Signore';
+    else if(q==49){r.nome='Pentecoste'; r.colore='rosso';}
+    else if(dom) r.nome=ROM[q/7]+' domenica di Pasqua';
+  } else {
+    var cr=addG(adv1,-7);
+    if(dom) r.nome=ROM[d<E?Math.floor(diffG(d,batt)/7):33-diffG(cr,d)/7]+' domenica del Tempo ordinario';
+    var mob={50:'Beata Vergine Maria Madre della Chiesa',56:'Santissima Trinità',63:'Corpus Domini',68:'Sacratissimo Cuore di Gesù',69:'Cuore Immacolato della Beata Vergine Maria'};
+    if(mob[q]){r.nome=mob[q]; if(q!=50&&q!=69) r.colore='bianco';}
+    if(+d==+cr){r.nome='Nostro Signore Gesù Cristo Re dell\'universo'; r.colore='bianco';}
+  }
+  var s=SANTI[(d.getMonth()+1)+'-'+d.getDate()];
+  if(s){
+    s=s.split('|'); r.santo=s[1];
+    // la festa dà il suo colore, ma non prevale sulla domenica (la solennità sì); nel Triduo niente feste
+    if(s[0]&&(s[0]==s[0].toUpperCase()||!dom)&&!(q>=-3&&q<0)) r.colore=s[0].toLowerCase()=='r'?'rosso':'bianco';
+  }
+  return r;
+}
+// Una frase per ogni giorno, a rotazione
+var FRASI=['«Signore, da chi andremo? Tu hai parole di vita eterna.» (Gv 6,68)','«Il Signore è il mio pastore: non manco di nulla.» (Sal 23,1)',
+  '«Venite a me, voi tutti che siete stanchi e oppressi, e io vi darò ristoro.» (Mt 11,28)','«Non temere, perché io sono con te.» (Is 41,10)',
+  '«Rimanete nel mio amore.» (Gv 15,9)','«Chiedete e vi sarà dato, cercate e troverete.» (Mt 7,7)','«Dio è amore.» (1Gv 4,8)',
+  '«Ecco, io sono con voi tutti i giorni, fino alla fine del mondo.» (Mt 28,20)','«Fate quello che vi dirà.» (Gv 2,5)',
+  '«Gustate e vedete com\'è buono il Signore.» (Sal 34,9)','«Siate misericordiosi, come il Padre vostro è misericordioso.» (Lc 6,36)',
+  '«Io sono la luce del mondo.» (Gv 8,12)','«Beati i puri di cuore, perché vedranno Dio.» (Mt 5,8)','«Tutto posso in colui che mi dà la forza.» (Fil 4,13)',
+  '«Lampada per i miei passi è la tua parola.» (Sal 119,105)','«Amatevi gli uni gli altri come io ho amato voi.» (Gv 15,12)',
+  '«Signore, insegnaci a pregare.» (Lc 11,1)','«L\'anima mia magnifica il Signore.» (Lc 1,46)','«Io sono la risurrezione e la vita.» (Gv 11,25)',
+  '«In te, Signore, mi sono rifugiato.» (Sal 31,2)','«Pace a voi!» (Gv 20,19)','«Siate sempre lieti nel Signore.» (Fil 4,4)',
+  '«Mio Signore e mio Dio!» (Gv 20,28)','«Getta sul Signore il tuo affanno ed egli ti sosterrà.» (Sal 55,23)',
+  '«Ecco la serva del Signore.» (Lc 1,38)','«Dove due o tre sono riuniti nel mio nome, lì sono io in mezzo a loro.» (Mt 18,20)',
+  '«Gesù, ricordati di me quando entrerai nel tuo regno.» (Lc 23,42)','«Il Signore è mia luce e mia salvezza.» (Sal 27,1)',
+  '«Non sia fatta la mia, ma la tua volontà.» (Lc 22,42)','«Rallegratevi, perché i vostri nomi sono scritti nei cieli.» (Lc 10,20)',
+  '«Pregate incessantemente.» (1Ts 5,17)'];
+var LIT=liturgia(new Date());
+function titoloSez(id){var s=document.getElementById(id); return id=='natale'?'Novena di Natale':s.dataset.title||s.querySelector('h1').textContent;}
+// Preghiera del giorno in cima all'indice; d = dati dei promemoria (null se non disponibili)
+function disegnaOggi(d){
+  var oggi=new Date(), y=oggi.getFullYear(), nv=novenaDi(oggi), voci=[];
+  var on=function(id){return d&&d.conf[id]&&d.conf[id].on;}, fatto=function(id){return d&&d.stato.fatti[id];};
+  document.getElementById('og-data').textContent=WD[oggi.getDay()]+' '+fmtG(oggi)+' '+y;
+  document.getElementById('og-tempo').textContent=LIT.tempo+' · colore '+LIT.colore;
+  document.getElementById('og-pallino').style.background=COLORI[LIT.colore];
+  document.getElementById('og-nome').textContent=LIT.nome; document.getElementById('og-nome').hidden=!LIT.nome;
+  document.getElementById('og-santo').textContent=LIT.santo; document.getElementById('og-santo').hidden=!LIT.santo;
+  document.getElementById('og-frase').textContent=FRASI[Math.floor(diffG(oggi,new Date(y,0,0)))%FRASI.length];
+  if(nv&&nv.id=='natale') voci.push(nv.giorno?['#g'+nv.giorno,'Novena di Natale · giorno '+nv.giorno,d&&d.novena[y+'-g'+nv.giorno]]
+    :['#novena','Domani inizia la Novena di Natale']);
+  else if(nv) voci.push(nv.giorno?['#'+nv.id,titoloSez(nv.id)+' · giorno '+nv.giorno,fatto('novene')]:['#'+nv.id,'Domani inizia la '+titoloSez(nv.id)]);
+  if(oggi.getMonth()==11&&oggi.getDate()==25) voci.push(['#natale','Natale · la riflessione del giorno',d&&d.novena[y+'-natale']]);
+  if(LIT.quaresima&&oggi.getDay()==5) voci.push(['#viacrucis','Via Crucis · venerdì di Quaresima',fatto('viacrucis')]);
+  voci.push(['#'+OGGI,'Santo Rosario · '+vo.querySelector('.t').firstChild.textContent,fatto('rosario')]);
+  if(oggi.getDay()==3&&oggi.getDate()<=7) voci.push(['#giuseppe','Rosario di San Giuseppe · primo mercoledì',fatto('giuseppe')]);
+  if(on('coroncina')||LIT.nome.indexOf('Misericordia')>=0) voci.push(['#coroncina','Coroncina della Divina Misericordia · alle 15',fatto('coroncina')]);
+  if(on('brigida')) voci.push(['#brigida','Preghiere di Santa Brigida',fatto('brigida')]);
+  if(on('gregorio')) voci.push(['#gregorio','Orazione di San Gregorio Papa',fatto('gregorio')]);
+  if(LIT.pasquale) voci.push(['#comuni','Regina Coeli al posto dell\'Angelus']);
+  var l=document.getElementById('og-lista'); l.innerHTML='';
+  voci.forEach(function(v){
+    var a=document.createElement('a'); a.href=v[0]; a.innerHTML='<span></span>'+(v[2]?'<span class="segno si" title="Fatto">✓</span>':'<span>›</span>');
+    a.firstChild.textContent=v[1]; l.appendChild(a);
+  });
+}
+// Novene: date di quest'anno, giorno in corso e voce nell'indice
+(function(){
+  var oggi=new Date(), nv=novenaDi(oggi), voce=document.getElementById('novena-oggi'), prima=null;
+  document.querySelectorAll('#novene [data-nov]').forEach(function(a){
+    var id=a.dataset.nov, f=prossimaFesta(id,oggi), s=a.querySelector('.s');
+    if(id!='natale') s.textContent='Dal '+fmtG(addG(f,-9))+' al '+fmtG(addG(f,-1))+(f.getFullYear()!=oggi.getFullYear()?' '+f.getFullYear():'');
+    if(!prima||f<prima.f) prima={id:id,f:f};
+    var sez=document.getElementById(id);
+    if(id!='natale') sez.querySelectorAll('.ngd').forEach(function(x,i){x.textContent=' · '+fmtG(addG(f,i-9));});
+    if(!nv||nv.id!=id) return;
+    a.classList.add('oggi'); a.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    if(id=='natale'||!nv.giorno) return;
+    var h=document.getElementById(id+'-'+nv.giorno); h.insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    sez.querySelector('.nota').insertAdjacentHTML('afterend','<div class="salti"><button type="button" data-vai="'+h.id+'">Vai al giorno di oggi · giorno '+nv.giorno+'</button></div>');
+  });
+  var d=oggi.getDate();
+  if(oggi.getMonth()==11&&d==25) voce.textContent='Oggi è Natale';
+  else if(nv) voce.textContent=nv.giorno?'Oggi: '+titoloSez(nv.id)+' · giorno '+nv.giorno:'Domani inizia la '+titoloSez(nv.id);
+  else voce.textContent='Prossima: '+titoloSez(prima.id)+', dal '+fmtG(addG(prima.f,-9));
+  if(nv&&nv.giorno){var v=document.getElementById('novene-voce'); v.classList.add('oggi');
+    v.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');}
+  if(LIT.quaresima&&oggi.getDay()==5){var vc=document.querySelector('#capitoli a[href="#viacrucis"]'); vc.classList.add('oggi');
+    vc.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');}
+  // Preghiere comuni: Regina Coeli nel tempo pasquale, Angelus nel resto dell'anno
+  document.getElementById(LIT.pasquale?'reginacoeli':'angelus').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+})();
+disegnaOggi(null);
+// ---- Preferiti, condivisione e modalità preghiera: una riga di pulsanti in cima a ogni pagina ----
+var PREF=[]; try{PREF=JSON.parse(localStorage.getItem('preferiti')||'[]');}catch(e){}
+function disegnaPreferiti(){
+  var box=document.getElementById('preferiti'); box.innerHTML='';
+  PREF=PREF.filter(function(id){var s=document.getElementById(id); return s&&s.tagName=='SECTION';});
+  PREF.forEach(function(id){
+    var a=document.createElement('a'); a.className='te'; a.href='#'+id; a.innerHTML='<span class="t"></span>';
+    a.firstChild.textContent='★ '+titolo(document.getElementById(id)); box.appendChild(a);
+  });
+  document.getElementById('preferiti-box').hidden=!PREF.length;
+  document.querySelectorAll('.az-pref').forEach(function(b){
+    var on=PREF.indexOf(b.dataset.s)>=0; b.textContent=on?'★ Nei preferiti':'☆ Preferito'; b.classList.toggle('sel',on);});
+}
+// le pagine-elenco hanno solo la stella
+var ELENCHI=['novena','novene','rosario'];
+document.querySelectorAll('main section').forEach(function(s){
+  if(s.id=='indice'||s.id=='promemoria') return;
+  var el=s.firstElementChild, r=document.createElement('div');
+  while(el.nextElementSibling&&el.nextElementSibling.matches('h1,.dh')) el=el.nextElementSibling;
+  r.className='azioni';
+  r.innerHTML='<button type="button" class="az-pref" data-s="'+s.id+'"></button>'+(ELENCHI.indexOf(s.id)>=0?'':
+    '<button type="button" class="az-cond">Condividi</button><button type="button" class="az-preg">Modalità preghiera</button>');
+  el.parentNode.insertBefore(r,el.nextSibling);
+});
+disegnaPreferiti();
+// testo della pagina da mandare (WhatsApp o altre app scelte dal telefono)
+function testoDi(s){
+  var righe=[titolo(s)];
+  s.querySelectorAll('h2,h3,h4,p').forEach(function(el){
+    if(el.closest('details,.nav,.azioni,.namebox')) return;
+    var t=el.innerText.replace(/\s*Oggi$/,'').trim(); if(t) righe.push(t);
+  });
+  return righe.join('\n\n');
+}
+var blocco=null;
+function tieniAcceso(){
+  if('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function(l){blocco=l;}).catch(function(){});
+}
+// Modalità preghiera: niente barra, testo più grande, schermo sempre acceso
+function modoPreghiera(on){
+  if(document.body.classList.contains('preghiera')==on) return;
+  document.body.classList.toggle('preghiera',on); apri('');
+  if(on){
+    tieniAcceso();
+    if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+  } else {
+    if(blocco){blocco.release(); blocco=null;}
+    if(document.fullscreenElement) document.exitFullscreen().catch(function(){});
+  }
+}
+document.getElementById('esci-preghiera').onclick=function(){modoPreghiera(false);};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&document.body.classList.contains('preghiera')) tieniAcceso();});
+// uscendo dallo schermo intero (es. col tasto indietro) si esce anche dalla modalità
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement) modoPreghiera(false);});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.azioni button'); if(!b) return;
+  var s=b.closest('section');
+  if(b.classList.contains('az-pref')){
+    var i=PREF.indexOf(s.id); if(i<0) PREF.push(s.id); else PREF.splice(i,1);
+    salva('preferiti',PREF.length?JSON.stringify(PREF):''); disegnaPreferiti();
+  } else if(b.classList.contains('az-cond')){
+    var t=testoDi(s);
+    if(navigator.share) navigator.share({title:titolo(s),text:t}).catch(function(){});
+    else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+  } else modoPreghiera(true);
+});
 setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
-// Versione (va cambiata insieme a VERSIONE in sw.js): nelle impostazioni si vede quella della
-// pagina e quella della parte che gestisce notifiche e offline; devono essere uguali
-var VERSIONE='10';
+// Versione mostrata nelle impostazioni: va aumentata a ogni modifica, insieme a VERSIONE in sw.js
+var VERSIONE='11';
 document.getElementById('ver').textContent='Versione '+VERSIONE;
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0){
-  navigator.serviceWorker.addEventListener('message',function(e){
-    if(e.data&&e.data.versione) document.getElementById('ver').textContent='Versione '+VERSIONE+' · notifiche '+e.data.versione;
-  });
-  navigator.serviceWorker.ready.then(function(r){if(r.active) r.active.postMessage('versione');});
-}
 document.getElementById('aggiorna').onclick=function(){
   this.textContent='Aggiorno…';
   var fatto=function(){location.reload();};
@@ -1270,9 +1854,12 @@ document.getElementById('aggiorna').onclick=function(){
 var VAPID='BLsRHhez96T-fPeFVTisH9uDDxt0BP5TZXNRY5RpIkBuAZqcYX3J0FaJJMtR4hZGwaZstHMhmeexsxJHUGnZysU';
 var PM=[['novena','Novena di Natale (avviso il 15, poi dal 16 al 25 dicembre)',18],['rosario','Santo Rosario',20],
   ['brigida','Preghiere di Santa Brigida',9],['gregorio','Orazione di San Gregorio Papa',9],
-  ['giuseppe','Rosario di San Giuseppe (primo mercoledì del mese)',18]];
+  ['giuseppe','Rosario di San Giuseppe (primo mercoledì del mese)',18],
+  ['novene','Altre novene (avviso il giorno prima, poi ogni giorno)',18],['coroncina','Coroncina della Divina Misericordia',15],
+  ['viacrucis','Via Crucis (venerdì di Quaresima)',15]];
 var PM_SEZ={brigida:'brigida',gregorio:'gregorio',giuseppe:'giuseppe',natale:'novena',
-  gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario'};
+  gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario',coroncina:'coroncina',viacrucis:'viacrucis',
+  'nov-immacolata':'novene','nov-giuseppe':'novene','nov-pentecoste':'novene','nov-sacrocuore':'novene'};
 for(var gi=1;gi<=9;gi++) PM_SEZ['g'+gi]='novena';
 var pmOk='serviceWorker' in navigator&&'PushManager' in window&&'caches' in window&&window.isSecureContext&&location.protocol.indexOf('http')==0;
 function pmGiorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -1311,7 +1898,7 @@ function pmBottoni(d){
     b.hidden=!on; b.disabled=!!d.stato.fatti[id];
     b.textContent=d.stato.fatti[id]?'✓ Completato per oggi':'✓ Fatto per oggi';
   });
-  novenaSegni(d);
+  novenaSegni(d); disegnaOggi(d);
 }
 function pmLista(d){
   var l=document.getElementById('pm-lista'); l.innerHTML='';

@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='10';
+var VERSIONE='11';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -35,6 +35,19 @@ self.addEventListener('fetch',function(e){
 var DATI='libro-dati', CHIAVE='./promemoria-dati', ORA=3600000;
 var SERIE=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gaudiosi'];
 var NOMI={gaudiosi:'Misteri gaudiosi',luminosi:'Misteri della luce',dolorosi:'Misteri dolorosi',gloriosi:'Misteri gloriosi'};
+function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function diffG(a,b){return Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);}
+// data di Pasqua (calendario gregoriano), uguale a quella in libro-preghiere.html
+function pasqua(y){
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+    h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
+  return new Date(y,Math.floor(n/31)-1,n%31+1);
+}
+// le altre novene: nome e giorno della festa (la novena sono i nove giorni prima)
+var NOVENE={'nov-immacolata':["Novena dell'Immacolata",function(y){return new Date(y,11,8);}],
+  'nov-giuseppe':['Novena di San Giuseppe',function(y){return new Date(y,2,19);}],
+  'nov-pentecoste':['Novena di Pentecoste',function(y){return addG(pasqua(y),49);}],
+  'nov-sacrocuore':['Novena del Sacro Cuore',function(y){return addG(pasqua(y),68);}]};
 // per ogni promemoria: titolo e, per la data d, testo e pagina da aprire (null = oggi non serve)
 var PROMEMORIA={
   rosario:{titolo:'Santo Rosario',oggi:function(d){var s=SERIE[d.getDay()];return {corpo:'Oggi: '+NOMI[s],url:'#'+s};}},
@@ -46,7 +59,19 @@ var PROMEMORIA={
   brigida:{titolo:'Preghiere di Santa Brigida',oggi:function(){return {corpo:'Le sette orazioni di oggi',url:'#brigida'};}},
   gregorio:{titolo:'Orazione di San Gregorio Papa',oggi:function(){return {corpo:"L'orazione di oggi per le anime del Purgatorio",url:'#gregorio'};}},
   giuseppe:{titolo:'Rosario di San Giuseppe',oggi:function(d){
-    return d.getDay()==3&&d.getDate()<=7?{corpo:'Oggi è il primo mercoledì del mese',url:'#giuseppe'}:null;}}
+    return d.getDay()==3&&d.getDate()<=7?{corpo:'Oggi è il primo mercoledì del mese',url:'#giuseppe'}:null;}},
+  novene:{titolo:'Novena',oggi:function(d){
+    var r=null;
+    Object.keys(NOVENE).forEach(function(id){
+      var n=10-diffG(NOVENE[id][1](d.getFullYear()),d);
+      if(n==0) r={titolo:NOVENE[id][0],corpo:'Domani inizia la novena',url:'#'+id};
+      else if(n>=1&&n<=9) r={titolo:NOVENE[id][0],corpo:'Giorno '+n,url:'#'+id};
+    });
+    return r;}},
+  coroncina:{titolo:'Coroncina della Divina Misericordia',oggi:function(){return {corpo:"È l'ora della Misericordia",url:'#coroncina'};}},
+  viacrucis:{titolo:'Via Crucis',oggi:function(d){
+    var q=diffG(d,pasqua(d.getFullYear()));
+    return d.getDay()==5&&q>=-46&&q<0?{corpo:'Venerdì di Quaresima',url:'#viacrucis'}:null;}}
 };
 function giorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function leggi(){
@@ -78,7 +103,7 @@ function daMostrare(d,ora){
 function mostra(id,p,silenzioso){
   return self.registration.getNotifications({tag:id}).then(function(n){
     if(n.length) return; // è già lì
-    return self.registration.showNotification(PROMEMORIA[id].titolo,{
+    return self.registration.showNotification(p.titolo||PROMEMORIA[id].titolo,{
       body:p.corpo, tag:id, icon:'icona-192.png', requireInteraction:true, silent:!!silenzioso,
       actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
       data:{id:id,url:p.url,sez:p.sez}});

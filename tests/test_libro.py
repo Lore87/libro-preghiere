@@ -22,9 +22,37 @@ class TestLibro(unittest.TestCase):
 
     def test_capitoli_nell_indice(self):
         indice = self.sez["indice"][1]
-        for cap in ("novena", "rosario", "brigida", "gregorio"):
+        for cap in ("novene", "rosario", "brigida", "gregorio"):
             self.assertIn(cap, self.sez)
             self.assertIn('href="#%s"' % cap, indice)
+
+    def test_tutte_le_novene_nello_stesso_capitolo(self):
+        novene = self.sez["novene"][1]
+        for nov in ("novena", "nov-immacolata", "nov-giuseppe", "nov-pentecoste", "nov-sacrocuore"):
+            self.assertIn('href="#%s"' % nov, novene)
+            self.assertIn('data-up="novene"', self.sez[nov][0])
+        for nov in ("nov-immacolata", "nov-giuseppe", "nov-pentecoste", "nov-sacrocuore"):
+            self.assertEqual(self.sez[nov][1].count('class="ng"'), 9, nov)
+
+    def test_via_crucis_coroncina_litanie(self):
+        indice = self.sez["indice"][1]
+        for cap in ("viacrucis", "coroncina", "litanie"):
+            self.assertIn('href="#%s"' % cap, indice)
+        self.assertEqual(self.sez["viacrucis"][1].count(" stazione</h2>"), 14)
+        self.assertIn("Per la sua dolorosa Passione", self.sez["coroncina"][1])
+        self.assertIn("Regina della pace", self.sez["litanie"][1])
+        self.assertIn('href="#litanie"', self.sez["rosario-come"][1])
+
+    def test_oggi_preferiti_preghiera_condividi(self):
+        indice = self.sez["indice"][1]
+        for id_ in ("og-lista", "og-tempo", "preferiti-box"):
+            self.assertIn('id="%s"' % id_, indice)
+        for cosa in ("function liturgia(", "function pasqua(", "navigator.share", "wakeLock", "'preferiti'"):
+            self.assertIn(cosa, self.html)
+        self.assertIn('id="esci-preghiera"', self.html)
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        for pm in ("novene:", "coroncina:", "viacrucis:"):
+            self.assertIn(pm, sw)
 
     def test_preghiere_iniziali_complete_in_ogni_giorno(self):
         for i in range(1, 10):

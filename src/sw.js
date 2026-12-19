@@ -1,7 +1,108 @@
-// Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
-// internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
-// VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='18';
+// Fa funzionare l'app anche senza internet e mostra i promemoria.
+// Il blocco "REGOLE COMUNI" qui sotto è identico a quello in libro-preghiere.html: si cambia in tutti e due.
+// ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
+// Versione mostrata nelle impostazioni: va aumentata a ogni modifica
+var VERSIONE='19';
+var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function diffG(a,b){return Math.round((soloG(a)-soloG(b))/864e5);}
+function fmtG(d){return d.getDate()+' '+MESI[d.getMonth()];}
+function giorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+// data di Pasqua (calendario gregoriano)
+function pasqua(y){
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+    h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
+  return new Date(y,Math.floor(n/31)-1,n%31+1);
+}
+// Novene: la novena sono i nove giorni prima della festa (giorno 0 = vigilia, «domani inizia»).
+// pm: la voce in "Le mie preghiere", se diversa dall'id. La Novena di Natale ha una pagina per giorno
+// (pagina) e un giorno 10, Natale; le altre novene stanno tutte in una pagina.
+var NOVENE={
+  natale:{titolo:'Novena di Natale',pm:'novena',ultimo:10,festa:function(y){return new Date(y,11,25);},
+    pagina:function(n){return n==0?'novena':n==10?'natale':'g'+n;}},
+  'nov-immacolata':{titolo:"Novena dell'Immacolata",festa:function(y){return new Date(y,11,8);}},
+  'nov-giuseppe':{titolo:'Novena di San Giuseppe',festa:function(y){return new Date(y,2,19);}},
+  'nov-pompei':{titolo:'Novena alla Madonna di Pompei',festa:function(y){return new Date(y,4,8);}},
+  'nov-rita':{titolo:'Novena di Santa Rita',festa:function(y){return new Date(y,4,22);}},
+  'nov-antonio':{titolo:"Novena di Sant'Antonio",festa:function(y){return new Date(y,5,13);}},
+  'nov-pentecoste':{titolo:'Novena di Pentecoste',festa:function(y){return addG(pasqua(y),49);}},
+  'nov-sacrocuore':{titolo:'Novena del Sacro Cuore',festa:function(y){return addG(pasqua(y),68);}}
+};
+function novPm(id){return NOVENE[id].pm||id;}
+function novPagina(id,n){var v=NOVENE[id]; return v.pagina?v.pagina(n):id;}
+// chiave del giorno n completato, senza l'anno: 'g3' o 'natale' per Natale, 'nov-rita-3' per le altre
+function novSez(id,n){return NOVENE[id].pagina?novPagina(id,n):id+'-'+n;}
+// novene in corso il giorno d (possono essere più d'una, es. Santa Rita e Pentecoste)
+function noveneDi(d){
+  var r=[];
+  Object.keys(NOVENE).forEach(function(id){
+    var f=NOVENE[id].festa(d.getFullYear()), n=10-diffG(f,d);
+    if(n>=0&&n<=(NOVENE[id].ultimo||9)) r.push({id:id,giorno:n,festa:f});
+  });
+  return r;
+}
+// la prossima festa: quest'anno o, se la novena è già finita, l'anno prossimo
+function prossimaFesta(id,d){
+  var v=NOVENE[id], f=v.festa(d.getFullYear());
+  return diffG(addG(f,(v.ultimo||9)-10),d)<0?v.festa(d.getFullYear()+1):f;
+}
+var SERIE=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gaudiosi'];
+var NOMI_SERIE={gaudiosi:'Misteri gaudiosi',luminosi:'Misteri della luce',dolorosi:'Misteri dolorosi',gloriosi:'Misteri gloriosi'};
+// San Gregorio: giorni recitati di fila (fino a oggi se già recitata, altrimenti fino a ieri);
+// saltato = un mese iniziato e interrotto prima dei 30 giorni
+function serieGregorio(fatti,oggi){
+  var s={}; (fatti||[]).forEach(function(k){s[k]=1;});
+  var o=soloG(oggi), fatto=!!s[giorno(o)], g=fatto?o:addG(o,-1), n=0, m=0, k=0;
+  while(s[giorno(g)]){n++; g=addG(g,-1);}
+  var u=addG(o,-1); while(!s[giorno(u)]&&k<60){u=addG(u,-1); k++;}
+  while(s[giorno(u)]){m++; u=addG(u,-1);}
+  return {n:n,fatto:fatto,saltato:!n&&m%30!=0,giorno:fatto?(n-1)%30+1:n%30+1};
+}
+// Cosa c'è da pregare il giorno d: {preghiera: {titolo, corpo, url, sez = giorno di novena, fatto}}.
+// Lo usano la preghiera del giorno nell'indice e le notifiche.
+function daPregare(d,dati){
+  var r={}, s=SERIE[d.getDay()], q=diffG(d,pasqua(d.getFullYear())), g=serieGregorio(dati&&dati.gregorio,d);
+  noveneDi(d).forEach(function(nv){
+    var n=nv.giorno;
+    r[novPm(nv.id)]={titolo:NOVENE[nv.id].titolo,url:'#'+novPagina(nv.id,n),sez:n?novSez(nv.id,n):'',
+      corpo:n==0?'Domani inizia la novena':n==10?'Oggi è Natale':'Giorno '+n+' · '+fmtG(d)};
+  });
+  r.rosario={titolo:'Santo Rosario',corpo:NOMI_SERIE[s],url:'#'+s};
+  if(d.getDay()==3&&d.getDate()<=7) r.giuseppe={titolo:'Rosario di San Giuseppe',corpo:'Primo mercoledì del mese',url:'#giuseppe'};
+  if(d.getDay()==5) r.addolorata={titolo:"Coroncina dell'Addolorata",corpo:'I sette dolori di Maria',url:'#addolorata'};
+  r.coroncina={titolo:'Coroncina della Divina Misericordia',corpo:'Alle tre del pomeriggio',url:'#coroncina'};
+  if(d.getDay()==5&&q>=-46&&q<0) r.viacrucis={titolo:'Via Crucis',corpo:'Venerdì di Quaresima',url:'#viacrucis'};
+  r.brigida={titolo:'Preghiere di Santa Brigida',corpo:'Le sette orazioni di oggi',url:'#brigida'};
+  r.gregorio={titolo:'Orazione di San Gregorio Papa',url:'#gregorio',fatto:g.fatto,
+    corpo:g.saltato?"Ieri non l'hai recitata: si riparte dal giorno 1":'Giorno '+g.giorno+' di 30'};
+  return r;
+}
+// già fatta? (giorno di novena segnato, San Gregorio recitata oggi, o «fatto per oggi»)
+function giaFatto(id,p,dati,d){return !!(p.fatto||dati.stato.fatti[id]||p.sez&&dati.novena[d.getFullYear()+'-'+p.sez]);}
+// ---- Dati salvati (impostazioni e stato), nella cache 'libro-dati': li usano la pagina e le notifiche ----
+var DATI='libro-dati', CHIAVE='./promemoria-dati';
+// le versioni precedenti avevano un solo promemoria "novene" per tutte le altre novene
+function migra(d){
+  if(!d.conf.novene) return;
+  ['nov-immacolata','nov-giuseppe','nov-pentecoste','nov-sacrocuore'].forEach(function(k){
+    if(!d.conf[k]) d.conf[k]={on:d.conf.novene.on,ora:d.conf.novene.ora};});
+  delete d.conf.novene;
+}
+function leggiDati(){
+  return caches.open(DATI).then(function(c){return c.match(CHIAVE);})
+    .then(function(r){return r?r.json():{};})
+    .then(function(d){
+      d.conf=d.conf||{}; d.novena=d.novena||{}; d.gregorio=d.gregorio||[]; migra(d);
+      if(!d.stato||d.stato.data!=giorno(new Date())) d.stato={data:giorno(new Date()),fatti:{},posticipa:{}};
+      return d;
+    });
+}
+function scriviDati(d){
+  return caches.open(DATI).then(function(c){
+    return c.put(CHIAVE,new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}}));});
+}
+// ==== FINE REGOLE COMUNI ====
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -31,93 +132,14 @@ self.addEventListener('fetch',function(e){
 
 // ---- Promemoria ----
 // GitHub manda un segnale ogni ora (push): qui si decide quali promemoria mostrare.
-// Impostazioni e stato di oggi stanno nella cache 'libro-dati', condivisa con la pagina.
-var DATI='libro-dati', CHIAVE='./promemoria-dati';
-var SERIE=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gaudiosi'];
-var NOMI={gaudiosi:'Misteri gaudiosi',luminosi:'Misteri della luce',dolorosi:'Misteri dolorosi',gloriosi:'Misteri gloriosi'};
-function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
-function diffG(a,b){return Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);}
-// data di Pasqua (calendario gregoriano), uguale a quella in libro-preghiere.html
-function pasqua(y){
-  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
-    h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
-  return new Date(y,Math.floor(n/31)-1,n%31+1);
-}
-// le altre novene: nome e giorno della festa (la novena sono i nove giorni prima)
-var NOVENE={'nov-immacolata':["Novena dell'Immacolata",function(y){return new Date(y,11,8);}],
-  'nov-giuseppe':['Novena di San Giuseppe',function(y){return new Date(y,2,19);}],
-  'nov-pentecoste':['Novena di Pentecoste',function(y){return addG(pasqua(y),49);}],
-  'nov-sacrocuore':['Novena del Sacro Cuore',function(y){return addG(pasqua(y),68);}],
-  'nov-antonio':["Novena di Sant'Antonio",function(y){return new Date(y,5,13);}],
-  'nov-rita':['Novena di Santa Rita',function(y){return new Date(y,4,22);}],
-  'nov-pompei':['Novena alla Madonna di Pompei',function(y){return new Date(y,4,8);}]};
-// San Gregorio: giorni recitati di fila (fino a oggi se già recitata, altrimenti fino a ieri);
-// saltato = un mese iniziato e interrotto prima dei 30 giorni. Uguale in sw.js
-function serieGregorio(fatti,oggi){
-  var s={}; (fatti||[]).forEach(function(k){s[k]=1;});
-  var o=new Date(oggi.getFullYear(),oggi.getMonth(),oggi.getDate()), fatto=!!s[giorno(o)], g=fatto?o:addG(o,-1), n=0, m=0, k=0;
-  while(s[giorno(g)]){n++; g=addG(g,-1);}
-  var u=addG(o,-1); while(!s[giorno(u)]&&k<60){u=addG(u,-1); k++;}
-  while(s[giorno(u)]){m++; u=addG(u,-1);}
-  return {n:n,fatto:fatto,saltato:!n&&m%30!=0};
-}
-// per ogni promemoria: titolo e, per la data d (e i dati salvati), testo e pagina da aprire (null = oggi non serve)
-var PROMEMORIA={
-  rosario:{titolo:'Santo Rosario',oggi:function(d){var s=SERIE[d.getDay()];return {corpo:'Oggi: '+NOMI[s],url:'#'+s};}},
-  novena:{titolo:'Novena di Natale',oggi:function(d){
-    var g=d.getDate(); if(d.getMonth()!=11||g<15||g>25) return null;
-    if(g==15) return {corpo:'Domani inizia la Novena di Natale',url:'#novena'};
-    // sez: la pagina del giorno, che si segna come completata da sola ('2026-g3' in d.novena)
-    return g==25?{corpo:'Oggi è Natale',url:'#natale',sez:'natale'}:{corpo:'Giorno '+(g-15)+' · '+g+' dicembre',url:'#g'+(g-15),sez:'g'+(g-15)};}},
-  brigida:{titolo:'Preghiere di Santa Brigida',oggi:function(){return {corpo:'Le sette orazioni di oggi',url:'#brigida'};}},
-  gregorio:{titolo:'Orazione di San Gregorio Papa',oggi:function(d,dati){
-    var s=serieGregorio(dati&&dati.gregorio,d);
-    return {corpo:s.saltato?"Ieri non l'hai recitata: si riparte dal giorno 1":'Giorno '+(s.n%30+1)+' di 30',url:'#gregorio'};}},
-  giuseppe:{titolo:'Rosario di San Giuseppe',oggi:function(d){
-    return d.getDay()==3&&d.getDate()<=7?{corpo:'Oggi è il primo mercoledì del mese',url:'#giuseppe'}:null;}},
-  addolorata:{titolo:"Coroncina dell'Addolorata",oggi:function(d){return d.getDay()==5?{corpo:'I sette dolori di Maria',url:'#addolorata'}:null;}},
-  coroncina:{titolo:'Coroncina della Divina Misericordia',oggi:function(){return {corpo:"È l'ora della Misericordia",url:'#coroncina'};}},
-  viacrucis:{titolo:'Via Crucis',oggi:function(d){
-    var q=diffG(d,pasqua(d.getFullYear()));
-    return d.getDay()==5&&q>=-46&&q<0?{corpo:'Venerdì di Quaresima',url:'#viacrucis'}:null;}}
-};
-// ogni altra novena ha il suo promemoria (id = pagina della novena)
-Object.keys(NOVENE).forEach(function(id){
-  PROMEMORIA[id]={titolo:NOVENE[id][0],oggi:function(d){
-    var n=10-diffG(NOVENE[id][1](d.getFullYear()),d);
-    if(n==0) return {corpo:'Domani inizia la novena',url:'#'+id};
-    return n>=1&&n<=9?{corpo:'Giorno '+n,url:'#'+id,sez:id+'-'+n}:null;}};
-});
-// le versioni precedenti avevano un solo promemoria "novene" per tutte le altre novene
-function migra(d){
-  if(!d.conf.novene) return;
-  ['nov-immacolata','nov-giuseppe','nov-pentecoste','nov-sacrocuore'].forEach(function(k){
-    if(!d.conf[k]) d.conf[k]={on:d.conf.novene.on,ora:d.conf.novene.ora};});
-  delete d.conf.novene;
-}
-function giorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function leggi(){
-  return caches.open(DATI).then(function(c){return c.match(CHIAVE);})
-    .then(function(r){return r?r.json():{};})
-    .then(function(d){
-      d.conf=d.conf||{}; d.novena=d.novena||{}; migra(d);
-      if(!d.stato||d.stato.data!=giorno(new Date())) d.stato={data:giorno(new Date()),fatti:{},posticipa:{}};
-      return d;
-    });
-}
-function scrivi(d){
-  return caches.open(DATI).then(function(c){
-    return c.put(CHIAVE,new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}}));});
-}
-// i promemoria che in questo momento devono essere visibili: {id: {corpo, url}}
+// i promemoria che in questo momento devono essere visibili: {id: {titolo, corpo, url, sez}}
 function daMostrare(d,ora){
-  var r={};
-  Object.keys(PROMEMORIA).forEach(function(id){
-    var c=d.conf[id], p=PROMEMORIA[id].oggi(ora,d);
-    if(!c||!c.on||c.prega===false||!p||ora.getHours()<c.ora) return;
+  var r={}, oggi=daPregare(ora,d);
+  Object.keys(oggi).forEach(function(id){
+    var c=d.conf[id], p=oggi[id];
+    if(!c||!c.on||c.prega===false||ora.getHours()<c.ora) return;
     // 15 minuti di margine: il segnale arriva una volta l'ora, non al minuto esatto
-    if(d.stato.fatti[id]||(d.stato.posticipa[id]||0)-15*60000>ora.getTime()) return;
-    if(p.sez&&d.novena[ora.getFullYear()+'-'+p.sez]) return;
+    if(giaFatto(id,p,d,ora)||(d.stato.posticipa[id]||0)-15*60000>ora.getTime()) return;
     r[id]=p;
   });
   return r;
@@ -126,14 +148,14 @@ function mostra(id,p,silenzioso){
   return self.registration.getNotifications({tag:id}).then(function(n){
     // è già lì, uguale: niente da fare (se è rimasta quella di ieri, la nuova con lo stesso tag la sostituisce)
     if(n.length&&n[0].body==p.corpo&&n[0].data&&n[0].data.url==p.url) return;
-    return self.registration.showNotification(p.titolo||PROMEMORIA[id].titolo,{
+    return self.registration.showNotification(p.titolo,{
       body:p.corpo, tag:id, icon:'icona-192.png', requireInteraction:true, silent:!!silenzioso,
       actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
       data:{id:id,url:p.url,sez:p.sez}});
   });
 }
 function controlla(daPush){
-  return leggi().then(function(d){
+  return leggiDati().then(function(d){
     var m=daMostrare(d,new Date());
     return Promise.all(Object.keys(m).map(function(id){return mostra(id,m[id]);}));
   }).then(function(){
@@ -165,14 +187,14 @@ self.addEventListener('notificationclick',function(e){
   if(!id){n.close();return;}
   if(e.action=='fatto'){
     n.close();
-    e.waitUntil(leggi().then(function(d){
+    e.waitUntil(leggiDati().then(function(d){
       if(n.data.sez) d.novena[new Date().getFullYear()+'-'+n.data.sez]=true;
       else{
         d.stato.fatti[id]=true;
         // San Gregorio: il giorno recitato entra nel conteggio dei 30 giorni
-        if(id=='gregorio'){d.gregorio=d.gregorio||[]; if(d.gregorio.indexOf(d.stato.data)<0) d.gregorio=d.gregorio.concat(d.stato.data).slice(-70);}
+        if(id=='gregorio'&&d.gregorio.indexOf(d.stato.data)<0) d.gregorio=d.gregorio.concat(d.stato.data).slice(-70);
       }
-      return scrivi(d);
+      return scriviDati(d);
     }));
     return;
   }
@@ -192,7 +214,7 @@ self.addEventListener('notificationclick',function(e){
 // se la notifica viene tolta col dito senza scegliere, ritorna (senza suono)
 self.addEventListener('notificationclose',function(e){
   var id=e.notification.data&&e.notification.data.id; if(!id) return;
-  e.waitUntil(leggi().then(function(d){
+  e.waitUntil(leggiDati().then(function(d){
     var m=daMostrare(d,new Date());
     if(m[id]) return mostra(id,m[id],true);
   }));

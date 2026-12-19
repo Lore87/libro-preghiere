@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Regole comuni e Novena di Natale come le altre (versione 19)
+- Fatto: date, novene, "cosa c'è da pregare oggi" (`daPregare`), San Gregorio e lettura/scrittura dei dati stanno in un unico blocco "REGOLE COMUNI", identico in `libro-preghiere.html` e `sw.js` (un test lo verifica); la preghiera del giorno e le notifiche usano le stesse regole. La Novena di Natale è una voce della tabella `NOVENE` come le altre (pagina per giorno e giorno 10 = Natale): pulsanti, segni ✓/✗, elenco e calendario usano lo stesso codice per tutte. Le chiavi salvate non cambiano (`2026-g3`, `2027-nov-rita-3`). Anche VERSIONE è nel blocco comune.
+
 ## 19/12/2026 - Revisione completa e semplificazione (versione 18)
 - Corretto: una notifica rimasta aperta dal giorno prima ora viene sostituita da quella di oggi (prima bloccava la nuova e «Completato» segnava il giorno sbagliato); «Completato» non posticipa più anche la notifica; «Fatto per oggi» si può annullare.
 - Semplificato: funzioni comuni (`badgeOggi`, `segno`, `pmChiudi`, `pmVoce`), `PM_SEZ` con i soli rimandi, descrizioni delle novene in "Le mie preghiere" calcolate dalle date, ricerca più veloce, avvio con una sola lettura dei dati, icone servite dalla copia salvata, tolto codice morto (pulsanti di notifiche vecchie, messaggio "versione"). Nelle impostazioni "Ordine dei capitoli" si apre solo se serve.

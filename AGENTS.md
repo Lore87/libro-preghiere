@@ -24,8 +24,9 @@ Istruzioni per qualsiasi assistente AI (Claude, Codex, Copilot, Cursor…). Tutt
 - Ogni capitolo è una `<section id="..." data-up="indice">`, con un link nell'indice. Le pagine figlie indicano il genitore con `data-up` (es. i giorni della novena hanno `data-up="novena"`).
 - Il repository è PUBBLICO: niente dati personali nei file; i commit usano l'email anonima di GitHub (87223829+Lore87@users.noreply.github.com).
 - Se cambi l'elenco dei file in `src/`, aggiorna la lista `FILE` in `src/sw.js`.
-- A ogni modifica pubblicata aumenta di 1 `VERSIONE`, sia in `src/libro-preghiere.html` sia in `src/sw.js`: l'utente controlla nelle impostazioni ("Versione N") di avere l'ultima.
-- Tutte le novene stanno nel capitolo `novene` (le pagine hanno `data-up="novene"`); le date mobili si calcolano da Pasqua (`pasqua()`, uguale nella pagina e in `sw.js`).
+- A ogni modifica pubblicata aumenta di 1 `VERSIONE` (nel blocco REGOLE COMUNI, quindi in tutti e due i file) e il testo "Versione N" nell'HTML: l'utente controlla nelle impostazioni ("Versione N") di avere l'ultima.
+- Tutte le novene stanno nel capitolo `novene` (le pagine hanno `data-up="novene"`) e nella tabella `NOVENE`.
+- Il blocco "REGOLE COMUNI" (date, novene, cosa pregare oggi, dati salvati, VERSIONE) è identico in `src/libro-preghiere.html` e `src/sw.js`: si modifica in tutti e due allo stesso modo (lo controlla un test).
 - `originali/` contiene il file di partenza ricevuto dall'utente: non modificarlo.
 
 ## Regole di lavoro

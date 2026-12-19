@@ -54,7 +54,7 @@ class TestLibro(unittest.TestCase):
         # chi non la prega non riceve notifiche; il vecchio promemoria "novene" viene diviso
         self.assertIn("c.prega===false", sw)
         self.assertIn("function migra(", sw)
-        self.assertNotIn("novene:{titolo", sw)
+        self.assertNotIn("novene:{", sw)
 
     def test_capitoli_del_punto_8(self):
         sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
@@ -109,7 +109,7 @@ class TestLibro(unittest.TestCase):
             self.assertIn(cosa, self.html)
         self.assertIn('id="esci-preghiera"', self.html)
         sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
-        for pm in ("novene:", "coroncina:", "viacrucis:"):
+        for pm in ("r.coroncina=", "r.viacrucis=", "noveneDi(d).forEach"):
             self.assertIn(pm, sw)
 
     def test_preghiere_iniziali_complete_in_ogni_giorno(self):
@@ -184,6 +184,12 @@ class TestLibro(unittest.TestCase):
         self.assertEqual(v_pagina, v_sw)
         self.assertIn("Versione %s<" % v_pagina, self.html)
 
+    def test_regole_comuni_identiche_in_pagina_e_sw(self):
+        # cosa pregare oggi, novene, date e dati salvati: un solo blocco, uguale nei due file
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        blocco = re.compile(r"// ==== REGOLE COMUNI.*?// ==== FINE REGOLE COMUNI ====", re.S)
+        self.assertEqual(blocco.search(self.html).group(0), blocco.search(sw).group(0))
+
     def test_nascosto_vince_sugli_stili(self):
         # senza questa regola .te{display:block} mostrerebbe elementi con l'attributo hidden
         self.assertIn("[hidden]{display:none!important}", self.html)
@@ -194,7 +200,7 @@ class TestLibro(unittest.TestCase):
         sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
         for evento in ("push", "notificationclick", "notificationclose"):
             self.assertIn("addEventListener('%s'" % evento, sw)
-        self.assertIn("Domani inizia la Novena di Natale", sw)
+        self.assertIn("Domani inizia la novena", sw)
         # la cache dei dati dei promemoria non va cancellata all'aggiornamento
         self.assertIn("n!=CACHE&&n!=DATI", sw)
         self.assertNotIn("VAPID_PRIVATE", self.html + sw)
@@ -202,17 +208,16 @@ class TestLibro(unittest.TestCase):
     def test_novena_giorni_completati_uno_per_uno(self):
         sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
         # ogni giorno si segna a parte ('2026-g3'), e il giorno completato non manda la notifica
-        self.assertIn("d.novena[(b.dataset.anno||y)+'-'+g]", self.html)
-        self.assertIn("b.dataset.giorno=sid", self.html)
-        # anche le altre novene: un pulsante per giorno ('2027-nov-giuseppe-3') e notifica con il giorno
-        self.assertIn("b.dataset.giorno=id+'-'+(i+1)", self.html)
-        self.assertIn("sez:id+'-'+n", sw)
+        # un pulsante per giorno per tutte le novene, con la stessa chiave ('2026-g3', '2027-nov-giuseppe-3')
+        self.assertIn("d.novena[b.dataset.anno+'-'+g]", self.html)
+        self.assertIn("b.dataset.giorno=novSez(id,n)", self.html)
+        self.assertIn("sez:n?novSez(nv.id,n):''", sw)
         # aprendo una novena in corso si va al giorno di oggi
         self.assertIn(".ng[data-oggi]", self.html)
         # San Giuseppe e Annunciazione spostati quando cadono in Settimana santa o di domenica in Quaresima
         self.assertIn("sposta['3-19']", self.html)
         self.assertIn("sposta['3-25']", self.html)
-        self.assertIn("p.sez&&d.novena[ora.getFullYear()+'-'+p.sez]", sw)
+        self.assertIn("p.sez&&dati.novena[d.getFullYear()+'-'+p.sez]", sw)
         # nell'elenco dei giorni: verde se fatto, rosso se saltato
         self.assertIn('class="segno si"', self.html)
         self.assertIn('class="segno no"', self.html)

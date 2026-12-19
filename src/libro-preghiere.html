@@ -76,6 +76,13 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:
 .fatto:disabled{background:var(--soft);color:var(--grey);border-color:var(--line)}
 .fatto.si{background:var(--soft);color:#2e8b3e;border-color:#2e8b3e}
 .fatto.giorno{margin:12px 0 4px;padding:10px;font-size:15px}
+.contatore{background:var(--soft);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 20px;text-align:center}
+.contatore .cn{color:var(--red);font-weight:bold;font-size:1.2em}
+.contatore .nota{margin:4px 0}
+.barra{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}
+.barra span{display:block;height:100%;background:#2e8b3e;width:0;transition:width .4s}
+.contatore .grande{margin:10px 0 0}
+.contatore .grande.si{background:var(--soft);color:#2e8b3e;border-color:#2e8b3e}
 .segno{display:inline-block;width:1.4em;height:1.4em;line-height:1.4em;margin-left:8px;border-radius:50%;text-align:center;color:#fff;font-size:.72em;vertical-align:middle}
 .segno.si{background:#2e8b3e}
 .segno.no{background:#c0392b}
@@ -162,7 +169,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
 <a class="mini" href="#promemoria" id="vai-promemoria">Promemoria e notifiche ›</a>
-<div class="riga"><span id="ver">Versione 13</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 14</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -774,6 +781,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p class="nota">Dopo aver recitato per un intero mese consecutivamente questa preghiera, anche quell'anima che sarebbe condannata fino al giorno del giudizio verrà liberata lo stesso giorno.</p>
 <div class="namebox"><label for="defunto">Nome del defunto (facoltativo)</label>
 <input id="defunto" type="text" autocomplete="off" placeholder="…"></div>
+<div class="contatore" id="greg-cont" hidden><div class="cn" id="greg-n"></div><div class="barra"><span id="greg-barra"></span></div><p class="nota" id="greg-msg"></p><button type="button" class="grande" id="greg-fatto"></button></div>
 <p>O Signore Gesù Cristo, questa orazione sia fatta a lode della tua ultima agonia, di tutte le piaghe, dei tuoi dolori, dei sudori e delle pene che tu soffristi sul Calvario per amore nostro. Ti prego di offrire tutto il tuo sudore, il tuo Sangue, le tue Piaghe al celeste Padre per i peccati commessi dall'anima di <span class="anima">…</span>.</p>
 <p class="pn">Padre nostro, Ave Maria</p>
 <p>O Signore Gesù Cristo, questa orazione sia fatta a lode della tua ultima agonia, delle grandi pene, dei martìri e di tutto ciò che per noi hai sofferto, specialmente allorché il tuo Cuore fu squarciato. Ti prego di offrire i martìri e le pene tue al celeste Padre per tutti i peccati che ha commesso l'anima di <span class="anima">…</span> in pensieri, parole, opere ed omissioni.</p>
@@ -1007,6 +1015,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <h1>Novene</h1>
 <div class="dh"><div class="ord">DURANTE L'ANNO</div></div>
 <p class="nota">Ogni novena si prega per nove giorni prima della festa. Quella in corso è evidenziata.</p>
+<a class="te" href="#calnovene"><span class="t">Calendario delle novene</span><span class="s">Tutte le date dei prossimi dodici mesi</span></a>
 <a class="te" href="#novena" data-nov="natale"><span class="t">Novena di Natale</span><span class="s">Dal 16 al 24 dicembre · con la riflessione per il giorno di Natale</span></a>
 <a class="te" href="#nov-immacolata" data-nov="nov-immacolata"><span class="t">Novena dell'Immacolata</span><span class="s"></span></a>
 <a class="te" href="#nov-giuseppe" data-nov="nov-giuseppe"><span class="t">Novena di San Giuseppe</span><span class="s"></span></a>
@@ -1326,6 +1335,11 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p>Preghiamo. Concedi ai tuoi fedeli, Signore Dio nostro, di godere sempre la salute del corpo e dello spirito; per la gloriosa intercessione di Maria santissima, sempre vergine, salvaci dai mali che ora ci rattristano e guidaci alla gioia senza fine. Per Cristo nostro Signore. <b>Amen.</b></p>
 <div class="nav"><a class="next" href="#rosario">« Rosario</a><a class="next" href="#indice">Indice »</a></div>
 </section>
+<section id="calnovene" data-up="novene">
+<div class="dh"><h1>Calendario delle novene</h1><div class="ord">I PROSSIMI DODICI MESI</div></div>
+<p class="nota">Le date di Pentecoste e del Sacro Cuore cambiano ogni anno: il libro le calcola da solo.</p>
+<div id="calnov-lista"></div>
+<div class="nav"><a class="next" href="#novene">« Novene</a></div></section>
 <section id="promemoria" data-up="indice">
 <div class="dh"><h1>Promemoria</h1></div>
 <p class="nota">Ogni ora il libro controlla se c'è una preghiera da ricordarti. La notifica resta finché non premi «Completato» o «Posticipa 1 ora»; toccandola si apre la preghiera.</p>
@@ -1761,7 +1775,10 @@ function disegnaOggi(d){
   if(oggi.getDay()==3&&oggi.getDate()<=7) voci.push(['#giuseppe','Rosario di San Giuseppe · primo mercoledì',fatto('giuseppe')]);
   if(on('coroncina')||LIT.nome.indexOf('Misericordia')>=0) voci.push(['#coroncina','Coroncina della Divina Misericordia · alle 15',fatto('coroncina')]);
   if(on('brigida')) voci.push(['#brigida','Preghiere di Santa Brigida',fatto('brigida')]);
-  if(on('gregorio')) voci.push(['#gregorio','Orazione di San Gregorio Papa',fatto('gregorio')]);
+  if(on('gregorio')){
+    var sg=serieGregorio(d.gregorio,oggi);
+    voci.push(['#gregorio','Orazione di San Gregorio · giorno '+(sg.fatto?(sg.n-1)%30+1:sg.n%30+1)+' di 30',sg.fatto]);
+  }
   if(LIT.pasquale) voci.push(['#comuni','Regina Coeli al posto dell\'Angelus']);
   var l=document.getElementById('og-lista'); l.innerHTML='';
   voci.forEach(function(v){
@@ -1806,6 +1823,22 @@ function disegnaOggi(d){
   // Preghiere comuni: Regina Coeli nel tempo pasquale, Angelus nel resto dell'anno
   document.getElementById(LIT.pasquale?'reginacoeli':'angelus').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
 })();
+// Calendario delle novene: le prossime, in ordine di inizio, con quanto manca
+(function(){
+  var oggi=new Date(), nv=novenaDi(oggi), l=document.getElementById('calnov-lista');
+  Object.keys(NOVENE).map(function(id){var f=prossimaFesta(id,oggi); return {id:id,f:f,i:addG(f,-9)};})
+    .sort(function(a,b){return a.i-b.i;}).forEach(function(v){
+      var a=document.createElement('a'), tra=diffG(v.i,oggi), corso=nv&&nv.id==v.id&&nv.giorno;
+      var anno=v.f.getFullYear()!=oggi.getFullYear()?' '+v.f.getFullYear():'';
+      a.className='te'+(corso?' oggi':''); a.href='#'+(v.id=='natale'?(corso?'g'+nv.giorno:'novena'):v.id);
+      a.innerHTML='<span class="t"></span><span class="s"></span>';
+      a.firstChild.textContent=titoloSez(v.id);
+      a.lastChild.textContent=(corso?'In corso · oggi è il giorno '+nv.giorno:tra==1?'Inizia domani':'Tra '+tra+' giorni')+
+        ' · dal '+WD[v.i.getDay()].toLowerCase()+' '+fmtG(v.i)+' al '+fmtG(addG(v.f,-1))+anno+' · festa il '+fmtG(v.f);
+      if(corso) a.firstChild.insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+      l.appendChild(a);
+    });
+})();
 disegnaOggi(null);
 // ---- Preferiti, condivisione e modalità preghiera: una riga di pulsanti in cima a ogni pagina ----
 var PREF=[]; try{PREF=JSON.parse(localStorage.getItem('preferiti')||'[]');}catch(e){}
@@ -1821,7 +1854,7 @@ function disegnaPreferiti(){
     var on=PREF.indexOf(b.dataset.s)>=0; b.textContent=on?'★ Nei preferiti':'☆ Preferito'; b.classList.toggle('sel',on);});
 }
 // le pagine-elenco hanno solo la stella
-var ELENCHI=['novena','novene','rosario'];
+var ELENCHI=['novena','novene','rosario','calnovene'];
 document.querySelectorAll('main section').forEach(function(s){
   if(s.id=='indice'||s.id=='promemoria') return;
   var el=s.firstElementChild, r=document.createElement('div');
@@ -1877,7 +1910,7 @@ setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica, insieme a VERSIONE in sw.js
-var VERSIONE='13';
+var VERSIONE='14';
 document.getElementById('ver').textContent='Versione '+VERSIONE;
 document.getElementById('aggiorna').onclick=function(){
   this.textContent='Aggiorno…';
@@ -1893,7 +1926,7 @@ var PM=[['novena','Novena di Natale (avviso il 15, poi dal 16 al 25 dicembre)',1
   ['giuseppe','Rosario di San Giuseppe (primo mercoledì del mese)',18],
   ['novene','Altre novene (avviso il giorno prima, poi ogni giorno)',18],['coroncina','Coroncina della Divina Misericordia',15],
   ['viacrucis','Via Crucis (venerdì di Quaresima)',15]];
-var PM_SEZ={brigida:'brigida',gregorio:'gregorio',giuseppe:'giuseppe',natale:'novena',
+var PM_SEZ={brigida:'brigida',giuseppe:'giuseppe',natale:'novena',
   gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario',coroncina:'coroncina',viacrucis:'viacrucis',
 };
 for(var gi=1;gi<=9;gi++) PM_SEZ['g'+gi]='novena';
@@ -1910,6 +1943,29 @@ function pmChiaveOggi(){
   if(so) return d.getFullYear()+'-'+so;
   return nv&&nv.id!='natale'&&nv.giorno?d.getFullYear()+'-'+nv.id+'-'+nv.giorno:'';
 }
+// San Gregorio: giorni recitati di fila (fino a oggi se già recitata, altrimenti fino a ieri);
+// saltato = un mese iniziato e interrotto prima dei 30 giorni. Uguale in sw.js
+function serieGregorio(fatti,oggi){
+  var s={}; (fatti||[]).forEach(function(k){s[k]=1;});
+  var o=new Date(oggi.getFullYear(),oggi.getMonth(),oggi.getDate()), fatto=!!s[pmGiorno(o)], g=fatto?o:addG(o,-1), n=0, m=0, k=0;
+  while(s[pmGiorno(g)]){n++; g=addG(g,-1);}
+  var u=addG(o,-1); while(!s[pmGiorno(u)]&&k<60){u=addG(u,-1); k++;}
+  while(s[pmGiorno(u)]){m++; u=addG(u,-1);}
+  return {n:n,fatto:fatto,saltato:!n&&m%30!=0};
+}
+function disegnaGregorio(d){
+  var s=serieGregorio(d.gregorio,new Date()), n=s.fatto?(s.n-1)%30+1:s.n%30+1, b=document.getElementById('greg-fatto');
+  var finito=s.fatto&&n==30, inizio=addG(new Date(),1-n);
+  document.getElementById('greg-cont').hidden=false;
+  document.getElementById('greg-n').textContent=finito?'30 giorni completati':'Giorno '+n+' di 30';
+  document.getElementById('greg-barra').style.width=(s.fatto?n:n-1)*100/30+'%';
+  document.getElementById('greg-msg').textContent=finito?'Domani puoi iniziare un nuovo mese per un\'altra anima.'
+    :s.saltato?'Hai saltato un giorno: il conteggio riparte dal giorno 1.'
+    :n>1?'Iniziata '+WD[inizio.getDay()].toLowerCase()+' '+fmtG(inizio)+'. Va recitata ogni giorno, senza saltarne nessuno.'
+    :'Per trenta giorni di fila, senza saltarne nessuno.';
+  b.textContent=s.fatto?'✓ Recitata oggi · tocca per annullare':'Segna come recitata oggi';
+  b.classList.toggle('si',s.fatto);
+}
 function pmLeggi(){
   return caches.open('libro-dati').then(function(c){return c.match('./promemoria-dati');})
     .then(function(r){return r?r.json():{};})
@@ -1922,6 +1978,8 @@ function pmLeggi(){
       if(d.stato.fatti.novena&&so) d.novena[new Date().getFullYear()+'-'+so]=true;
       var ko=pmChiaveOggi(); // prima le altre novene avevano solo "fatto oggi"
       if(d.stato.fatti.novene&&ko.indexOf('-nov-')>0) d.novena[ko]=true;
+      d.gregorio=d.gregorio||[];
+      if(d.stato.fatti.gregorio&&d.gregorio.indexOf(d.stato.data)<0) d.gregorio.push(d.stato.data);
       return d;
     });
 }
@@ -1942,7 +2000,7 @@ function pmBottoni(d){
     b.hidden=!on; b.disabled=!!d.stato.fatti[id];
     b.textContent=d.stato.fatti[id]?'✓ Completato per oggi':'✓ Fatto per oggi';
   });
-  novenaSegni(d); disegnaOggi(d);
+  novenaSegni(d); disegnaOggi(d); disegnaGregorio(d);
 }
 function pmLista(d){
   var l=document.getElementById('pm-lista'); l.innerHTML='';
@@ -2034,6 +2092,19 @@ else{
       r.showNotification('Prova promemoria',{body:'Così apparirà un promemoria',tag:'prova',icon:'icona-192.png',
         requireInteraction:true,actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
         data:{id:'prova',url:'#promemoria'}});
+    });
+  };
+  document.getElementById('greg-fatto').onclick=function(){
+    pmLeggi().then(function(d){
+      var k=d.stato.data, i=d.gregorio.indexOf(k), si=i<0;
+      if(si){d.gregorio.push(k); d.gregorio=d.gregorio.slice(-70); d.stato.fatti.gregorio=true;}
+      else{d.gregorio.splice(i,1); delete d.stato.fatti.gregorio;}
+      return pmScrivi(d).then(function(){
+        pmBottoni(d);
+        if(!si) return pmControlla(); // annullato: la notifica può tornare
+        return navigator.serviceWorker.ready.then(function(r){return r.getNotifications({tag:'gregorio'});})
+          .then(function(n){n.forEach(function(x){x.close();});});
+      });
     });
   };
   document.addEventListener('click',function(e){

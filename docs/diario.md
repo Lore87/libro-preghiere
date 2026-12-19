@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Contatore di San Gregorio e calendario delle novene (versione 14)
+- Fatto: nella pagina di San Gregorio un riquadro "Giorno N di 30" con barra, data di inizio e pulsante "Segna come recitata oggi" (annullabile); i giorni stanno in `d.gregorio` (anche quelli segnati con "Completato" sulla notifica); se si salta un giorno il conteggio riparte e la notifica lo dice; dopo 30 giorni si può iniziare un nuovo mese. Il riquadro sostituisce il pulsante "Fatto per oggi" di quella pagina. Nuova pagina "Calendario delle novene" (dal capitolo Novene) con le prossime novene in ordine, quanti giorni mancano, date e festa.
+
 ## 20/12/2026 - Feste spostate, giorni completati in tutte le novene (versione 13)
 - Fatto: San Giuseppe va al sabato prima delle Palme se cade in Settimana santa, al lunedì se cade di domenica; l'Annunciazione va al lunedì dopo la II domenica di Pasqua se cade in Settimana santa o nell'ottava, al lunedì se cade di domenica (la novena di San Giuseppe resta 10-18 marzo). Ogni giorno delle altre novene ha il suo pulsante "Segna il giorno come completato" (chiave `2027-nov-giuseppe-3` in `d.novena`), ✓ verde / ✗ rosso e "fatti N di 9" nell'elenco; il giorno completato non manda la notifica. Aprendo una novena in corso (dall'indice o dalla notifica) si va subito al giorno di oggi; nell'elenco la Novena di Natale in corso porta al giorno di oggi.
 

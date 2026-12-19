@@ -34,6 +34,21 @@ class TestLibro(unittest.TestCase):
         for nov in ("nov-immacolata", "nov-giuseppe", "nov-pentecoste", "nov-sacrocuore"):
             self.assertEqual(self.sez[nov][1].count('class="ng"'), 9, nov)
 
+    def test_contatore_san_gregorio(self):
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        for id_ in ("greg-cont", "greg-n", "greg-fatto"):
+            self.assertIn('id="%s"' % id_, self.sez["gregorio"][1])
+        # conteggio uguale nella pagina e nelle notifiche; "Completato" sulla notifica conta il giorno
+        self.assertIn("function serieGregorio(", self.html)
+        self.assertIn("function serieGregorio(", sw)
+        self.assertIn("si riparte dal giorno 1", sw)
+        self.assertIn("id=='gregorio'", sw)
+
+    def test_calendario_delle_novene(self):
+        self.assertIn('href="#calnovene"', self.sez["novene"][1])
+        self.assertIn('data-up="novene"', self.sez["calnovene"][0])
+        self.assertIn('id="calnov-lista"', self.sez["calnovene"][1])
+
     def test_via_crucis_coroncina_litanie(self):
         indice = self.sez["indice"][1]
         for cap in ("viacrucis", "coroncina", "litanie"):

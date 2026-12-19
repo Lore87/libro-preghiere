@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='13';
+var VERSIONE='14';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -48,7 +48,17 @@ var NOVENE={'nov-immacolata':["Novena dell'Immacolata",function(y){return new Da
   'nov-giuseppe':['Novena di San Giuseppe',function(y){return new Date(y,2,19);}],
   'nov-pentecoste':['Novena di Pentecoste',function(y){return addG(pasqua(y),49);}],
   'nov-sacrocuore':['Novena del Sacro Cuore',function(y){return addG(pasqua(y),68);}]};
-// per ogni promemoria: titolo e, per la data d, testo e pagina da aprire (null = oggi non serve)
+// San Gregorio: giorni recitati di fila (fino a oggi se già recitata, altrimenti fino a ieri);
+// saltato = un mese iniziato e interrotto prima dei 30 giorni. Uguale in sw.js
+function serieGregorio(fatti,oggi){
+  var s={}; (fatti||[]).forEach(function(k){s[k]=1;});
+  var o=new Date(oggi.getFullYear(),oggi.getMonth(),oggi.getDate()), fatto=!!s[giorno(o)], g=fatto?o:addG(o,-1), n=0, m=0, k=0;
+  while(s[giorno(g)]){n++; g=addG(g,-1);}
+  var u=addG(o,-1); while(!s[giorno(u)]&&k<60){u=addG(u,-1); k++;}
+  while(s[giorno(u)]){m++; u=addG(u,-1);}
+  return {n:n,fatto:fatto,saltato:!n&&m%30!=0};
+}
+// per ogni promemoria: titolo e, per la data d (e i dati salvati), testo e pagina da aprire (null = oggi non serve)
 var PROMEMORIA={
   rosario:{titolo:'Santo Rosario',oggi:function(d){var s=SERIE[d.getDay()];return {corpo:'Oggi: '+NOMI[s],url:'#'+s};}},
   novena:{titolo:'Novena di Natale',oggi:function(d){
@@ -57,7 +67,9 @@ var PROMEMORIA={
     // sez: la pagina del giorno, che si segna come completata da sola ('2026-g3' in d.novena)
     return g==25?{corpo:'Oggi è Natale',url:'#natale',sez:'natale'}:{corpo:'Giorno '+(g-15)+' · '+g+' dicembre',url:'#g'+(g-15),sez:'g'+(g-15)};}},
   brigida:{titolo:'Preghiere di Santa Brigida',oggi:function(){return {corpo:'Le sette orazioni di oggi',url:'#brigida'};}},
-  gregorio:{titolo:'Orazione di San Gregorio Papa',oggi:function(){return {corpo:"L'orazione di oggi per le anime del Purgatorio",url:'#gregorio'};}},
+  gregorio:{titolo:'Orazione di San Gregorio Papa',oggi:function(d,dati){
+    var s=serieGregorio(dati&&dati.gregorio,d);
+    return {corpo:s.saltato?"Ieri non l'hai recitata: si riparte dal giorno 1":'Giorno '+(s.n%30+1)+' di 30',url:'#gregorio'};}},
   giuseppe:{titolo:'Rosario di San Giuseppe',oggi:function(d){
     return d.getDay()==3&&d.getDate()<=7?{corpo:'Oggi è il primo mercoledì del mese',url:'#giuseppe'}:null;}},
   novene:{titolo:'Novena',oggi:function(d){
@@ -91,7 +103,7 @@ function scrivi(d){
 function daMostrare(d,ora){
   var r={};
   Object.keys(PROMEMORIA).forEach(function(id){
-    var c=d.conf[id], p=PROMEMORIA[id].oggi(ora);
+    var c=d.conf[id], p=PROMEMORIA[id].oggi(ora,d);
     if(!c||!c.on||!p||ora.getHours()<c.ora) return;
     // 15 minuti di margine: il segnale arriva una volta l'ora, non al minuto esatto
     if(d.stato.fatti[id]||(d.stato.posticipa[id]||0)-15*60000>ora.getTime()) return;
@@ -147,6 +159,8 @@ self.addEventListener('notificationclick',function(e){
     e.waitUntil(leggi().then(function(d){
       if(e.action=='fatto'&&n.data.sez) d.novena[new Date().getFullYear()+'-'+n.data.sez]=true;
       else if(e.action=='fatto') d.stato.fatti[id]=true;
+      // San Gregorio: il giorno recitato entra nel conteggio dei 30 giorni
+      if(e.action=='fatto'&&id=='gregorio'){d.gregorio=d.gregorio||[]; if(d.gregorio.indexOf(d.stato.data)<0) d.gregorio=d.gregorio.concat(d.stato.data).slice(-70);}
       else d.stato.posticipa[id]=Date.now()+(e.action=='p3'?3:1)*ORA;
       return scrivi(d);
     }));

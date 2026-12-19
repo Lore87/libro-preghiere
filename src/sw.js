@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='14';
+var VERSIONE='15';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -72,25 +72,31 @@ var PROMEMORIA={
     return {corpo:s.saltato?"Ieri non l'hai recitata: si riparte dal giorno 1":'Giorno '+(s.n%30+1)+' di 30',url:'#gregorio'};}},
   giuseppe:{titolo:'Rosario di San Giuseppe',oggi:function(d){
     return d.getDay()==3&&d.getDate()<=7?{corpo:'Oggi è il primo mercoledì del mese',url:'#giuseppe'}:null;}},
-  novene:{titolo:'Novena',oggi:function(d){
-    var r=null;
-    Object.keys(NOVENE).forEach(function(id){
-      var n=10-diffG(NOVENE[id][1](d.getFullYear()),d);
-      if(n==0) r={titolo:NOVENE[id][0],corpo:'Domani inizia la novena',url:'#'+id};
-      else if(n>=1&&n<=9) r={titolo:NOVENE[id][0],corpo:'Giorno '+n,url:'#'+id,sez:id+'-'+n};
-    });
-    return r;}},
   coroncina:{titolo:'Coroncina della Divina Misericordia',oggi:function(){return {corpo:"È l'ora della Misericordia",url:'#coroncina'};}},
   viacrucis:{titolo:'Via Crucis',oggi:function(d){
     var q=diffG(d,pasqua(d.getFullYear()));
     return d.getDay()==5&&q>=-46&&q<0?{corpo:'Venerdì di Quaresima',url:'#viacrucis'}:null;}}
 };
+// ogni altra novena ha il suo promemoria (id = pagina della novena)
+Object.keys(NOVENE).forEach(function(id){
+  PROMEMORIA[id]={titolo:NOVENE[id][0],oggi:function(d){
+    var n=10-diffG(NOVENE[id][1](d.getFullYear()),d);
+    if(n==0) return {corpo:'Domani inizia la novena',url:'#'+id};
+    return n>=1&&n<=9?{corpo:'Giorno '+n,url:'#'+id,sez:id+'-'+n}:null;}};
+});
+// le versioni precedenti avevano un solo promemoria "novene" per tutte le altre novene
+function migra(d){
+  if(!d.conf.novene) return;
+  ['nov-immacolata','nov-giuseppe','nov-pentecoste','nov-sacrocuore'].forEach(function(k){
+    if(!d.conf[k]) d.conf[k]={on:d.conf.novene.on,ora:d.conf.novene.ora};});
+  delete d.conf.novene;
+}
 function giorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function leggi(){
   return caches.open(DATI).then(function(c){return c.match(CHIAVE);})
     .then(function(r){return r?r.json():{};})
     .then(function(d){
-      d.conf=d.conf||{}; d.novena=d.novena||{};
+      d.conf=d.conf||{}; d.novena=d.novena||{}; migra(d);
       if(!d.stato||d.stato.data!=giorno(new Date())) d.stato={data:giorno(new Date()),fatti:{},posticipa:{}};
       return d;
     });
@@ -104,7 +110,7 @@ function daMostrare(d,ora){
   var r={};
   Object.keys(PROMEMORIA).forEach(function(id){
     var c=d.conf[id], p=PROMEMORIA[id].oggi(ora,d);
-    if(!c||!c.on||!p||ora.getHours()<c.ora) return;
+    if(!c||!c.on||c.prega===false||!p||ora.getHours()<c.ora) return;
     // 15 minuti di margine: il segnale arriva una volta l'ora, non al minuto esatto
     if(d.stato.fatti[id]||(d.stato.posticipa[id]||0)-15*60000>ora.getTime()) return;
     if(p.sez&&d.novena[ora.getFullYear()+'-'+p.sez]) return;

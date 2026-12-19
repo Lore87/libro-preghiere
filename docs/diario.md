@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Scelta delle preghiere e delle notifiche (versione 15)
+- Fatto: la pagina Promemoria diventa "Le mie preghiere": per ogni preghiera e per ogni novena (ora separate) si sceglie "La prego", "Notifica" e l'ora (`conf[id] = {prega, on, ora}`; chi aveva solo la notifica attiva risulta "la prego"). Le preghiere non scelte non mandano notifiche, non compaiono in "Da pregare oggi" e non mostrano i pulsanti per segnarle fatte (né il contatore di San Gregorio). Sulle pagine delle preghiere c'è il pulsante "Nelle mie preghiere" per sceglierle da lì. Il vecchio promemoria unico "novene" viene diviso in uno per novena (pagina e sw.js).
+
 ## 19/12/2026 - Contatore di San Gregorio e calendario delle novene (versione 14)
 - Fatto: nella pagina di San Gregorio un riquadro "Giorno N di 30" con barra, data di inizio e pulsante "Segna come recitata oggi" (annullabile); i giorni stanno in `d.gregorio` (anche quelli segnati con "Completato" sulla notifica); se si salta un giorno il conteggio riparte e la notifica lo dice; dopo 30 giorni si può iniziare un nuovo mese. Il riquadro sostituisce il pulsante "Fatto per oggi" di quella pagina. Nuova pagina "Calendario delle novene" (dal capitolo Novene) con le prossime novene in ordine, quanti giorni mancano, date e festa.
 

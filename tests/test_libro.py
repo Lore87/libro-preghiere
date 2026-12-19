@@ -44,6 +44,18 @@ class TestLibro(unittest.TestCase):
         self.assertIn("si riparte dal giorno 1", sw)
         self.assertIn("id=='gregorio'", sw)
 
+    def test_scelta_preghiere_e_notifiche(self):
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        # per ogni preghiera: la prego, notifica, ora; ogni novena ha la sua voce
+        for cosa in ("pm-prega", "pm-not", "function pmPrega(", "az-prega"):
+            self.assertIn(cosa, self.html)
+        for nov in ("nov-immacolata", "nov-giuseppe", "nov-pentecoste", "nov-sacrocuore"):
+            self.assertIn("['%s'," % nov, self.html)
+        # chi non la prega non riceve notifiche; il vecchio promemoria "novene" viene diviso
+        self.assertIn("c.prega===false", sw)
+        self.assertIn("function migra(", sw)
+        self.assertNotIn("novene:{titolo", sw)
+
     def test_calendario_delle_novene(self):
         self.assertIn('href="#calnovene"', self.sez["novene"][1])
         self.assertIn('data-up="novene"', self.sez["calnovene"][0])

@@ -47,7 +47,8 @@ class TestLibro(unittest.TestCase):
     def test_scelta_preghiere_e_notifiche(self):
         sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
         # per ogni preghiera: la prego, notifica, ora; ogni novena ha la sua voce
-        for cosa in ("pm-prega", "pm-not", "function pmPrega(", "az-prega"):
+        # la stella in alto sceglie la preghiera (Le mie preghiere unisce preferiti e preghiere scelte)
+        for cosa in ("pm-prega", "pm-not", "function pmPrega(", "function pmScegli(", "LE MIE PREGHIERE"):
             self.assertIn(cosa, self.html)
         for nov in ("nov-immacolata", "nov-giuseppe", "nov-pentecoste", "nov-sacrocuore"):
             self.assertIn("['%s'," % nov, self.html)

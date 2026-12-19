@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Preferiti e Le mie preghiere uniti (versione 21)
+- Fatto: la stella in alto vuol dire "Le mie preghiere". Sulle preghiere da fare la sceglie (`conf[id].prega`, notifica spenta finché non la si attiva in ⚙️) e la stessa stella la toglie; sulle altre pagine (Litanie, Preghiere comuni…) la segna soltanto (`PREF`). In cima all'indice un solo elenco "Le mie preghiere" con le une e le altre, più "Notifiche e orari ›". I vecchi preferiti che erano preghiere da fare sono convertiti in preghiere scelte. Tolto il pulsante "+ Aggiungi alle mie preghiere" in fondo alle pagine.
+
 ## 19/12/2026 - Icone in alto e pagina Calendario (versione 20)
 - Fatto: preferito (stella), condividi e modalità preghiera sono icone nella barra in alto delle pagine di preghiera (tolta la riga di pulsanti sotto il titolo); "+ Aggiungi alle mie preghiere" in fondo alle pagine delle preghiere non ancora scelte; avvisi brevi in basso. Schede in basso "Preghiere" e "Calendario": la pagina Calendario elenca per mese solennità, feste, giorni speciali e inizio delle novene dei prossimi 12 mesi (oggi in cima, con il santo e le novene in corso). Sostituisce il "Calendario delle novene".
 

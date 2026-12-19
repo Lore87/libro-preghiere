@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='17';
+var VERSIONE='18';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -19,12 +19,12 @@ self.addEventListener('fetch',function(e){
   if(e.request.method!='GET') return;
   e.respondWith(caches.open(CACHE).then(function(c){
     return c.match(e.request,{ignoreSearch:true}).then(function(salvata){
-      var nuova=fetch(e.request.url,{cache:'no-cache'}).then(function(r){
+      // icone e altri file: la copia salvata (cambia con la versione); la pagina: prima il sito
+      if(salvata&&e.request.mode!='navigate') return salvata;
+      return fetch(e.request.url,{cache:'no-cache'}).then(function(r){
         if(r.ok) c.put(e.request.mode=='navigate'?'./':e.request,r.clone());
         return r;
       }).catch(function(){return salvata;});
-      // la pagina: prima il sito; icone e altri file: subito la copia salvata
-      return e.request.mode=='navigate'?nuova:(salvata||nuova);
     });
   }));
 });
@@ -32,7 +32,7 @@ self.addEventListener('fetch',function(e){
 // ---- Promemoria ----
 // GitHub manda un segnale ogni ora (push): qui si decide quali promemoria mostrare.
 // Impostazioni e stato di oggi stanno nella cache 'libro-dati', condivisa con la pagina.
-var DATI='libro-dati', CHIAVE='./promemoria-dati', ORA=3600000;
+var DATI='libro-dati', CHIAVE='./promemoria-dati';
 var SERIE=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gaudiosi'];
 var NOMI={gaudiosi:'Misteri gaudiosi',luminosi:'Misteri della luce',dolorosi:'Misteri dolorosi',gloriosi:'Misteri gloriosi'};
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
@@ -124,7 +124,8 @@ function daMostrare(d,ora){
 }
 function mostra(id,p,silenzioso){
   return self.registration.getNotifications({tag:id}).then(function(n){
-    if(n.length) return; // è già lì
+    // è già lì, uguale: niente da fare (se è rimasta quella di ieri, la nuova con lo stesso tag la sostituisce)
+    if(n.length&&n[0].body==p.corpo&&n[0].data&&n[0].data.url==p.url) return;
     return self.registration.showNotification(p.titolo||PROMEMORIA[id].titolo,{
       body:p.corpo, tag:id, icon:'icona-192.png', requireInteraction:true, silent:!!silenzioso,
       actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
@@ -158,20 +159,19 @@ self.addEventListener('push',function(e){
 });
 self.addEventListener('message',function(e){
   if(e.data=='controlla') e.waitUntil(controlla(false));
-  if(e.data=='versione') e.source.postMessage({versione:VERSIONE});
 });
 self.addEventListener('notificationclick',function(e){
   var n=e.notification, id=n.data&&n.data.id;
   if(!id){n.close();return;}
-  // 'posticipa', 'p1' e 'p3' sono pulsanti di notifiche create da versioni precedenti
-  if(e.action=='fatto'||e.action=='p1'||e.action=='p3'||e.action=='posticipa'){
+  if(e.action=='fatto'){
     n.close();
     e.waitUntil(leggi().then(function(d){
-      if(e.action=='fatto'&&n.data.sez) d.novena[new Date().getFullYear()+'-'+n.data.sez]=true;
-      else if(e.action=='fatto') d.stato.fatti[id]=true;
-      // San Gregorio: il giorno recitato entra nel conteggio dei 30 giorni
-      if(e.action=='fatto'&&id=='gregorio'){d.gregorio=d.gregorio||[]; if(d.gregorio.indexOf(d.stato.data)<0) d.gregorio=d.gregorio.concat(d.stato.data).slice(-70);}
-      else d.stato.posticipa[id]=Date.now()+(e.action=='p3'?3:1)*ORA;
+      if(n.data.sez) d.novena[new Date().getFullYear()+'-'+n.data.sez]=true;
+      else{
+        d.stato.fatti[id]=true;
+        // San Gregorio: il giorno recitato entra nel conteggio dei 30 giorni
+        if(id=='gregorio'){d.gregorio=d.gregorio||[]; if(d.gregorio.indexOf(d.stato.data)<0) d.gregorio=d.gregorio.concat(d.stato.data).slice(-70);}
+      }
       return scrivi(d);
     }));
     return;
@@ -179,7 +179,7 @@ self.addEventListener('notificationclick',function(e){
   // "Posticipa…" apre l'app sulla scelta del tempo (Android chiude la tendina a ogni pulsante,
   // quindi la scelta non può stare in un'altra notifica); il tocco sulla notifica apre la preghiera.
   // La notifica resta finché non si preme Completato o si sceglie il posticipo.
-  var scegli=e.action=='scegli'||n.data.scegli;
+  var scegli=e.action=='scegli';
   var msg=scegli?{posticipa:id}:{apri:n.data.url};
   var url=scegli?'./?posticipa='+id:'./'+n.data.url;
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cl){

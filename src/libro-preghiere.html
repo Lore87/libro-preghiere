@@ -31,7 +31,9 @@ main{max-width:680px;margin:0 auto;padding:0 18px 60px;font-size:var(--fs);overf
 .seg button:first-child{border-left:0}
 .seg button.sel{background:var(--red);color:var(--bg);font-weight:bold}
 .seg output{display:flex;align-items:center;padding:0 10px;color:var(--fg);border-left:1px solid var(--gold);font-size:15px;min-width:58px;justify-content:center}
-.ordbox>span{color:var(--grey);font-style:italic}
+.ordbox>summary{color:var(--grey);font-style:italic;cursor:pointer;padding:4px 0}
+.ordbox>summary::after{content:" ›";font-style:normal}
+.ordbox[open]>summary::after{content:" ˅"}
 #ordine{list-style:none;margin:6px 0 8px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden}
 #ordine li{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-top:1px solid var(--line);font-size:16px}
 #ordine li:first-child{border-top:0}
@@ -173,12 +175,12 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="pan" id="pannello" hidden>
 <div class="riga"><span>Testo</span><div class="seg"><button type="button" id="fm" aria-label="Testo più piccolo">A−</button><output id="fv">100%</output><button type="button" id="fp" aria-label="Testo più grande">A+</button></div></div>
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
-<div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
+<details class="ordbox"><summary>Ordine dei capitoli</summary><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></details>
 <a class="mini" href="#promemoria" id="vai-promemoria">Le mie preghiere e notifiche ›</a>
 <div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 <p class="nota" id="bk-msg" hidden></p>
-<div class="riga"><span id="ver">Versione 17</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 18</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1621,15 +1623,24 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 </div></div>
 <script>
 var WD=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+// promemoria e dati salvati funzionano solo nell'app installata dal sito
+var pmOk='serviceWorker' in navigator&&'PushManager' in window&&'caches' in window&&window.isSecureContext&&location.protocol.indexOf('http')==0;
+var pmD=null; // ultimi dati dei promemoria letti (null finché non sono pronti)
+// etichetta "Oggi" (e riga evidenziata, se el è una voce di elenco)
+function badgeOggi(el){
+  if(el.classList.contains('te')){el.classList.add('oggi'); el=el.querySelector('.t');}
+  el.insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+}
+// segno verde (fatto) o rosso (saltato)
+function segno(si){return si?'<span class="segno si" title="Fatto">✓</span>':'<span class="segno no" title="Saltato">✗</span>';}
 var inp=document.getElementById('anno');
 function defYear(){var d=new Date();return d.getMonth()==0&&d.getDate()<7?d.getFullYear()-1:d.getFullYear();}
-try{localStorage.removeItem('novena-anno');}catch(e){}
 var y=defYear();
 function setYear(v){
   v=parseInt(v,10); if(!(v>=1900&&v<=2999)) return; y=v; inp.value=v;
   document.querySelectorAll('.wd').forEach(function(el){
     el.textContent=WD[new Date(y,11,parseInt(el.dataset.day,10)).getDay()];});
-  segnaOggiNovena(); novenaSegni();
+  segnaOggiNovena(); if(pmD) pmBottoni(pmD);
   setBar(cur());
 }
 // Novena: segna il giorno di oggi nell'indice dei giorni (se l'anno scelto è quello attuale)
@@ -1639,29 +1650,27 @@ function segnaOggiNovena(){
   var d=new Date(), g=d.getDate();
   if(d.getFullYear()!=y||d.getMonth()!=11||g<16||g>25) return;
   var a=document.querySelector('#novena .te .wd[data-day="'+g+'"]').closest('a');
-  a.classList.add('oggi'); a.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+  badgeOggi(a);
 }
 // Novena: ✓ verde sui giorni completati, ✗ rosso su quelli passati e saltati (solo nella novena in corso)
 function novenaSegni(d){
-  if(!pmOk) return;
-  if(!d) return pmLeggi().then(novenaSegni);
   var oggi=new Date(); oggi.setHours(0,0,0,0);
   document.querySelectorAll('#novena .te').forEach(function(a){
     var w=a.querySelector('.wd'), s=a.querySelector('.segno'); if(s) s.remove(); if(!w) return;
     var si=d.novena[y+'-'+a.getAttribute('href').slice(1)];
     var no=!si&&y==defYear()&&new Date(y,11,parseInt(w.dataset.day,10))<oggi;
-    if(si||no) a.querySelector('.t').insertAdjacentHTML('beforeend',si?'<span class="segno si" title="Fatto">✓</span>':'<span class="segno no" title="Saltato">✗</span>');
+    if(si||no) a.querySelector('.t').insertAdjacentHTML('beforeend',segno(si));
   });
   // altre novene: segno su ogni giorno (rosso solo per i giorni già passati) e "fatti N di 9" nell'elenco
   document.querySelectorAll('.ng[data-chiave]').forEach(function(hh){
     var s=hh.querySelector('.segno'); if(s) s.remove();
     var si=d.novena[hh.dataset.chiave], no=!si&&+hh.dataset.data<+oggi;
-    if(si||no) hh.querySelector('.ngd').insertAdjacentHTML('afterend',si?'<span class="segno si" title="Fatto">✓</span>':'<span class="segno no" title="Saltato">✗</span>');
+    if(si||no) hh.querySelector('.ngd').insertAdjacentHTML('afterend',segno(si));
   });
   document.querySelectorAll('#novene [data-nov^="nov-"] .s').forEach(function(s){
-    var n=document.querySelectorAll('#'+s.parentNode.dataset.nov+' .ng[data-chiave]').length, f=0;
-    document.querySelectorAll('#'+s.parentNode.dataset.nov+' .ng[data-chiave]').forEach(function(hh){if(d.novena[hh.dataset.chiave]) f++;});
-    s.textContent=s.dataset.base+(f?' · fatti '+f+' di '+n:'');
+    var g=[].slice.call(document.querySelectorAll('#'+s.parentNode.dataset.nov+' .ng[data-chiave]'));
+    var f=g.filter(function(hh){return d.novena[hh.dataset.chiave];}).length;
+    s.textContent=s.dataset.base+(f?' · fatti '+f+' di '+g.length:'');
   });
 }
 // In alto: la data completa del giorno della novena (es. "Mercoledì 16 dicembre 2026")
@@ -1672,7 +1681,6 @@ function setBar(id){
   b.textContent=t; b.classList.remove('cambia'); void b.offsetWidth; b.classList.add('cambia');
 }
 inp.addEventListener('input',function(){setYear(inp.value);});
-inp.addEventListener('change',function(){inp.value=y;});
 inp.addEventListener('blur',function(){inp.value=y;});
 document.getElementById('ym').onclick=function(){setYear(y-1);};
 document.getElementById('yp').onclick=function(){setYear(y+1);};
@@ -1801,14 +1809,13 @@ disegnaOrdine();
 // Rosario: i misteri di oggi (domenica = 0)
 var OGGI=['gloriosi','gaudiosi','dolorosi','gloriosi','luminosi','dolorosi','gaudiosi'][new Date().getDay()];
 var vo=document.querySelector('[data-serie="'+OGGI+'"]');
-vo.classList.add('oggi'); vo.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+badgeOggi(vo);
 document.getElementById('rosario-oggi').textContent='Oggi: '+vo.querySelector('.t').firstChild.textContent;
 // Indice: primo mercoledì del mese (Rosario di San Giuseppe)
 (function(){
   var d=new Date();
   if(d.getDay()==3&&d.getDate()<=7){
-    var v=document.getElementById('giuseppe-voce'); v.classList.add('oggi');
-    v.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    var v=document.getElementById('giuseppe-voce'); badgeOggi(v);
     v.querySelector('.s').textContent='Oggi è il primo mercoledì del mese';
   }
 })();
@@ -1837,7 +1844,7 @@ if(ult&&ult[0]&&document.getElementById(ult[0])&&cur()=='indice'){
 }
 // Ricerca in tutto il libro (senza distinguere maiuscole e accenti)
 var qIn=document.getElementById('cerca'), ris=document.getElementById('risultati'), voci=null;
-function norm(s){return s.split('').map(function(c){return c.normalize('NFD').charAt(0).toLowerCase();}).join('');}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function indicizza(){
   voci=[];
   document.querySelectorAll('section:not(#indice):not(#promemoria)').forEach(function(s){
@@ -1854,8 +1861,8 @@ function cerca(){
   if(q.length<3){ris.innerHTML='<p class="vuoto">Scrivi almeno 3 lettere</p>';return;}
   if(!voci) indicizza();
   var n=0;
-  voci.forEach(function(v,k){
-    var i=v.n.indexOf(q); if(i<0||n>=40) return; n++;
+  voci.some(function(v,k){
+    var i=v.n.indexOf(q); if(i<0) return false; n++;
     var a=document.createElement('a'); a.className='te'; a.href='#'+v.s; a.dataset.k=k;
     var t=document.createElement('span'); t.className='t'; t.textContent=v.t;
     var s=document.createElement('span'); s.className='s';
@@ -1863,6 +1870,7 @@ function cerca(){
     m.textContent=v.x.substr(i,q.length);
     s.append((da?'…':'')+v.x.slice(da,i), m, v.x.slice(i+q.length,i+q.length+60)+'…');
     a.append(t,s); ris.appendChild(a);
+    return n>=40;
   });
   if(!n) ris.innerHTML='<p class="vuoto">Nessun risultato</p>';
 }
@@ -2019,7 +2027,7 @@ function disegnaOggi(d){
   var oggi=new Date(), y=oggi.getFullYear(), voci=[];
   LIT=liturgia(oggi);
   // senza dati (file aperto dal telefono) si propone il calendario; nell'app solo le preghiere scelte
-  var on=function(id){return d?pmPrega(d,id):id=='novena'||id.indexOf('nov-')==0||id=='rosario'||id=='viacrucis'||id=='giuseppe';};
+  var on=function(id){return d?pmPrega(d,id):!pmOk&&(id=='novena'||id.indexOf('nov-')==0||id=='rosario'||id=='viacrucis'||id=='giuseppe');};
   var fatto=function(id){return d&&d.stato.fatti[id];};
   document.getElementById('og-data').textContent=WD[oggi.getDay()]+' '+fmtG(oggi)+' '+y;
   document.getElementById('og-tempo').textContent=LIT.tempo+' · colore '+LIT.colore;
@@ -2047,7 +2055,7 @@ function disegnaOggi(d){
   var l=document.getElementById('og-lista'); l.innerHTML='';
   if(d&&!voci.length) voci.push(['#promemoria','Scegli le tue preghiere']);
   voci.forEach(function(v){
-    var a=document.createElement('a'); a.href=v[0]; a.innerHTML='<span></span>'+(v[2]?'<span class="segno si" title="Fatto">✓</span>':'<span>›</span>');
+    var a=document.createElement('a'); a.href=v[0]; a.innerHTML='<span></span>'+(v[2]?segno(true):'<span>›</span>');
     a.firstChild.textContent=v[1]; l.appendChild(a);
   });
 }
@@ -2070,10 +2078,10 @@ function disegnaOggi(d){
       el.parentNode.insertBefore(b,el.nextSibling);
     });
     var nv=tutte.filter(function(x){return x.id==id;})[0]; if(!nv) return;
-    a.classList.add('oggi'); a.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    badgeOggi(a);
     if(id=='natale'&&nv.giorno) a.href='#g'+nv.giorno;
     if(id=='natale'||!nv.giorno) return;
-    var h=document.getElementById(id+'-'+nv.giorno); h.insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    var h=document.getElementById(id+'-'+nv.giorno); badgeOggi(h);
     h.dataset.oggi='1'; // aprendo la novena si va direttamente a questo giorno (vedi render)
     sez.querySelector('.nota').insertAdjacentHTML('afterend','<div class="salti"><button type="button" data-vai="'+h.id+'">Vai al giorno di oggi · giorno '+nv.giorno+'</button></div>');
   });
@@ -2081,12 +2089,10 @@ function disegnaOggi(d){
   if(oggi.getMonth()==11&&d==25) voce.textContent='Oggi è Natale';
   else if(nv) voce.textContent=(nv.giorno?'Oggi: '+titoloSez(nv.id)+' · giorno '+nv.giorno:'Domani inizia la '+titoloSez(nv.id))+(tutte.length>1?' · e altre novene':'');
   else voce.textContent='Prossima: '+titoloSez(prima.id)+', dal '+fmtG(addG(prima.f,-9));
-  if(tutte.some(function(x){return x.giorno;})){var v=document.getElementById('novene-voce'); v.classList.add('oggi');
-    v.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');}
-  if(LIT.quaresima&&oggi.getDay()==5){var vc=document.querySelector('#capitoli a[href="#viacrucis"]'); vc.classList.add('oggi');
-    vc.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');}
+  if(tutte.some(function(x){return x.giorno;}))badgeOggi(document.getElementById('novene-voce'));
+  if(LIT.quaresima&&oggi.getDay()==5)badgeOggi(document.querySelector('#capitoli a[href="#viacrucis"]'));
   // Preghiere comuni: Regina Coeli nel tempo pasquale, Angelus nel resto dell'anno
-  document.getElementById(LIT.pasquale?'reginacoeli':'angelus').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+  badgeOggi(document.getElementById(LIT.pasquale?'reginacoeli':'angelus'));
 })();
 // Calendario delle novene: le prossime, in ordine di inizio, con quanto manca
 (function(){
@@ -2095,12 +2101,12 @@ function disegnaOggi(d){
     .sort(function(a,b){return a.i-b.i;}).forEach(function(v){
       var a=document.createElement('a'), tra=diffG(v.i,oggi), nv=tutte.filter(function(x){return x.id==v.id;})[0], corso=nv&&nv.giorno;
       var anno=v.f.getFullYear()!=oggi.getFullYear()?' '+v.f.getFullYear():'';
-      a.className='te'+(corso?' oggi':''); a.href='#'+(v.id=='natale'?(corso?'g'+nv.giorno:'novena'):v.id);
+      a.className='te'; a.href='#'+(v.id=='natale'?(corso?'g'+nv.giorno:'novena'):v.id);
       a.innerHTML='<span class="t"></span><span class="s"></span>';
       a.firstChild.textContent=titoloSez(v.id);
       a.lastChild.textContent=(corso?'In corso · oggi è il giorno '+nv.giorno:tra==1?'Inizia domani':'Tra '+tra+' giorni')+
         ' · dal '+WD[v.i.getDay()].toLowerCase()+' '+fmtG(v.i)+' al '+fmtG(addG(v.f,-1))+anno+' · festa il '+fmtG(v.f);
-      if(corso) a.firstChild.insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+      if(corso) badgeOggi(a);
       l.appendChild(a);
     });
 })();
@@ -2175,7 +2181,7 @@ setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica, insieme a VERSIONE in sw.js
-var VERSIONE='17';
+var VERSIONE='18';
 document.getElementById('ver').textContent='Versione '+VERSIONE;
 document.getElementById('aggiorna').onclick=function(){
   this.textContent='Aggiorno…';
@@ -2188,13 +2194,13 @@ document.getElementById('aggiorna').onclick=function(){
 var VAPID='BLsRHhez96T-fPeFVTisH9uDDxt0BP5TZXNRY5RpIkBuAZqcYX3J0FaJJMtR4hZGwaZstHMhmeexsxJHUGnZysU';
 // [id, nome, ora proposta, quando arriva]
 var PM=[['novena','Novena di Natale',18,'Avviso il 15 dicembre, poi dal 16 al 25'],
-  ['nov-immacolata','Novena dell\'Immacolata',18,'Avviso il giorno prima, poi dal 29 novembre al 7 dicembre'],
-  ['nov-giuseppe','Novena di San Giuseppe',18,'Avviso il giorno prima, poi dal 10 al 18 marzo'],
-  ['nov-pentecoste','Novena di Pentecoste',18,'Avviso il giorno prima, poi i nove giorni prima di Pentecoste'],
-  ['nov-sacrocuore','Novena del Sacro Cuore',18,'Avviso il giorno prima, poi i nove giorni prima della festa'],
-  ['nov-pompei','Novena alla Madonna di Pompei',18,'Avviso il giorno prima, poi dal 29 aprile al 7 maggio'],
-  ['nov-rita','Novena di Santa Rita',18,'Avviso il giorno prima, poi dal 13 al 21 maggio'],
-  ['nov-antonio','Novena di Sant\'Antonio',18,'Avviso il giorno prima, poi dal 4 al 12 giugno'],
+  ['nov-immacolata','Novena dell\'Immacolata',18,''],
+  ['nov-giuseppe','Novena di San Giuseppe',18,''],
+  ['nov-pentecoste','Novena di Pentecoste',18,''],
+  ['nov-sacrocuore','Novena del Sacro Cuore',18,''],
+  ['nov-pompei','Novena alla Madonna di Pompei',18,''],
+  ['nov-rita','Novena di Santa Rita',18,''],
+  ['nov-antonio','Novena di Sant\'Antonio',18,''],
   ['rosario','Santo Rosario',20,'Ogni giorno, con i misteri del giorno'],
   ['giuseppe','Rosario di San Giuseppe',18,'Il primo mercoledì del mese'],
   ['coroncina','Coroncina della Divina Misericordia',15,'Ogni giorno'],
@@ -2202,11 +2208,11 @@ var PM=[['novena','Novena di Natale',18,'Avviso il 15 dicembre, poi dal 16 al 25
   ['viacrucis','Via Crucis',15,'I venerdì di Quaresima'],
   ['brigida','Preghiere di Santa Brigida',9,'Ogni giorno'],
   ['gregorio','Orazione di San Gregorio Papa',9,'Ogni giorno, per trenta giorni di fila']];
-var PM_SEZ={brigida:'brigida',giuseppe:'giuseppe',natale:'novena',
-  gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario',coroncina:'coroncina',viacrucis:'viacrucis',addolorata:'addolorata',
-};
+// pagine che appartengono a un'altra preghiera (le altre pagine con un id di PM sono la preghiera stessa)
+var PM_SEZ={natale:'novena',gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario'};
 for(var gi=1;gi<=9;gi++) PM_SEZ['g'+gi]='novena';
-var pmOk='serviceWorker' in navigator&&'PushManager' in window&&'caches' in window&&window.isSecureContext&&location.protocol.indexOf('http')==0;
+// pagine con il pulsante "fatto" in fondo (le novene hanno un pulsante per giorno, San Gregorio il contatore)
+var PM_FATTO=Object.keys(PM_SEZ).concat(['brigida','giuseppe','coroncina','viacrucis','addolorata']);
 function pmGiorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 // le versioni precedenti avevano un solo promemoria "novene" per tutte le altre novene
 function pmMigra(d){
@@ -2218,11 +2224,7 @@ function pmMigra(d){
 // la preghiera è tra quelle scelte? (prima c'era solo la notifica: chi l'aveva attiva la prega)
 function pmPrega(d,id){var c=d&&d.conf[id]; return !!c&&(c.prega===undefined?!!c.on:c.prega);}
 // sezioni del libro → preghiera scelta a cui appartengono (per il pulsante "Nelle mie preghiere")
-function pmDiSezione(sid){
-  if(PM_SEZ[sid]) return PM_SEZ[sid];
-  if(sid=='novena'||sid=='rosario'||sid=='gregorio'||sid.indexOf('nov-')==0) return sid;
-  return '';
-}
+function pmDiSezione(sid){return PM_SEZ[sid]||(pmVoce(sid)?sid:'');}
 // la pagina della novena di oggi ('g1'…'g9', 'natale'), o '' fuori dalla novena
 function pmSezOggi(){
   var d=new Date(), g=d.getDate(); if(d.getMonth()!=11||g<16||g>25) return '';
@@ -2278,8 +2280,14 @@ function pmScrivi(d){
   return caches.open('libro-dati').then(function(c){
     return c.put('./promemoria-dati',new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}}));});
 }
+function pmChiudi(tag){
+  return navigator.serviceWorker.ready.then(function(r){return r.getNotifications({tag:tag});})
+    .then(function(n){n.forEach(function(x){x.close();});});
+}
+function pmVoce(id){return PM.filter(function(p){return p[0]==id;})[0];}
 function pmControlla(){navigator.serviceWorker.ready.then(function(r){if(r.active) r.active.postMessage('controlla');});}
 function pmBottoni(d){
+  pmD=d;
   document.querySelectorAll('.fatto').forEach(function(b){
     var id=b.dataset.pm, on=pmPrega(d,id), g=b.dataset.giorno;
     if(g){ // giorno di una novena: si può segnare (e togliere)
@@ -2288,8 +2296,8 @@ function pmBottoni(d){
       b.textContent=si?'✓ Giorno completato · tocca per annullare':'Segna il giorno come completato';
       return;
     }
-    b.hidden=!on; b.disabled=!!d.stato.fatti[id];
-    b.textContent=d.stato.fatti[id]?'✓ Completato per oggi':'✓ Fatto per oggi';
+    b.hidden=!on; b.classList.toggle('si',!!d.stato.fatti[id]);
+    b.textContent=d.stato.fatti[id]?'✓ Fatto per oggi · tocca per annullare':'Segna come fatto oggi';
   });
   document.querySelectorAll('.az-prega').forEach(function(b){
     var si=pmPrega(d,b.dataset.pm); b.textContent=si?'✓ Nelle mie preghiere':'+ Nelle mie preghiere'; b.classList.toggle('sel',si);});
@@ -2297,7 +2305,7 @@ function pmBottoni(d){
 }
 // per ogni preghiera: la prego sì/no, notifica sì/no e ora (le modifiche si salvano subito)
 function pmLista(d){
-  var l=document.getElementById('pm-lista'); l.innerHTML='';
+  var l=document.getElementById('pm-lista'), oggi=new Date(); l.innerHTML='';
   PM.forEach(function(p){
     var c=d.conf[p[0]]||{on:false,ora:p[2]}, prega=pmPrega(d,p[0]), r=document.createElement('div'); r.className='pmriga scelte2';
     var ore=''; for(var o=6;o<=22;o++) ore+='<option value="'+o+'"'+(o==c.ora?' selected':'')+'>'+o+':00</option>';
@@ -2305,7 +2313,9 @@ function pmLista(d){
       '<label><input type="checkbox" class="pm-prega"'+(prega?' checked':'')+'> La prego</label>'+
       '<label><input type="checkbox" class="pm-not"'+(prega&&c.on?' checked':'')+'> Notifica</label>'+
       '<select aria-label="Ora della notifica">'+ore+'</select></div>';
-    r.querySelector('.pmnome span').textContent=p[1]; r.querySelector('small').textContent=p[3];
+    var f=p[0].indexOf('nov-')==0&&prossimaFesta(p[0],oggi);
+    r.querySelector('.pmnome span').textContent=p[1];
+    r.querySelector('small').textContent=f?'Avviso il giorno prima, poi dal '+fmtG(addG(f,-9))+' al '+fmtG(addG(f,-1)):p[3];
     var ip=r.querySelector('.pm-prega'), inot=r.querySelector('.pm-not'), sel=r.querySelector('select');
     function stato(){
       if(!ip.checked) inot.checked=false;
@@ -2336,7 +2346,7 @@ function pmCodice(s){
 // Finestra "Posticipa": dopo quante ore far tornare il promemoria
 function pmPosticipa(id){
   var dlg=document.getElementById('pm-dlg'), bx=document.getElementById('pm-dlg-b'), ora=new Date();
-  var voce=PM.filter(function(p){return p[0]==id;})[0];
+  var voce=pmVoce(id);
   document.getElementById('pm-dlg-s').textContent=voce?voce[1]:'Notifica di prova';
   var scelte=[[1,'1 ora'],[2,'2 ore'],[3,'3 ore'],[4,'4 ore']];
   var sera=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate(),21);
@@ -2353,19 +2363,17 @@ function pmPosticipa(id){
       pmLeggi().then(function(d){
         d.stato.posticipa[id]=quando.getTime();
         return pmScrivi(d);
-      }).then(function(){return navigator.serviceWorker.ready;})
-        .then(function(r){return r.getNotifications({tag:id});})
-        .then(function(n){n.forEach(function(x){x.close();});});
+      }).then(function(){return pmChiudi(id);});
     };
     bx.appendChild(b);
   });
   dlg.hidden=false;
 }
 document.getElementById('pm-dlg-no').onclick=function(){document.getElementById('pm-dlg').hidden=true;};
-Object.keys(PM_SEZ).forEach(function(sid){
+PM_FATTO.forEach(function(sid){
   var nav=document.querySelector('#'+sid+' .nav'), b=document.createElement('button');
-  b.type='button'; b.className='fatto'; b.dataset.pm=PM_SEZ[sid]; b.hidden=true;
-  if(PM_SEZ[sid]=='novena') b.dataset.giorno=sid;
+  b.type='button'; b.className='fatto'; b.dataset.pm=pmDiSezione(sid); b.hidden=true;
+  if(b.dataset.pm=='novena') b.dataset.giorno=sid;
   nav.parentNode.insertBefore(b,nav);
 });
 if(!pmOk) document.getElementById('pm-no').hidden=false;
@@ -2405,7 +2413,7 @@ else{
   document.addEventListener('click',function(e){
     var b=e.target.closest('.az-prega'); if(!b) return;
     pmLeggi().then(function(d){
-      var id=b.dataset.pm, c=d.conf[id]||{on:false,ora:PM.filter(function(p){return p[0]==id;})[0][2]};
+      var id=b.dataset.pm, c=d.conf[id]||{on:false,ora:pmVoce(id)[2]};
       c.prega=!pmPrega(d,id); if(!c.prega) c.on=false; // chi non la prega non riceve la notifica
       d.conf[id]=c;
       return pmScrivi(d).then(function(){pmLista(d); pmBottoni(d); pmControlla();});
@@ -2419,8 +2427,7 @@ else{
       return pmScrivi(d).then(function(){
         pmBottoni(d);
         if(!si) return pmControlla(); // annullato: la notifica può tornare
-        return navigator.serviceWorker.ready.then(function(r){return r.getNotifications({tag:'gregorio'});})
-          .then(function(n){n.forEach(function(x){x.close();});});
+        return pmChiudi('gregorio');
       });
     });
   };
@@ -2433,11 +2440,10 @@ else{
         if(si) d.novena[k]=true; else delete d.novena[k];
         // la notifica di oggi si chiude solo se è stato completato il giorno di oggi
         if(pmChiaviOggi().indexOf(k)>=0){chiudi=si; if(!si) delete d.stato.fatti[id];}
-      } else d.stato.fatti[id]=true;
-      return pmScrivi(d).then(function(){pmBottoni(d); if(!chiudi) pmControlla();});
-    }).then(function(){return chiudi&&navigator.serviceWorker.ready;})
-      .then(function(r){return r?r.getNotifications({tag:id}):[];})
-      .then(function(n){n.forEach(function(x){x.close();});});
+      } else if(d.stato.fatti[id]){delete d.stato.fatti[id]; chiudi=false;} // annullato: la notifica può tornare
+      else d.stato.fatti[id]=true;
+      return pmScrivi(d).then(function(){pmBottoni(d); return chiudi?pmChiudi(id):pmControlla();});
+    });
   });
   // se nel frattempo è stato premuto "Completato" su una notifica, aggiorna i pulsanti
   document.addEventListener('visibilitychange',function(){if(!document.hidden) pmLeggi().then(pmBottoni);});

@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Copia di sicurezza e santo di ogni giorno (versione 16)
+- Fatto: nelle impostazioni "Copia di sicurezza": «Salva» scarica un file JSON (impostazioni, preferiti, preghiere scelte, giorni completati delle novene, giorni di San Gregorio); «Ripristina» lo ricarica dopo conferma, accettando solo dati controllati (`bkPulisci`). Tabella `ALTRI_SANTI` con un santo per ogni giorno che non ha festa o memoria nel calendario romano (test: tutti i 366 giorni coperti).
+- Aperto: i santi dei giorni "popolari" vanno ricontrollati con una fonte affidabile se l'utente nota errori.
+
 ## 19/12/2026 - Scelta delle preghiere e delle notifiche (versione 15)
 - Fatto: la pagina Promemoria diventa "Le mie preghiere": per ogni preghiera e per ogni novena (ora separate) si sceglie "La prego", "Notifica" e l'ora (`conf[id] = {prega, on, ora}`; chi aveva solo la notifica attiva risulta "la prego"). Le preghiere non scelte non mandano notifiche, non compaiono in "Da pregare oggi" e non mostrano i pulsanti per segnarle fatte (né il contatore di San Gregorio). Sulle pagine delle preghiere c'è il pulsante "Nelle mie preghiere" per sceglierle da lì. Il vecchio promemoria unico "novene" viene diviso in uno per novena (pagina e sw.js).
 

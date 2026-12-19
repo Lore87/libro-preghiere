@@ -175,7 +175,10 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
 <a class="mini" href="#promemoria" id="vai-promemoria">Le mie preghiere e notifiche ›</a>
-<div class="riga"><span id="ver">Versione 15</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
+<input type="file" id="bk-file" accept="application/json,.json" hidden>
+<p class="nota" id="bk-msg" hidden></p>
+<div class="riga"><span id="ver">Versione 16</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1684,6 +1687,8 @@ var SANTI={'1-1':'B|Maria Santissima Madre di Dio','1-2':'|Santi Basilio Magno e
   '11-30':'r|Sant\'Andrea apostolo','12-3':'|San Francesco Saverio','12-7':'|Sant\'Ambrogio','12-8':'B|Immacolata Concezione della Beata Vergine Maria',
   '12-13':'|Santa Lucia','12-14':'|San Giovanni della Croce','12-25':'B|Natale del Signore','12-26':'r|Santo Stefano, primo martire',
   '12-27':'b|San Giovanni apostolo ed evangelista','12-28':'r|Santi Innocenti martiri'};
+// Santo del giorno per i giorni senza festa o memoria nella tabella sopra (calendario popolare italiano)
+var ALTRI_SANTI={'1-3':'Santissimo Nome di Gesù','1-4':'Sant\'Angela da Foligno','1-5':'San Giovanni Nepomuceno Neumann','1-7':'San Raimondo di Peñafort','1-8':'San Severino del Norico','1-9':'Sant\'Adriano di Canterbury','1-10':'San Gregorio di Nissa','1-11':'Sant\'Igino papa','1-12':'Santa Margherita Bourgeoys','1-13':'Sant\'Ilario di Poitiers','1-14':'San Felice da Nola','1-15':'San Mauro abate','1-16':'San Marcello I papa','1-18':'Santa Margherita d\'Ungheria','1-19':'Santi Mario, Marta e figli, martiri','1-20':'Santi Fabiano e Sebastiano','1-22':'San Vincenzo, diacono e martire','1-23':'Sant\'Emerenziana','1-27':'Sant\'Angela Merici','1-29':'San Valerio di Treviri','1-30':'Santa Giacinta Marescotti','2-1':'Santa Brigida d\'Irlanda','2-4':'Santa Giovanna di Valois','2-7':'San Riccardo, re','2-8':'San Girolamo Emiliani e Santa Giuseppina Bakhita','2-9':'Sant\'Apollonia','2-12':'Sant\'Eulalia di Barcellona','2-13':'Santa Caterina de\' Ricci','2-15':'Santi Faustino e Giovita','2-16':'Santa Giuliana di Nicomedia','2-17':'Santi Sette Fondatori dei Servi di Maria','2-18':'San Simeone di Gerusalemme','2-19':'San Corrado Confalonieri','2-20':'Santi Francesco e Giacinta Marto','2-21':'San Pier Damiani','2-23':'San Policarpo','2-24':'San Sergio di Cesarea','2-25':'San Cesario di Nazianzo','2-26':'San Porfirio di Gaza','2-27':'San Gabriele dell\'Addolorata','2-28':'San Romano abate','2-29':'San Giovanni Cassiano','3-1':'Sant\'Albino di Angers','3-2':'Sant\'Agnese di Boemia','3-3':'Santa Cunegonda','3-4':'San Casimiro','3-5':'San Giovanni Giuseppe della Croce','3-6':'Santa Coletta','3-8':'San Giovanni di Dio','3-9':'Santa Francesca Romana','3-10':'San Simplicio papa','3-11':'San Sofronio di Gerusalemme','3-12':'San Luigi Orione','3-13':'San Leandro di Siviglia','3-14':'Santa Matilde','3-15':'Santa Luisa de Marillac','3-16':'Sant\'Eriberto','3-17':'San Patrizio','3-18':'San Cirillo di Gerusalemme','3-20':'San Cutberto','3-21':'San Nicola di Flüe','3-22':'Santa Lea','3-23':'San Turibio de Mogrovejo','3-24':'Santa Caterina di Svezia, figlia di Santa Brigida','3-26':'San Ludgero','3-27':'San Ruperto','3-28':'San Sisto III papa','3-29':'San Secondo di Asti','3-30':'San Giovanni Climaco','3-31':'San Beniamino','4-1':'Sant\'Ugo di Grenoble','4-2':'San Francesco di Paola','4-3':'San Riccardo di Chichester','4-4':'Sant\'Isidoro di Siviglia','4-5':'San Vincenzo Ferrer','4-6':'San Celestino I papa','4-7':'San Giovanni Battista de La Salle','4-8':'Santa Giulia Billiart','4-9':'Santa Maria di Cleofa','4-10':'Santa Maddalena di Canossa','4-11':'San Stanislao','4-12':'San Giulio I papa','4-13':'San Martino I papa','4-14':'Santa Lidwina','4-15':'Sante Basilissa e Anastasia','4-16':'Santa Bernadette Soubirous','4-17':'Sant\'Aniceto papa','4-18':'San Galdino','4-19':'San Leone IX papa','4-20':'Sant\'Agnese di Montepulciano','4-21':'Sant\'Anselmo d\'Aosta','4-22':'Santi Sotero e Caio papi','4-24':'San Fedele da Sigmaringen','4-26':'Beata Vergine Maria del Buon Consiglio','4-27':'Santa Zita','4-28':'San Luigi Maria Grignion de Montfort','4-30':'San Pio V papa','5-4':'San Floriano','5-5':'San Gottardo','5-6':'San Domenico Savio','5-7':'Santa Flavia Domitilla','5-8':'San Vittore il Moro · Supplica alla Madonna di Pompei','5-9':'San Pacomio','5-10':'San Giovanni d\'Avila','5-11':'Sant\'Ignazio da Laconi','5-12':'Santi Nereo, Achilleo e Pancrazio','5-15':'Sant\'Isidoro agricoltore','5-16':'Sant\'Ubaldo','5-17':'San Pasquale Baylon','5-18':'San Giovanni I papa','5-19':'San Celestino V papa','5-20':'San Bernardino da Siena','5-21':'San Cristoforo Magallanes e compagni','5-22':'Santa Rita da Cascia','5-23':'San Desiderio','5-24':'Beata Vergine Maria Ausiliatrice','5-25':'San Beda il Venerabile','5-27':'Sant\'Agostino di Canterbury','5-28':'San Germano di Parigi','5-29':'San Paolo VI papa','5-30':'Santa Giovanna d\'Arco','6-2':'Santi Marcellino e Pietro','6-4':'San Francesco Caracciolo','6-5':'San Bonifacio','6-6':'San Norberto','6-7':'Sant\'Antonio Maria Gianelli','6-8':'San Medardo','6-9':'Sant\'Efrem','6-10':'Santa Oliva di Palermo','6-12':'San Gaspare Bertoni','6-14':'Sant\'Eliseo profeta','6-15':'San Vito','6-16':'Santi Quirico e Giulitta','6-17':'San Ranieri di Pisa','6-18':'San Gregorio Barbarigo','6-19':'San Romualdo','6-20':'San Silverio papa','6-22':'San Paolino da Nola','6-23':'San Giuseppe Cafasso','6-25':'San Guglielmo da Vercelli','6-26':'San Josemaría Escrivá','6-27':'San Cirillo d\'Alessandria','6-30':'Santi Primi Martiri della Chiesa di Roma','7-1':'San Junípero Serra','7-2':'Santi Processo e Martiniano','7-4':'Santa Elisabetta di Portogallo','7-5':'Sant\'Antonio Maria Zaccaria','7-6':'Santa Maria Goretti','7-7':'San Willibaldo','7-8':'Santi Aquila e Priscilla','7-9':'Santa Veronica Giuliani','7-10':'Sante Rufina e Seconda','7-12':'San Giovanni Gualberto','7-13':'Sant\'Enrico','7-14':'San Camillo de Lellis','7-15':'San Bonaventura','7-17':'Sant\'Alessio','7-18':'San Federico di Utrecht','7-19':'Santa Macrina','7-20':'Sant\'Apollinare','7-21':'San Lorenzo da Brindisi','7-24':'San Charbel Makhlouf','7-27':'San Pantaleone','7-28':'Santi Nazario e Celso','7-30':'San Pietro Crisologo','8-2':'Sant\'Eusebio di Vercelli','8-3':'Santa Lidia','8-5':'Dedicazione della Basilica di Santa Maria Maggiore','8-7':'San Gaetano da Thiene','8-12':'Santa Giovanna Francesca de Chantal','8-13':'Santi Ponziano e Ippolito','8-16':'San Rocco','8-17':'San Giacinto','8-18':'Sant\'Elena','8-19':'San Giovanni Eudes','8-23':'Santa Rosa da Lima','8-25':'San Ludovico e San Giuseppe Calasanzio','8-26':'Sant\'Alessandro di Bergamo','8-30':'Santi Felice e Adautto','8-31':'San Raimondo Nonnato','9-1':'Sant\'Egidio','9-2':'Sant\'Elpidio','9-4':'Santa Rosalia','9-6':'San Zaccaria profeta','9-7':'Santa Regina','9-9':'San Pietro Claver','9-10':'San Nicola da Tolentino','9-11':'Santi Proto e Giacinto','9-17':'San Roberto Bellarmino','9-18':'San Giuseppe da Copertino','9-19':'San Gennaro','9-22':'San Maurizio','9-24':'San Pacifico da San Severino','9-25':'San Cleofa','9-26':'Santi Cosma e Damiano','9-28':'San Venceslao','10-3':'San Gerardo di Brogne','10-5':'Santa Faustina Kowalska','10-6':'San Bruno','10-8':'Santa Pelagia','10-9':'San Dionigi e compagni','10-10':'San Daniele Comboni','10-11':'San Giovanni XXIII papa','10-12':'San Carlo Acutis','10-13':'Sant\'Edoardo il Confessore','10-14':'San Callisto I papa','10-16':'Santa Margherita Maria Alacoque','10-19':'San Paolo della Croce','10-20':'Santa Maria Bertilla Boscardin','10-21':'Sant\'Orsola','10-23':'San Giovanni da Capestrano','10-24':'Sant\'Antonio Maria Claret','10-25':'Santi Crisanto e Daria','10-26':'Sant\'Evaristo papa','10-27':'San Frumenzio','10-29':'San Narciso di Gerusalemme','10-30':'San Germano di Capua','10-31':'Sant\'Alfonso Rodríguez','11-3':'San Martino de Porres','11-5':'Santi Zaccaria ed Elisabetta','11-6':'San Leonardo di Noblac','11-7':'San Prosdocimo','11-8':'Beato Giovanni Duns Scoto','11-12':'San Giosafat','11-13':'Santa Francesca Saverio Cabrini','11-14':'San Lorenzo O\'Toole','11-15':'Sant\'Alberto Magno','11-16':'Santa Margherita di Scozia','11-18':'Dedicazione delle Basiliche dei Santi Pietro e Paolo','11-19':'Santa Matilde di Hackeborn','11-20':'Sant\'Edmondo re','11-23':'San Clemente I papa','11-24':'Santi Andrea Dung-Lac e compagni','11-25':'Santa Caterina d\'Alessandria','11-26':'San Leonardo da Porto Maurizio','11-27':'San Virgilio di Salisburgo','11-28':'San Giacomo della Marca','11-29':'San Saturnino','12-1':'Sant\'Eligio','12-2':'Santa Bibiana','12-4':'San Giovanni Damasceno e Santa Barbara','12-5':'San Saba','12-6':'San Nicola','12-9':'San Juan Diego','12-10':'Beata Vergine Maria di Loreto','12-11':'San Damaso I papa','12-12':'Beata Vergine Maria di Guadalupe','12-15':'Santa Virginia Centurione Bracelli','12-16':'Sant\'Adelaide','12-17':'San Lazzaro','12-18':'San Graziano di Tours','12-19':'Sant\'Anastasio I papa','12-20':'San Domenico di Silos','12-21':'San Pietro Canisio','12-22':'San Flaviano','12-23':'San Giovanni da Kęty','12-24':'Santi Adamo ed Eva','12-29':'San Tommaso Becket','12-30':'San Felice I papa','12-31':'San Silvestro I papa'};
 var COLORI={viola:'#7b4fa8',rosa:'#e58fb4',bianco:'#ffffff',verde:'#2e8b3e',rosso:'#c0392b'};
 // tempo liturgico, colore e nome del giorno
 function liturgia(d){
@@ -1737,6 +1742,7 @@ function liturgia(d){
     s=null;
   }
   Object.keys(sposta).forEach(function(k){if(+sposta[k]==+d) s=SANTI[k];});
+  if(!s&&!r.santo&&ALTRI_SANTI[chiave]) r.santo=ALTRI_SANTI[chiave];
   if(s){
     s=s.split('|'); r.santo=s[1];
     // la festa dà il suo colore, ma non prevale sulla domenica (la solennità sì); nel Triduo niente feste
@@ -1919,7 +1925,7 @@ setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica, insieme a VERSIONE in sw.js
-var VERSIONE='15';
+var VERSIONE='16';
 document.getElementById('ver').textContent='Versione '+VERSIONE;
 document.getElementById('aggiorna').onclick=function(){
   this.textContent='Aggiorno…';
@@ -2193,5 +2199,47 @@ else{
   pmControlla();
 }
 document.getElementById('vai-promemoria').addEventListener('click',function(){apri('');});
+// ---- Copia di sicurezza: un file con impostazioni, preferiti, preghiere scelte e giorni completati ----
+var BK_LS=['tema','testo','ordine','preferiti','gregorio-nome','ultimo'];
+function bkMsg(t){var m=document.getElementById('bk-msg'); m.textContent=t; m.hidden=false;}
+document.getElementById('bk-salva').onclick=function(){
+  var ls={}; BK_LS.forEach(function(k){try{var v=localStorage.getItem(k); if(v!=null) ls[k]=v;}catch(e){}});
+  (pmOk?pmLeggi():Promise.resolve(null)).then(function(d){
+    var o={libro:'libro-preghiere',versione:1,salvata:new Date().toISOString(),ls:ls,
+      pm:d?{conf:d.conf,novena:d.novena,gregorio:d.gregorio}:null};
+    var oggi=new Date(), nome='libro-preghiere-copia-'+oggi.getFullYear()+'-'+('0'+(oggi.getMonth()+1)).slice(-2)+'-'+('0'+oggi.getDate()).slice(-2)+'.json';
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+    a.download=nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},10000);
+    bkMsg('Copia salvata nella cartella Download: '+nome+'. Conservala (per esempio mandala a te stesso): con «Ripristina» la ricarichi su questo o su un altro telefono.');
+  });
+};
+document.getElementById('bk-ripr').onclick=function(){document.getElementById('bk-file').click();};
+// accetta solo i dati che il libro conosce, controllati uno per uno
+function bkPulisci(pm){
+  var ok=function(x){return x&&typeof x=='object'&&!Array.isArray(x);}, r={conf:{},novena:{},gregorio:[]};
+  if(ok(pm.conf)) PM.forEach(function(p){
+    var c=pm.conf[p[0]]; if(!ok(c)) return;
+    var ora=parseInt(c.ora,10); r.conf[p[0]]={prega:c.prega===undefined?!!c.on:!!c.prega,on:!!c.on,ora:ora>=6&&ora<=22?ora:p[2]};
+  });
+  if(ok(pm.novena)) Object.keys(pm.novena).forEach(function(k){if(/^\d{4}-[a-z0-9-]{1,30}$/.test(k)&&pm.novena[k]===true) r.novena[k]=true;});
+  if(Array.isArray(pm.gregorio)) r.gregorio=pm.gregorio.filter(function(s){return /^\d{4}-\d{1,2}-\d{1,2}$/.test(s);}).slice(-70);
+  return r;
+}
+document.getElementById('bk-file').onchange=function(){
+  var f=this.files[0]; this.value=''; if(!f) return;
+  f.text().then(function(t){
+    var o; try{o=JSON.parse(t);}catch(e){o=null;}
+    if(!o||o.libro!='libro-preghiere'){bkMsg('Questo file non è una copia del Libro di preghiere.'); return;}
+    if(!confirm('Sostituire impostazioni, preferiti e preghiere di questo telefono con quelli della copia?')) return;
+    var ls=o.ls&&typeof o.ls=='object'?o.ls:{};
+    BK_LS.forEach(function(k){try{if(typeof ls[k]=='string') localStorage.setItem(k,ls[k]); else localStorage.removeItem(k);}catch(e){}});
+    var fatto=function(){location.reload();};
+    if(!o.pm||!pmOk) return fatto();
+    var pm=bkPulisci(o.pm);
+    pmLeggi().then(function(d){d.conf=pm.conf; d.novena=pm.novena; d.gregorio=pm.gregorio; return pmScrivi(d);})
+      .then(function(){pmControlla(); fatto();},fatto);
+  });
+};
 </script>
 </body></html>

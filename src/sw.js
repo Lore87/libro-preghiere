@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='15';
+var VERSIONE='16';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){

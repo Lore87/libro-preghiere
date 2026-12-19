@@ -56,6 +56,20 @@ class TestLibro(unittest.TestCase):
         self.assertIn("function migra(", sw)
         self.assertNotIn("novene:{titolo", sw)
 
+    def test_copia_di_sicurezza(self):
+        for id_ in ("bk-salva", "bk-ripr", "bk-file"):
+            self.assertIn('id="%s"' % id_, self.html)
+        # il ripristino accetta solo dati controllati
+        self.assertIn("function bkPulisci(", self.html)
+        self.assertIn("o.libro!='libro-preghiere'", self.html)
+
+    def test_un_santo_per_ogni_giorno(self):
+        import calendar
+        chiavi = set(re.findall(r"'(\d{1,2}-\d{1,2})':'", self.html))
+        for m in range(1, 13):
+            for g in range(1, calendar.monthrange(2028, m)[1] + 1):  # 2028: anno bisestile
+                self.assertIn("%d-%d" % (m, g), chiavi)
+
     def test_calendario_delle_novene(self):
         self.assertIn('href="#calnovene"', self.sez["novene"][1])
         self.assertIn('data-up="novene"', self.sez["calnovene"][0])

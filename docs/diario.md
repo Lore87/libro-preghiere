@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 19/12/2026 - Revisione del codice (versione 12)
+- Corretto: il giorno della festa (es. 8 dicembre) l'indice indicava come "prossima" la novena appena finita; con l'app aperta oltre la mezzanotte la preghiera del giorno restava sul giorno prima. Aggiornate le descrizioni in README, AGENTS e specifiche.
+
 ## 19/12/2026 - Nuovi capitoli, preghiera del giorno e comodità (versione 11)
 - Fatto: capitolo unico "Novene" (Natale, Immacolata, San Giuseppe, Pentecoste, Sacro Cuore, con date calcolate e giorno di oggi evidenziato); Via Crucis, Coroncina della Divina Misericordia, Litanie lauretane; preghiera del giorno in cima all'indice (data, tempo e colore liturgico, festa o santo, frase, cosa pregare oggi con ✓); Regina Coeli/Angelus evidenziati secondo il tempo; preferiti (stella), modalità preghiera (schermo acceso, testo grande, niente barra), condividi; promemoria per altre novene, Coroncina (15) e Via Crucis (venerdì di Quaresima). Nelle impostazioni si vede solo "Versione N".
 - Aperto: il calendario dei santi contiene solo feste e memorie principali; il punto 9 (testi dell'utente) aspetta che l'utente mandi le preghiere.

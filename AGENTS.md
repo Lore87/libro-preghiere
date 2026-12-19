@@ -1,6 +1,6 @@
 # Libro di preghiere
 
-Un unico file HTML, da aprire anche sul telefono, che raccoglie novene e preghiere divise in capitoli (Novena di Natale, Preghiere di Santa Brigida, Orazione di San Gregorio).
+Un unico file HTML, da aprire anche sul telefono, che raccoglie novene e preghiere divise in capitoli (Novene, Santo Rosario, Litanie lauretane, Rosario di San Giuseppe, Coroncina della Divina Misericordia, Via Crucis, Preghiere di Santa Brigida, Orazione di San Gregorio, Preghiere comuni), con preghiera del giorno, calendario liturgico e promemoria.
 
 Istruzioni per qualsiasi assistente AI (Claude, Codex, Copilot, Cursor…). Tutto lo stato del progetto è nei file di questa cartella, non nelle conversazioni.
 

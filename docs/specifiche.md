@@ -22,7 +22,7 @@ Un libro di preghiere personale in un unico file HTML, comodo da leggere sul tel
 Pagina unica con sezioni mostrate una alla volta; barra in alto con "« Indietro" e data; pulsanti in fondo per tornare su o andare al giorno successivo. Il tasto indietro del telefono funziona.
 
 ## Dati
-Tutti i testi sono dentro l'HTML. Nel browser del dispositivo (localStorage) vengono ricordati solo: nome del defunto (San Gregorio), dimensione del testo, tema e ordine dei capitoli.
+Tutti i testi sono dentro l'HTML. Nel browser del dispositivo (localStorage) vengono ricordati solo: nome del defunto (San Gregorio), dimensione del testo, tema, ordine dei capitoli, ultima pagina letta e preferiti. Impostazioni e stato dei promemoria (compresi i giorni della novena completati) stanno nella cache `libro-dati` dell'app.
 
 ## Tecnologie
 HTML + CSS + JavaScript scritti a mano in un solo file, senza librerie. Test in Python (solo libreria standard).

@@ -161,7 +161,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
 <a class="mini" href="#promemoria" id="vai-promemoria">Promemoria e notifiche ›</a>
-<div class="riga"><span id="ver">Versione 11</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 12</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1615,8 +1615,8 @@ function novenaDi(d){
   });
   return r;
 }
-// la prossima festa (quest'anno o, se è passata, l'anno prossimo)
-function prossimaFesta(id,d){var f=NOVENE[id](d.getFullYear()); return diffG(f,d)<0?NOVENE[id](d.getFullYear()+1):f;}
+// la prossima festa (quest'anno o, se è oggi o già passata, l'anno prossimo)
+function prossimaFesta(id,d){var f=NOVENE[id](d.getFullYear()); return diffG(f,d)<=0?NOVENE[id](d.getFullYear()+1):f;}
 var ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX',
   'XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX','XXXI','XXXII','XXXIII','XXXIV'];
 // Feste e memorie del calendario romano a data fissa. b/r: festa (colore bianco o rosso); B/R: solennità
@@ -1720,6 +1720,7 @@ function titoloSez(id){var s=document.getElementById(id); return id=='natale'?'N
 // Preghiera del giorno in cima all'indice; d = dati dei promemoria (null se non disponibili)
 function disegnaOggi(d){
   var oggi=new Date(), y=oggi.getFullYear(), nv=novenaDi(oggi), voci=[];
+  LIT=liturgia(oggi);
   var on=function(id){return d&&d.conf[id]&&d.conf[id].on;}, fatto=function(id){return d&&d.stato.fatti[id];};
   document.getElementById('og-data').textContent=WD[oggi.getDay()]+' '+fmtG(oggi)+' '+y;
   document.getElementById('og-tempo').textContent=LIT.tempo+' · colore '+LIT.colore;
@@ -1841,7 +1842,7 @@ setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica, insieme a VERSIONE in sw.js
-var VERSIONE='11';
+var VERSIONE='12';
 document.getElementById('ver').textContent='Versione '+VERSIONE;
 document.getElementById('aggiorna').onclick=function(){
   this.textContent='Aggiorno…';

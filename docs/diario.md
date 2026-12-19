@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 20/12/2026 - Feste spostate, giorni completati in tutte le novene (versione 13)
+- Fatto: San Giuseppe va al sabato prima delle Palme se cade in Settimana santa, al lunedì se cade di domenica; l'Annunciazione va al lunedì dopo la II domenica di Pasqua se cade in Settimana santa o nell'ottava, al lunedì se cade di domenica (la novena di San Giuseppe resta 10-18 marzo). Ogni giorno delle altre novene ha il suo pulsante "Segna il giorno come completato" (chiave `2027-nov-giuseppe-3` in `d.novena`), ✓ verde / ✗ rosso e "fatti N di 9" nell'elenco; il giorno completato non manda la notifica. Aprendo una novena in corso (dall'indice o dalla notifica) si va subito al giorno di oggi; nell'elenco la Novena di Natale in corso porta al giorno di oggi.
+
 ## 19/12/2026 - Revisione del codice (versione 12)
 - Corretto: il giorno della festa (es. 8 dicembre) l'indice indicava come "prossima" la novena appena finita; con l'app aperta oltre la mezzanotte la preghiera del giorno restava sul giorno prima. Aggiornate le descrizioni in README, AGENTS e specifiche.
 

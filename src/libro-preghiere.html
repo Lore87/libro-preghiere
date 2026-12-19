@@ -75,6 +75,7 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:
 .fatto{margin:30px 0 0}
 .fatto:disabled{background:var(--soft);color:var(--grey);border-color:var(--line)}
 .fatto.si{background:var(--soft);color:#2e8b3e;border-color:#2e8b3e}
+.fatto.giorno{margin:12px 0 4px;padding:10px;font-size:15px}
 .segno{display:inline-block;width:1.4em;height:1.4em;line-height:1.4em;margin-left:8px;border-radius:50%;text-align:center;color:#fff;font-size:.72em;vertical-align:middle}
 .segno.si{background:#2e8b3e}
 .segno.no{background:#c0392b}
@@ -161,7 +162,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <div class="ordbox"><span>Ordine dei capitoli</span><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></div>
 <a class="mini" href="#promemoria" id="vai-promemoria">Promemoria e notifiche ›</a>
-<div class="riga"><span id="ver">Versione 12</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 13</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1383,6 +1384,17 @@ function novenaSegni(d){
     var no=!si&&y==defYear()&&new Date(y,11,parseInt(w.dataset.day,10))<oggi;
     if(si||no) a.querySelector('.t').insertAdjacentHTML('beforeend',si?'<span class="segno si" title="Fatto">✓</span>':'<span class="segno no" title="Saltato">✗</span>');
   });
+  // altre novene: segno su ogni giorno (rosso solo per i giorni già passati) e "fatti N di 9" nell'elenco
+  document.querySelectorAll('.ng[data-chiave]').forEach(function(hh){
+    var s=hh.querySelector('.segno'); if(s) s.remove();
+    var si=d.novena[hh.dataset.chiave], no=!si&&+hh.dataset.data<+oggi;
+    if(si||no) hh.querySelector('.ngd').insertAdjacentHTML('afterend',si?'<span class="segno si" title="Fatto">✓</span>':'<span class="segno no" title="Saltato">✗</span>');
+  });
+  document.querySelectorAll('#novene [data-nov^="nov-"] .s').forEach(function(s){
+    var n=document.querySelectorAll('#'+s.parentNode.dataset.nov+' .ng[data-chiave]').length, f=0;
+    document.querySelectorAll('#'+s.parentNode.dataset.nov+' .ng[data-chiave]').forEach(function(hh){if(d.novena[hh.dataset.chiave]) f++;});
+    s.textContent=s.dataset.base+(f?' · fatti '+f+' di '+n:'');
+  });
 }
 // In alto: la data completa del giorno della novena (es. "Mercoledì 16 dicembre 2026")
 function setBar(id){
@@ -1415,6 +1427,7 @@ function render(id,top,dir){
   if(u){b.href='#'+u; b.textContent='« '+document.getElementById(u).dataset.title;}
   setBar(id);
   if(id=='indice'&&window.modoPreghiera) modoPreghiera(false);
+  if(!top){var o=document.querySelector('#'+id+' .ng[data-oggi]'); if(o) top=o.getBoundingClientRect().top+window.scrollY-70;}
   window.scrollTo(0,top||0);
 }
 function saveScroll(){
@@ -1692,7 +1705,18 @@ function liturgia(d){
     if(mob[q]){r.nome=mob[q]; if(q!=50&&q!=69) r.colore='bianco';}
     if(+d==+cr){r.nome='Nostro Signore Gesù Cristo Re dell\'universo'; r.colore='bianco';}
   }
-  var s=SANTI[(d.getMonth()+1)+'-'+d.getDate()];
+  // San Giuseppe e l'Annunciazione cambiano giorno se cadono nella Settimana santa (o, l'Annunciazione,
+  // nell'ottava di Pasqua) oppure in una domenica di Quaresima
+  var sposta={}, sg=new Date(y,2,19), an=new Date(y,2,25), qs=diffG(sg,E), qa=diffG(an,E);
+  if(qs>=-7&&qs<=0) sposta['3-19']=addG(E,-8); else if(sg.getDay()==0) sposta['3-19']=new Date(y,2,20);
+  if(qa>=-7&&qa<=7) sposta['3-25']=addG(E,8); else if(an.getDay()==0) sposta['3-25']=new Date(y,2,26);
+  var chiave=(d.getMonth()+1)+'-'+d.getDate(), s=SANTI[chiave];
+  if(sposta[chiave]){
+    var nd=sposta[chiave];
+    r.santo=SANTI[chiave].split('|')[1]+' · quest\'anno si celebra '+WD[nd.getDay()].toLowerCase()+' '+fmtG(nd);
+    s=null;
+  }
+  Object.keys(sposta).forEach(function(k){if(+sposta[k]==+d) s=SANTI[k];});
   if(s){
     s=s.split('|'); r.santo=s[1];
     // la festa dà il suo colore, ma non prevale sulla domenica (la solennità sì); nel Triduo niente feste
@@ -1730,7 +1754,7 @@ function disegnaOggi(d){
   document.getElementById('og-frase').textContent=FRASI[Math.floor(diffG(oggi,new Date(y,0,0)))%FRASI.length];
   if(nv&&nv.id=='natale') voci.push(nv.giorno?['#g'+nv.giorno,'Novena di Natale · giorno '+nv.giorno,d&&d.novena[y+'-g'+nv.giorno]]
     :['#novena','Domani inizia la Novena di Natale']);
-  else if(nv) voci.push(nv.giorno?['#'+nv.id,titoloSez(nv.id)+' · giorno '+nv.giorno,fatto('novene')]:['#'+nv.id,'Domani inizia la '+titoloSez(nv.id)]);
+  else if(nv) voci.push(nv.giorno?['#'+nv.id,titoloSez(nv.id)+' · giorno '+nv.giorno,d&&d.novena[y+'-'+nv.id+'-'+nv.giorno]]:['#'+nv.id,'Domani inizia la '+titoloSez(nv.id)]);
   if(oggi.getMonth()==11&&oggi.getDate()==25) voci.push(['#natale','Natale · la riflessione del giorno',d&&d.novena[y+'-natale']]);
   if(LIT.quaresima&&oggi.getDay()==5) voci.push(['#viacrucis','Via Crucis · venerdì di Quaresima',fatto('viacrucis')]);
   voci.push(['#'+OGGI,'Santo Rosario · '+vo.querySelector('.t').firstChild.textContent,fatto('rosario')]);
@@ -1750,14 +1774,25 @@ function disegnaOggi(d){
   var oggi=new Date(), nv=novenaDi(oggi), voce=document.getElementById('novena-oggi'), prima=null;
   document.querySelectorAll('#novene [data-nov]').forEach(function(a){
     var id=a.dataset.nov, f=prossimaFesta(id,oggi), s=a.querySelector('.s');
-    if(id!='natale') s.textContent='Dal '+fmtG(addG(f,-9))+' al '+fmtG(addG(f,-1))+(f.getFullYear()!=oggi.getFullYear()?' '+f.getFullYear():'');
+    if(id!='natale') s.textContent=s.dataset.base='Dal '+fmtG(addG(f,-9))+' al '+fmtG(addG(f,-1))+(f.getFullYear()!=oggi.getFullYear()?' '+f.getFullYear():'');
     if(!prima||f<prima.f) prima={id:id,f:f};
     var sez=document.getElementById(id);
-    if(id!='natale') sez.querySelectorAll('.ngd').forEach(function(x,i){x.textContent=' · '+fmtG(addG(f,i-9));});
+    if(id!='natale') sez.querySelectorAll('.ng').forEach(function(hh,i){
+      // ogni giorno: data, chiave per segnarlo completato ('2027-nov-giuseppe-3') e pulsante in fondo
+      hh.querySelector('.ngd').textContent=' · '+fmtG(addG(f,i-9));
+      hh.dataset.data=+addG(f,i-9); hh.dataset.chiave=f.getFullYear()+'-'+id+'-'+(i+1);
+      var el=hh.nextElementSibling, b=document.createElement('button');
+      while(el.nextElementSibling&&!el.nextElementSibling.matches('.ng,.nav')) el=el.nextElementSibling;
+      b.type='button'; b.className='fatto giorno'; b.dataset.pm='novene'; b.hidden=true;
+      b.dataset.giorno=id+'-'+(i+1); b.dataset.anno=f.getFullYear();
+      el.parentNode.insertBefore(b,el.nextSibling);
+    });
     if(!nv||nv.id!=id) return;
     a.classList.add('oggi'); a.querySelector('.t').insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    if(id=='natale'&&nv.giorno) a.href='#g'+nv.giorno;
     if(id=='natale'||!nv.giorno) return;
     var h=document.getElementById(id+'-'+nv.giorno); h.insertAdjacentHTML('beforeend','<span class="badge">Oggi</span>');
+    h.dataset.oggi='1'; // aprendo la novena si va direttamente a questo giorno (vedi render)
     sez.querySelector('.nota').insertAdjacentHTML('afterend','<div class="salti"><button type="button" data-vai="'+h.id+'">Vai al giorno di oggi · giorno '+nv.giorno+'</button></div>');
   });
   var d=oggi.getDate();
@@ -1842,7 +1877,7 @@ setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica, insieme a VERSIONE in sw.js
-var VERSIONE='12';
+var VERSIONE='13';
 document.getElementById('ver').textContent='Versione '+VERSIONE;
 document.getElementById('aggiorna').onclick=function(){
   this.textContent='Aggiorno…';
@@ -1860,7 +1895,7 @@ var PM=[['novena','Novena di Natale (avviso il 15, poi dal 16 al 25 dicembre)',1
   ['viacrucis','Via Crucis (venerdì di Quaresima)',15]];
 var PM_SEZ={brigida:'brigida',gregorio:'gregorio',giuseppe:'giuseppe',natale:'novena',
   gaudiosi:'rosario',luminosi:'rosario',dolorosi:'rosario',gloriosi:'rosario',coroncina:'coroncina',viacrucis:'viacrucis',
-  'nov-immacolata':'novene','nov-giuseppe':'novene','nov-pentecoste':'novene','nov-sacrocuore':'novene'};
+};
 for(var gi=1;gi<=9;gi++) PM_SEZ['g'+gi]='novena';
 var pmOk='serviceWorker' in navigator&&'PushManager' in window&&'caches' in window&&window.isSecureContext&&location.protocol.indexOf('http')==0;
 function pmGiorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -1868,6 +1903,12 @@ function pmGiorno(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()
 function pmSezOggi(){
   var d=new Date(), g=d.getDate(); if(d.getMonth()!=11||g<16||g>25) return '';
   return g==25?'natale':'g'+(g-15);
+}
+// chiave del giorno di novena di oggi ('2026-g3', '2027-nov-giuseppe-2'), '' se oggi non c'è novena
+function pmChiaveOggi(){
+  var d=new Date(), so=pmSezOggi(), nv=novenaDi(d);
+  if(so) return d.getFullYear()+'-'+so;
+  return nv&&nv.id!='natale'&&nv.giorno?d.getFullYear()+'-'+nv.id+'-'+nv.giorno:'';
 }
 function pmLeggi(){
   return caches.open('libro-dati').then(function(c){return c.match('./promemoria-dati');})
@@ -1879,6 +1920,8 @@ function pmLeggi(){
       d.novena=d.novena||{};
       var so=pmSezOggi(); // le versioni precedenti segnavano solo "novena fatta oggi"
       if(d.stato.fatti.novena&&so) d.novena[new Date().getFullYear()+'-'+so]=true;
+      var ko=pmChiaveOggi(); // prima le altre novene avevano solo "fatto oggi"
+      if(d.stato.fatti.novene&&ko.indexOf('-nov-')>0) d.novena[ko]=true;
       return d;
     });
 }
@@ -1891,7 +1934,7 @@ function pmBottoni(d){
   document.querySelectorAll('.fatto').forEach(function(b){
     var id=b.dataset.pm, on=d.conf[id]&&d.conf[id].on, g=b.dataset.giorno;
     if(g){ // giorno della novena: si può segnare (e togliere) anche senza promemoria
-      var si=!!d.novena[y+'-'+g];
+      var si=!!d.novena[(b.dataset.anno||y)+'-'+g];
       b.hidden=false; b.classList.toggle('si',si);
       b.textContent=si?'✓ Giorno completato · tocca per annullare':'Segna il giorno come completato';
       return;
@@ -1998,10 +2041,10 @@ else{
     var id=b.dataset.pm, g=b.dataset.giorno, chiudi=!g;
     pmLeggi().then(function(d){
       if(g){
-        var k=y+'-'+g, si=!d.novena[k];
+        var k=(b.dataset.anno||y)+'-'+g, si=!d.novena[k];
         if(si) d.novena[k]=true; else delete d.novena[k];
         // la notifica di oggi si chiude solo se è stato completato il giorno di oggi
-        if(y==new Date().getFullYear()&&g==pmSezOggi()){chiudi=si; if(!si) delete d.stato.fatti.novena;}
+        if(k==pmChiaveOggi()){chiudi=si; if(!si) delete d.stato.fatti[id];}
       } else d.stato.fatti[id]=true;
       return pmScrivi(d).then(function(){pmBottoni(d); if(!chiudi) pmControlla();});
     }).then(function(){return chiudi&&navigator.serviceWorker.ready;})

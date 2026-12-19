@@ -1,7 +1,7 @@
 // Fa funzionare l'app anche senza internet. La pagina si prende dal sito quando c'è
 // internet (così si vede subito la versione nuova), altrimenti dalla copia salvata.
 // VERSIONE va cambiata insieme a quella in libro-preghiere.html a ogni pubblicazione.
-var VERSIONE='12';
+var VERSIONE='13';
 var CACHE='libro-v'+VERSIONE;
 var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',function(e){
@@ -65,7 +65,7 @@ var PROMEMORIA={
     Object.keys(NOVENE).forEach(function(id){
       var n=10-diffG(NOVENE[id][1](d.getFullYear()),d);
       if(n==0) r={titolo:NOVENE[id][0],corpo:'Domani inizia la novena',url:'#'+id};
-      else if(n>=1&&n<=9) r={titolo:NOVENE[id][0],corpo:'Giorno '+n,url:'#'+id};
+      else if(n>=1&&n<=9) r={titolo:NOVENE[id][0],corpo:'Giorno '+n,url:'#'+id,sez:id+'-'+n};
     });
     return r;}},
   coroncina:{titolo:'Coroncina della Divina Misericordia',oggi:function(){return {corpo:"È l'ora della Misericordia",url:'#coroncina'};}},

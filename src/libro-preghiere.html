@@ -111,7 +111,7 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:
 .cal-g{flex:none;width:42px;text-align:center;line-height:1.1}
 .cal-g b{display:block;color:var(--red);font-size:1.25em}
 .cal-g small{color:var(--grey);font-size:.72em}
-.cal-t{flex:1}
+.cal-t{flex:1;min-width:0;overflow-wrap:break-word}
 .cal-t small{display:block;color:var(--grey);font-style:italic;font-size:.78em}
 a.cal-voce .cal-t span{color:var(--red);font-weight:bold}
 .ng .ngd{color:var(--gold);font-weight:normal;font-style:italic;font-size:.8em}
@@ -193,7 +193,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 <p class="nota" id="bk-msg" hidden></p>
-<div class="riga"><span id="ver">Versione 24</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 25</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1615,17 +1615,16 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <p class="nota">Scegli quali preghiere vuoi pregare: compaiono in «Da pregare oggi» e hanno il pulsante per segnarle fatte. Per ognuna decidi anche se vuoi la notifica e a che ora. Quelle che non preghi non mandano notifiche.</p>
 <p class="avviso" id="pm-no" hidden>I promemoria funzionano solo nell'app installata dal sito <b>lore87.github.io/libro-preghiere</b>, non aprendo il file dal telefono.</p>
 <div id="pm-si" hidden>
-<h2>1. Notifiche</h2>
+<div id="pm-lista"></div>
+<h2>Notifiche su questo telefono</h2>
 <p id="pm-stato">Le notifiche non sono ancora attive.</p>
 <button type="button" class="grande" id="pm-attiva">Attiva le notifiche</button>
-<div id="pm-codice-box" hidden>
-<p>Questo è il codice del tuo telefono: va aggiunto al libro una volta sola (mandalo a chi lo gestisce) per ricevere i promemoria.</p>
+<button type="button" class="mini" id="pm-prova">Prova una notifica</button>
+<details class="pg" id="pm-codice-box" hidden><summary>Codice del telefono</summary>
+<p>Serve una volta sola per ricevere i promemoria su questo telefono: va mandato a chi gestisce il libro.</p>
 <textarea id="pm-codice" readonly rows="4" aria-label="Codice del telefono"></textarea>
 <button type="button" class="mini" id="pm-copia">Copia codice</button>
-</div>
-<h2>2. Le mie preghiere</h2>
-<div id="pm-lista"></div>
-<button type="button" class="mini" id="pm-prova">Prova una notifica</button>
+</details>
 </div>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
 </main>
@@ -1640,7 +1639,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <script>
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='24';
+var VERSIONE='25';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -1830,7 +1829,7 @@ function render(id,top,dir){
 }
 function saveScroll(){
   history.replaceState(Object.assign({},history.state,{s:window.scrollY}),'');
-  var c=cur(); if(c!='indice') salva('ultimo',c+'|'+Math.round(window.scrollY));
+  var c=cur(); if(['indice','promemoria','calendario','novene','novena','rosario'].indexOf(c)<0) salva('ultimo',c+'|'+Math.round(window.scrollY));
 }
 document.addEventListener('visibilitychange',function(){if(document.hidden) saveScroll();});
 document.addEventListener('click',function(e){
@@ -1958,7 +1957,7 @@ document.addEventListener('click',function(e){
 // Riprendi da dove eri: all'apertura propone l'ultima pagina letta, nello stesso punto
 var rip=document.getElementById('riprendi'), ult=null;
 try{ult=(localStorage.getItem('ultimo')||'').split('|');}catch(e){}
-if(ult&&ult[0]&&document.getElementById(ult[0])&&cur()=='indice'){
+if(ult&&ult[0]&&ult[0]!='promemoria'&&ult[0]!='calendario'&&document.getElementById(ult[0])&&cur()=='indice'){
   rip.href='#'+ult[0]; rip.hidden=false;
   document.getElementById('riprendi-s').textContent=titolo(document.getElementById(ult[0]));
   rip.addEventListener('click',function(){

@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 21/12/2026 - Controllo generale dell'interfaccia (versione 25)
+- Controllate tutte le 38 pagine a 375 e 320 pixel di larghezza, anche con il testo al 160% e con il tema scuro: nessun testo tagliato o fuori schermo tranne una riga del Calendario (parole lunghe), corretta. "Riprendi da dove eri" ricorda solo le pagine da leggere (non impostazioni, calendario o elenchi). "Le mie preghiere": prima l'elenco delle preghiere, poi le notifiche; il codice del telefono è in una voce chiusa.
+
 ## 21/12/2026 - Si resta con il segnale ogni ora (versione 24)
 - Deciso con l'utente: niente orari "solo a certe ore" (non funzionerebbe per altre persone senza un server); il segnale parte ogni ora 6-22 (`promemoria/ore.json` resta vuoto, il meccanismo resta disponibile). Tolti dall'app il riquadro delle ore da comunicare e il Posticipa legato a quelle ore (tornano 1-4 ore e "Stasera alle 21"). All'apertura dell'app si chiude la notifica vuota di controllo, se è rimasta.
 - Idea per dopo: un piccolo server (es. Cloudflare) per dare l'app ad altri, con iscrizione e orari scelti dall'app.

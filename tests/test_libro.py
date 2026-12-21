@@ -257,7 +257,6 @@ class TestLibro(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             self.assertEqual(mod.main(adesso=datetime(2026, 12, 21, 17, 7), ore=[18, 20]), 0)
         self.assertIn("nessun segnale", out.getvalue())
-        self.assertIn('id="pm-ore"', self.html)
 
     def test_file_app_presenti(self):
         cartella = LIBRO.parent

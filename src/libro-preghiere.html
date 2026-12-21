@@ -193,7 +193,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 <p class="nota" id="bk-msg" hidden></p>
-<div class="riga"><span id="ver">Versione 23</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 24</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1625,7 +1625,6 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 </div>
 <h2>2. Le mie preghiere</h2>
 <div id="pm-lista"></div>
-<p class="avviso" id="pm-ore"></p>
 <button type="button" class="mini" id="pm-prova">Prova una notifica</button>
 </div>
 <div class="nav"><a class="next" href="#indice">« Indice</a></div></section>
@@ -1641,7 +1640,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <script>
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='23';
+var VERSIONE='24';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -2359,12 +2358,6 @@ function pmScegli(id){
     });
   });
 }
-// le ore delle notifiche scelte (i segnali partono solo a queste ore: promemoria/ore.json)
-function pmOre(d){
-  var o=[];
-  PM.forEach(function(p){var c=d.conf[p[0]]; if(c&&c.on&&pmPrega(d,p[0])&&o.indexOf(c.ora)<0) o.push(c.ora);});
-  return o.sort(function(a,b){return a-b;});
-}
 function pmVoce(id){return PM.filter(function(p){return p[0]==id;})[0];}
 function pmControlla(){navigator.serviceWorker.ready.then(function(r){if(r.active) r.active.postMessage('controlla');});}
 function pmBottoni(d){
@@ -2381,9 +2374,6 @@ function pmBottoni(d){
     b.textContent=d.stato.fatti[id]?'✓ Fatto per oggi · tocca per annullare':'Segna come fatto oggi';
   });
   novenaSegni(d); disegnaOggi(d); disegnaGregorio(d); disegnaPreferiti();
-  var ore=pmOre(d);
-  document.getElementById('pm-ore').textContent=ore.length?'Le notifiche arrivano alle '+ore.map(function(o){return o+':00';}).join(', ')+
-    '. I segnali partono solo a queste ore: se ne cambi una o aggiungi una notifica, comunicalo a chi gestisce il libro.':'Nessuna notifica attiva.';
 }
 // per ogni preghiera: la prego sì/no, notifica sì/no e ora (le modifiche si salvano subito)
 function pmLista(d){
@@ -2430,27 +2420,26 @@ function pmPosticipa(id){
   var dlg=document.getElementById('pm-dlg'), bx=document.getElementById('pm-dlg-b'), ora=new Date();
   var voce=pmVoce(id);
   document.getElementById('pm-dlg-s').textContent=voce?voce[1]:'Notifica di prova';
-  bx.innerHTML=''; dlg.hidden=false;
-  leggiDati().then(function(d){
-    // i segnali arrivano solo alle ore delle notifiche: si può rimandare a una delle prossime di oggi
-    var scelte=pmOre(d).filter(function(o){return o>ora.getHours();}).map(function(o){
-      return [new Date(ora.getFullYear(),ora.getMonth(),ora.getDate(),o),'Alle '+o+':00'];});
-    scelte.push([new Date(ora.getFullYear(),ora.getMonth(),ora.getDate(),23,59),'Non oggi']);
-    scelte.forEach(function(s){
-      var b=document.createElement('button'); b.type='button'; b.textContent=s[1];
-      b.onclick=function(){
-        // conferma per un attimo, poi chiude la finestra
-        bx.innerHTML='<p class="conferma"></p>';
-        bx.firstChild.textContent=s[1]=='Non oggi'?'Per oggi non te lo ricordo più':'Te lo ricordo '+s[1].toLowerCase();
-        setTimeout(function(){dlg.hidden=true;},1800);
-        leggiDati().then(function(d){
-          d.stato.posticipa[id]=s[0].getTime();
-          return scriviDati(d);
-        }).then(function(){return pmChiudi(id);});
-      };
-      bx.appendChild(b);
-    });
+  var scelte=[[1,'1 ora'],[2,'2 ore'],[3,'3 ore'],[4,'4 ore']];
+  var sera=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate(),21);
+  if(ora<sera) scelte.push([(sera-ora)/3600000,'Stasera alle 21']);
+  bx.innerHTML='';
+  scelte.forEach(function(s){
+    var b=document.createElement('button'); b.type='button'; b.textContent=s[1];
+    b.onclick=function(){
+      var quando=new Date(Date.now()+s[0]*3600000);
+      // conferma per un attimo, poi chiude la finestra
+      bx.innerHTML='<p class="conferma"></p>';
+      bx.firstChild.textContent='Te lo ricordo verso le '+quando.getHours()+':'+('0'+quando.getMinutes()).slice(-2);
+      setTimeout(function(){dlg.hidden=true;},1800);
+      leggiDati().then(function(d){
+        d.stato.posticipa[id]=quando.getTime();
+        return scriviDati(d);
+      }).then(function(){return pmChiudi(id);});
+    };
+    bx.appendChild(b);
   });
+  dlg.hidden=false;
 }
 document.getElementById('pm-dlg-no').onclick=function(){document.getElementById('pm-dlg').hidden=true;};
 PM_FATTO.forEach(function(sid){
@@ -2536,6 +2525,7 @@ else{
   var pq=new URLSearchParams(location.search).get('posticipa');
   if(pq){history.replaceState(history.state,'',location.pathname+location.hash); pmPosticipa(pq);}
   pmControlla();
+  pmChiudi('controllo'); // la notifica vuota di controllo, se è rimasta nella tendina
 }
 document.getElementById('vai-promemoria').addEventListener('click',function(){apri('');});
 // ---- Copia di sicurezza: un file con impostazioni, preferiti, preghiere scelte e giorni completati ----

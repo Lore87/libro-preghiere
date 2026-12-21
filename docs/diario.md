@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 21/12/2026 - Si resta con il segnale ogni ora (versione 24)
+- Deciso con l'utente: niente orari "solo a certe ore" (non funzionerebbe per altre persone senza un server); il segnale parte ogni ora 6-22 (`promemoria/ore.json` resta vuoto, il meccanismo resta disponibile). Tolti dall'app il riquadro delle ore da comunicare e il Posticipa legato a quelle ore (tornano 1-4 ore e "Stasera alle 21"). All'apertura dell'app si chiude la notifica vuota di controllo, se è rimasta.
+- Idea per dopo: un piccolo server (es. Cloudflare) per dare l'app ad altri, con iscrizione e orari scelti dall'app.
+
 ## 21/12/2026 - Segnali solo alle ore scelte (versione 23)
 - Fatto: `tools/invia_promemoria.py` manda il segnale solo se l'ora italiana è in `promemoria/ore.json` (vuoto = 6-22), così Chrome non mostra notifiche vuote nelle altre ore; il workflow gira ogni ora al minuto 7 (4-21 UTC, copre ora legale e solare). Nell'app, "Le mie preghiere" mostra le ore delle notifiche da comunicare; "Posticipa" propone solo le prossime di queste ore di oggi o "Non oggi".
 - Aperto: `ore.json` è ancora vuoto: va riempito con le ore che l'utente legge nell'app.

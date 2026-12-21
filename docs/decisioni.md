@@ -40,3 +40,7 @@ Le scelte importanti e il loro perché, la più recente in alto. Fra qualche mes
 ## 19/12/2026 - Un solo capitolo per tutte le novene
 - Scelta: la Novena di Natale e le altre novene stanno nel capitolo "Novene"; le altre novene hanno una pagina ciascuna con i nove giorni e un unico promemoria "Altre novene".
 - Perché: richiesta dell'utente, per non avere le novene sparse nell'indice.
+
+## 21/12/2026 - Segnale dei promemoria ogni ora
+- Scelta: il segnale parte ogni ora dalle 6 alle 22; la notifica vuota che Chrome richiede quando non c'è niente da ricordare viene chiusa subito (e di nuovo all'apertura dell'app).
+- Perché: mandarlo solo alle ore scelte richiederebbe di comunicare gli orari al server, cosa che senza un server vero non funzionerebbe per altre persone. Se in futuro l'app va data ad altri, la strada è un piccolo server (es. Cloudflare) dove ogni telefono si iscrive con i suoi orari.

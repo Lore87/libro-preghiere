@@ -2,7 +2,7 @@
 // Il blocco "REGOLE COMUNI" qui sotto è identico a quello in libro-preghiere.html: si cambia in tutti e due.
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='27';
+var VERSIONE='28';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}

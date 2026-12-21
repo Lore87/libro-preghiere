@@ -207,7 +207,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 <p class="nota" id="bk-msg" hidden></p>
-<div class="riga"><span id="ver">Versione 27</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 28</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1870,7 +1870,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <script>
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='27';
+var VERSIONE='28';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -2371,9 +2371,9 @@ function disegnaOggi(d){
   document.getElementById('og-tempo').textContent=LIT.tempo+' · colore '+LIT.colore;
   document.getElementById('og-pallino').style.background=COLORI[LIT.colore];
   document.getElementById('og-nome').textContent=LIT.nome; document.getElementById('og-nome').hidden=!LIT.nome;
-  // il santo del giorno porta alla pagina del giorno su santiebeati.it
+  // il santo del giorno porta alla sua pagina su Vatican News (senza pubblicità, come il Vangelo del giorno)
   var og=document.getElementById('og-santo'); og.textContent=LIT.santo+' ›'; og.hidden=!LIT.santo;
-  og.href='https://www.santiebeati.it/'+('0'+(oggi.getMonth()+1)).slice(-2)+'/'+('0'+oggi.getDate()).slice(-2)+'/';
+  og.href='https://www.vaticannews.va/it/santo-del-giorno/'+('0'+(oggi.getMonth()+1)).slice(-2)+'/'+('0'+oggi.getDate()).slice(-2)+'.html';
   document.getElementById('og-frase').textContent=FRASI[Math.floor(diffG(oggi,new Date(y,0,0)))%FRASI.length];
   var oggiP=daPregare(oggi,d);
   Object.keys(oggiP).forEach(function(id){

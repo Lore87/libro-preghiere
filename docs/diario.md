@@ -2,6 +2,9 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 21/12/2026 - Santo del giorno su Vatican News (versione 28)
+- Il nome del santo apre `vaticannews.va/it/santo-del-giorno/MM/GG.html` invece di santiebeati.it (pieno di pubblicità). I testi dei siti non si copiano nell'app (diritto d'autore).
+
 ## 21/12/2026 - Scorciatoie, santo e Vangelo del giorno, condividi (versione 27)
 - Fatto: scorciatoie sull'icona dell'app (manifest `shortcuts`): Prega ora (`?vai=prega`), Rosario di oggi (`?vai=rosario`), Calendario. Nella preghiera del giorno il santo porta alla pagina del giorno su santiebeati.it e c'è "Vangelo del giorno" (Vatican News): link "esterni" che nell'app installata si aprono sopra l'app; senza internet compare un avviso. In ⚙️ "Condividi l'app" manda il link per installarla.
 - Vatican News non permette di essere mostrato dentro la pagina (X-Frame-Options), quindi niente riquadro interno.

@@ -97,7 +97,7 @@ class TestLibro(unittest.TestCase):
         self.assertEqual([x["url"] for x in man["shortcuts"]], ["./?vai=prega", "./?vai=rosario", "./#calendario"])
         self.assertIn("VAI=='prega'", self.html)
         # siti esterni: santo del giorno e Vangelo; senza internet un avviso
-        self.assertIn("https://www.santiebeati.it/", self.html)
+        self.assertIn("https://www.vaticannews.va/it/santo-del-giorno/", self.html)
         self.assertIn("vangelo-del-giorno", self.html)
         self.assertIn("navigator.onLine", self.html)
         self.assertIn('id="condividi-app"', self.html)

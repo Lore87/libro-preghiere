@@ -1,10 +1,11 @@
-# Ogni ora (dalle 6 alle 22 in Italia) manda il segnale dei promemoria ai telefoni iscritti.
+# Ogni ora (dalle 6 alle 22 in Italia, con l'ora legale e senza) controlla se mandare il segnale
+# dei promemoria: lo manda solo alle ore scritte in promemoria/ore.json (vedi tools/invia_promemoria.py).
 # GitHub può ritardare di qualche minuto: l'orario dei promemoria è indicativo.
 name: Promemoria
 
 on:
   schedule:
-    - cron: '0 5-21 * * *'
+    - cron: '7 4-21 * * *'
   workflow_dispatch:
 
 permissions:

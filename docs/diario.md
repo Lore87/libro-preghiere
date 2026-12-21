@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 21/12/2026 - Segnali solo alle ore scelte (versione 23)
+- Fatto: `tools/invia_promemoria.py` manda il segnale solo se l'ora italiana è in `promemoria/ore.json` (vuoto = 6-22), così Chrome non mostra notifiche vuote nelle altre ore; il workflow gira ogni ora al minuto 7 (4-21 UTC, copre ora legale e solare). Nell'app, "Le mie preghiere" mostra le ore delle notifiche da comunicare; "Posticipa" propone solo le prossime di queste ore di oggi o "Non oggi".
+- Aperto: `ore.json` è ancora vuoto: va riempito con le ore che l'utente legge nell'app.
+
 ## 21/12/2026 - Barra più leggera e notifiche vuote (versione 22)
 - Fatto: la data completa dei giorni della novena è nel titolo della pagina ("16 dicembre 2026" sotto il giorno della settimana) invece che nella barra, dove veniva troncata; la lente compare solo nell'indice e nel calendario. Notifiche: icona piccola `notifica-96.png` (croce, generata da `tools/icone.py`) al posto del logo di Chrome; la notifica vuota di controllo (Chrome ne vuole una per ogni segnale) ha un testo, viene richiusa anche dopo 1,5 secondi e quelle rimaste vengono chiuse al segnale successivo.
 - Aperto: finché i segnali arrivano ogni ora, Chrome può mostrare per un attimo la notifica di controllo; per eliminarla del tutto bisognerebbe mandare i segnali solo alle ore scelte.

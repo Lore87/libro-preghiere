@@ -242,10 +242,22 @@ class TestLibro(unittest.TestCase):
         try:
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
-                self.assertEqual(mod.main(), 0)
+                self.assertEqual(mod.main(ore=list(range(24))), 0)
             self.assertIn("Manca VAPID_PRIVATE_KEY", out.getvalue())
         finally:
             if vecchia: os.environ["VAPID_PRIVATE_KEY"] = vecchia
+
+    def test_segnale_solo_alle_ore_scelte(self):
+        # a un'ora senza promemoria scelti il segnale non parte (niente notifica vuota sul telefono)
+        import importlib.util, io, contextlib
+        from datetime import datetime
+        spec = importlib.util.spec_from_file_location("invia", LIBRO.parent.parent / "tools" / "invia_promemoria.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(mod.main(adesso=datetime(2026, 12, 21, 17, 7), ore=[18, 20]), 0)
+        self.assertIn("nessun segnale", out.getvalue())
+        self.assertIn('id="pm-ore"', self.html)
 
     def test_file_app_presenti(self):
         cartella = LIBRO.parent

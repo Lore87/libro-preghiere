@@ -2,7 +2,7 @@
 // Il blocco "REGOLE COMUNI" qui sotto è identico a quello in libro-preghiere.html: si cambia in tutti e due.
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='25';
+var VERSIONE='26';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -27,7 +27,11 @@ var NOVENE={
   'nov-rita':{titolo:'Novena di Santa Rita',festa:function(y){return new Date(y,4,22);}},
   'nov-antonio':{titolo:"Novena di Sant'Antonio",festa:function(y){return new Date(y,5,13);}},
   'nov-pentecoste':{titolo:'Novena di Pentecoste',festa:function(y){return addG(pasqua(y),49);}},
-  'nov-sacrocuore':{titolo:'Novena del Sacro Cuore',festa:function(y){return addG(pasqua(y),68);}}
+  'nov-sacrocuore':{titolo:'Novena del Sacro Cuore',festa:function(y){return addG(pasqua(y),68);}},
+  'nov-lourdes':{titolo:'Novena alla Madonna di Lourdes',festa:function(y){return new Date(y,1,11);}},
+  'nov-misericordia':{titolo:'Novena alla Divina Misericordia',festa:function(y){return addG(pasqua(y),7);}},
+  'nov-assunta':{titolo:"Novena dell'Assunta",festa:function(y){return new Date(y,7,15);}},
+  'nov-defunti':{titolo:'Novena dei defunti',festa:function(y){return new Date(y,10,2);}}
 };
 function novPm(id){return NOVENE[id].pm||id;}
 function novPagina(id,n){var v=NOVENE[id]; return v.pagina?v.pagina(n):id;}
@@ -67,6 +71,14 @@ function daPregare(d,dati){
     var n=nv.giorno;
     r[novPm(nv.id)]={titolo:NOVENE[nv.id].titolo,url:'#'+novPagina(nv.id,n),sez:n?novSez(nv.id,n):'',
       corpo:n==0?'Domani inizia la novena':n==10?'Oggi è Natale':'Giorno '+n+' · '+fmtG(d)};
+  });
+  // il giorno della festa, se tutti i nove giorni della novena sono stati segnati: «buona festa!»
+  if(dati) Object.keys(NOVENE).forEach(function(id){
+    var v=NOVENE[id], tutti=true, pm=novPm(id), prima=r[pm];
+    if(diffG(v.festa(d.getFullYear()),d)!=0) return;
+    for(var n=1;n<=9;n++) if(!dati.novena[d.getFullYear()+'-'+novSez(id,n)]) tutti=false;
+    if(tutti) r[pm]={titolo:v.titolo,corpo:'Hai completato la '+v.titolo+': '+(id=='natale'?'buon Natale!':'buona festa!'),
+      url:prima?prima.url:'#'+novPagina(id,0),sez:prima?prima.sez:''};
   });
   r.rosario={titolo:'Santo Rosario',corpo:NOMI_SERIE[s],url:'#'+s};
   if(d.getDay()==3&&d.getDate()<=7) r.giuseppe={titolo:'Rosario di San Giuseppe',corpo:'Primo mercoledì del mese',url:'#giuseppe'};

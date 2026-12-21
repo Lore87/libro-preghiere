@@ -74,6 +74,23 @@ class TestLibro(unittest.TestCase):
         self.assertIn("function noveneDi(", self.html)
         self.assertNotIn("novenaDi(", self.html)
 
+    def test_novita_versione_26(self):
+        sw = (LIBRO.parent / "sw.js").read_text(encoding="utf-8")
+        # quattro novene nuove, con le date nelle regole comuni
+        for nov in ("nov-lourdes", "nov-assunta", "nov-defunti", "nov-misericordia"):
+            self.assertIn('href="#%s"' % nov, self.sez["novene"][1])
+            self.assertEqual(self.sez[nov][1].count('class="ng"'), 9, nov)
+            self.assertIn("'%s':{titolo" % nov, sw)
+        # il giorno della festa, novena completa: «buona festa!»
+        self.assertIn("buona festa!", sw)
+        # preghiere per le occasioni
+        self.assertIn('href="#occasioni"', self.sez["indice"][1])
+        for k in ("malati", "famiglia", "figli", "pasti", "defunto", "viaggio"):
+            self.assertIn('id="occ-%s"' % k, self.sez["occasioni"][1])
+        # segnare fatto da "Da pregare oggi", "Prega ora" e prima apertura guidata
+        for cosa in ("class=\"og-fatto\"", 'id="prega-ora"', "function pmSegna(", "function benvenuto(", 'id="benv"'):
+            self.assertIn(cosa, self.html)
+
     def test_copia_di_sicurezza(self):
         for id_ in ("bk-salva", "bk-ripr", "bk-file"):
             self.assertIn('id="%s"' % id_, self.html)

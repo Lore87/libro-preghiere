@@ -93,7 +93,8 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none;justify-self:
 .og-tempo{color:var(--grey);font-style:italic;font-size:.84em;display:flex;align-items:center;gap:8px}
 .pallino{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid var(--grey)}
 .og-nome{font-weight:bold;font-size:.92em;margin-top:4px}
-.og-santo{font-size:.9em;margin-top:2px}
+.og-santo{display:block;font-size:.9em;margin-top:2px;color:inherit;text-decoration:none}
+.og-link{display:block;color:var(--red);font-size:.9em;text-decoration:none;margin:0 0 8px}
 .og-frase{font-style:italic;color:var(--gold);text-align:left;margin:8px 0;font-size:.9em}
 .og-titolo{color:var(--gold);letter-spacing:.06em;font-size:.72em;margin-top:6px}
 #og-lista .og-voce{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
@@ -202,15 +203,16 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Tema</span><div class="seg" id="temi"><button type="button" data-t="">Auto</button><button type="button" data-t="light">Chiaro</button><button type="button" data-t="dark">Scuro</button></div></div>
 <details class="ordbox"><summary>Ordine dei capitoli</summary><ol id="ordine"></ol><button type="button" id="ordreset" class="mini">Ripristina ordine</button></details>
 <a class="mini" href="#promemoria" id="vai-promemoria">Le mie preghiere e notifiche ›</a>
+<div class="riga"><span>Condividi l'app</span><button type="button" class="mini" id="condividi-app">Invia il link</button></div>
 <div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 <p class="nota" id="bk-msg" hidden></p>
-<div class="riga"><span id="ver">Versione 26</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 27</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
 <h1>Libro di preghiere</h1>
-<div class="oggi-card" id="oggi"><div class="og-data" id="og-data"></div><div class="og-tempo"><span class="pallino" id="og-pallino"></span><span id="og-tempo"></span></div><div class="og-nome" id="og-nome"></div><div class="og-santo" id="og-santo"></div><p class="og-frase" id="og-frase"></p><div class="og-titolo">DA PREGARE OGGI</div><div id="og-lista"></div><button type="button" class="grande" id="prega-ora" hidden></button></div>
+<div class="oggi-card" id="oggi"><div class="og-data" id="og-data"></div><div class="og-tempo"><span class="pallino" id="og-pallino"></span><span id="og-tempo"></span></div><div class="og-nome" id="og-nome"></div><a class="og-santo esterno" id="og-santo"></a><p class="og-frase" id="og-frase"></p><a class="og-link esterno" href="https://www.vaticannews.va/it/vangelo-del-giorno-e-parola-del-giorno.html">Vangelo del giorno ›</a><div class="og-titolo">DA PREGARE OGGI</div><div id="og-lista"></div><button type="button" class="grande" id="prega-ora" hidden></button></div>
 <div id="preferiti-box" hidden><div class="dh"><div class="ord">LE MIE PREGHIERE</div></div><div id="preferiti"></div></div>
 <a class="te riprendi" id="riprendi" href="#indice" hidden><span class="t">Riprendi da dove eri</span><span class="s" id="riprendi-s"></span></a>
 <div class="dh"><div class="ord">CAPITOLI</div></div>
@@ -1868,7 +1870,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <script>
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='26';
+var VERSIONE='27';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -2369,7 +2371,9 @@ function disegnaOggi(d){
   document.getElementById('og-tempo').textContent=LIT.tempo+' · colore '+LIT.colore;
   document.getElementById('og-pallino').style.background=COLORI[LIT.colore];
   document.getElementById('og-nome').textContent=LIT.nome; document.getElementById('og-nome').hidden=!LIT.nome;
-  document.getElementById('og-santo').textContent=LIT.santo; document.getElementById('og-santo').hidden=!LIT.santo;
+  // il santo del giorno porta alla pagina del giorno su santiebeati.it
+  var og=document.getElementById('og-santo'); og.textContent=LIT.santo+' ›'; og.hidden=!LIT.santo;
+  og.href='https://www.santiebeati.it/'+('0'+(oggi.getMonth()+1)).slice(-2)+'/'+('0'+oggi.getDate()).slice(-2)+'/';
   document.getElementById('og-frase').textContent=FRASI[Math.floor(diffG(oggi,new Date(y,0,0)))%FRASI.length];
   var oggiP=daPregare(oggi,d);
   Object.keys(oggiP).forEach(function(id){
@@ -2550,6 +2554,9 @@ document.getElementById('b-cond').onclick=function(){
   else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 };
 document.getElementById('b-preg').onclick=function(){modoPreghiera(true);};
+// scorciatoie dell'icona dell'app (manifest): ?vai=rosario apre i misteri di oggi, ?vai=prega la prima preghiera da fare
+var VAI=new URLSearchParams(location.search).get('vai');
+if(VAI) history.replaceState(null,'',location.pathname+(VAI=='rosario'?'#'+OGGI:'#indice'));
 setYear(y); show();
 // Sul sito (non aprendo il file dal telefono) l'app si installa e funziona anche offline
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0) navigator.serviceWorker.register('sw.js');
@@ -2809,6 +2816,11 @@ else{
     });
     if(PREF.length!=prima){salva('preferiti',PREF.length?JSON.stringify(PREF):''); scriviDati(d);}
     pmLista(d); pmBottoni(d);
+    if(VAI=='prega'){
+      var po=document.getElementById('prega-ora');
+      if(po.hidden) notaBreve('Hai già fatto tutte le preghiere di oggi');
+      else{var a=document.createElement('a'); a.href=po.dataset.url; document.body.appendChild(a); a.click(); a.remove(); modoPreghiera(true);}
+    }
     var gia=null; try{gia=localStorage.getItem('benvenuto');}catch(e){}
     if(!gia&&!Object.keys(d.conf).length) benvenuto(); else if(!gia) salva('benvenuto','1');
   });
@@ -2873,6 +2885,19 @@ else{
   pmChiudi('controllo'); // la notifica vuota di controllo, se è rimasta nella tendina
 }
 document.getElementById('vai-promemoria').addEventListener('click',function(){apri('');});
+// siti esterni (santo e Vangelo del giorno): nell'app installata si aprono sopra l'app, con una ✕ per tornare.
+// Senza internet, invece della pagina d'errore, un avviso
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a.esterno'); if(!a) return;
+  if(!navigator.onLine){e.preventDefault(); notaBreve('Serve internet: collegati e riprova');}
+});
+// --- 9. Condividi l'app ---
+document.getElementById('condividi-app').onclick=function(){
+  var u='https://lore87.github.io/libro-preghiere/', t='Libro di preghiere: novene, rosari e preghiere per ogni giorno. Aprilo con Chrome e scegli «Installa app».';
+  if(navigator.share) navigator.share({title:'Libro di preghiere',text:t,url:u}).catch(function(){});
+  else (navigator.clipboard?navigator.clipboard.writeText(t+' '+u):Promise.reject())
+    .then(function(){notaBreve('Link copiato: incollalo in un messaggio');},function(){notaBreve(u);});
+};
 // ---- Copia di sicurezza: un file con impostazioni, preferiti, preghiere scelte e giorni completati ----
 var BK_LS=['tema','testo','ordine','preferiti','gregorio-nome','ultimo','benvenuto'];
 function bkMsg(t){var m=document.getElementById('bk-msg'); m.textContent=t; m.hidden=false;}

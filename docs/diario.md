@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 21/12/2026 - Scorciatoie, santo e Vangelo del giorno, condividi (versione 27)
+- Fatto: scorciatoie sull'icona dell'app (manifest `shortcuts`): Prega ora (`?vai=prega`), Rosario di oggi (`?vai=rosario`), Calendario. Nella preghiera del giorno il santo porta alla pagina del giorno su santiebeati.it e c'è "Vangelo del giorno" (Vatican News): link "esterni" che nell'app installata si aprono sopra l'app; senza internet compare un avviso. In ⚙️ "Condividi l'app" manda il link per installarla.
+- Vatican News non permette di essere mostrato dentro la pagina (X-Frame-Options), quindi niente riquadro interno.
+
 ## 21/12/2026 - Novene nuove, occasioni, Prega ora, prima apertura (versione 26)
 - Fatto: il giorno della festa, se tutti i nove giorni della novena sono segnati, la preghiera del giorno e la notifica dicono «Hai completato la Novena di …: buona festa!» (Natale: «buon Natale!»). Novene di Lourdes (2-10 febbraio), Divina Misericordia (dal Venerdì santo), Assunta (6-14 agosto), defunti (24 ottobre-1° novembre); elenco delle novene in ordine dell'anno. Capitolo "Preghiere per le occasioni" (malato, famiglia, figli, pasti, defunto, viaggio, lavoro, grazia, ringraziamento) con il nome della persona. "Da pregare oggi": un cerchio per segnare fatta ogni preghiera e il pulsante "Prega ora" (prima preghiera non fatta, in modalità preghiera). Prima apertura guidata in tre passi (come si usa, quali preghiere, notifiche e invio del codice), solo per chi non ha ancora scelto niente. In "Le mie preghiere" dell'indice più novene scelte diventano una voce "Novene (N)".
 - Lo storico delle novene degli anni passati non serve (scelta dell'utente).

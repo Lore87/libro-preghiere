@@ -91,6 +91,17 @@ class TestLibro(unittest.TestCase):
         for cosa in ("class=\"og-fatto\"", 'id="prega-ora"', "function pmSegna(", "function benvenuto(", 'id="benv"'):
             self.assertIn(cosa, self.html)
 
+    def test_scorciatoie_santo_vangelo_condividi(self):
+        import json
+        man = json.loads((LIBRO.parent / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual([x["url"] for x in man["shortcuts"]], ["./?vai=prega", "./?vai=rosario", "./#calendario"])
+        self.assertIn("VAI=='prega'", self.html)
+        # siti esterni: santo del giorno e Vangelo; senza internet un avviso
+        self.assertIn("https://www.santiebeati.it/", self.html)
+        self.assertIn("vangelo-del-giorno", self.html)
+        self.assertIn("navigator.onLine", self.html)
+        self.assertIn('id="condividi-app"', self.html)
+
     def test_copia_di_sicurezza(self):
         for id_ in ("bk-salva", "bk-ripr", "bk-file"):
             self.assertIn('id="%s"' % id_, self.html)
@@ -201,7 +212,11 @@ class TestLibro(unittest.TestCase):
             self.assertIn(dest, self.sez)
 
     def test_file_unico_senza_risorse_esterne(self):
-        self.assertNotRegex(self.html, r'(src|href)="(https?:)?//')
+        # niente script, immagini, fogli di stile o font da fuori; i soli collegamenti esterni
+        # (santo e Vangelo del giorno) sono link che l'utente apre, con la classe "esterno"
+        self.assertNotRegex(self.html, r'src="(https?:)?//')
+        for tag in re.findall(r'<[^>]*href="(?:https?:)?//[^>]*>', self.html):
+            self.assertRegex(tag, r'^<a class="[^"]*esterno', tag)
         # gli unici <link> sono per l'app installabile: se mancano, il file funziona lo stesso
         for link in re.findall(r'<link[^>]*>', self.html):
             self.assertRegex(link, r'rel="(manifest|apple-touch-icon)"')

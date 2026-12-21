@@ -169,7 +169,6 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 @keyframes daSinistra{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .pan:not([hidden]){animation:scende .22s ease-out}
 @keyframes scende{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-#ybar.cambia{animation:appare .4s ease-out}
 @keyframes appare{from{opacity:0}to{opacity:1}}
 #ordine li.mosso{animation:evidenzia .6s ease-out}
 .pg[open] p{animation:scende .25s ease-out}
@@ -181,7 +180,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 }
 </style></head>
 <body>
-<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y" id="ybar"></span><button type="button" class="ico" id="b-pref" aria-label="Aggiungi alle mie preghiere" title="Le mie preghiere" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button type="button" class="ico" id="b-cond" aria-label="Condividi" title="Condividi" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><button type="button" class="ico" id="b-preg" aria-label="Modalità preghiera: schermo acceso e testo grande" title="Modalità preghiera" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="lente" aria-label="Cerca" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button type="button" id="opt" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<div class="bar"><a href="#indice" id="back">« Indice</a><span class="y"></span><button type="button" class="ico" id="b-pref" aria-label="Aggiungi alle mie preghiere" title="Le mie preghiere" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button type="button" class="ico" id="b-cond" aria-label="Condividi" title="Condividi" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><button type="button" class="ico" id="b-preg" aria-label="Modalità preghiera: schermo acceso e testo grande" title="Modalità preghiera" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="lente" aria-label="Cerca" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button type="button" id="opt" aria-label="Impostazioni" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 <div class="pan cercapan" id="cercapan" hidden>
 <div class="cerca"><input id="cerca" type="search" placeholder="Cerca una preghiera o una frase…" autocomplete="off" aria-label="Cerca nel libro"></div>
 <div id="risultati"></div>
@@ -194,7 +193,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <div class="riga"><span>Copia di sicurezza</span><div class="seg"><button type="button" id="bk-salva">Salva</button><button type="button" id="bk-ripr">Ripristina</button></div></div>
 <input type="file" id="bk-file" accept="application/json,.json" hidden>
 <p class="nota" id="bk-msg" hidden></p>
-<div class="riga"><span id="ver">Versione 21</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
+<div class="riga"><span id="ver">Versione 22</span><button type="button" class="mini" id="aggiorna">Aggiorna ora</button></div>
 </div>
 <main>
 <section id="indice" data-title="Indice">
@@ -1641,7 +1640,7 @@ section.on.bwd{animation:daSinistra .3s ease-out}
 <script>
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='21';
+var VERSIONE='22';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -1767,7 +1766,8 @@ function setYear(v){
   });
   document.querySelectorAll('.fatto[data-pm="novena"]').forEach(function(b){b.dataset.anno=y;});
   segnaOggiNovena(); if(pmD) pmBottoni(pmD);
-  setBar(cur());
+  // giorni della novena: la data completa nel titolo (es. "Mercoledì" sopra, "16 dicembre 2026")
+  document.querySelectorAll('section.day .dh .wd').forEach(function(w){w.nextElementSibling.textContent=w.dataset.day+' dicembre '+y;});
 }
 // Novena: segna il giorno di oggi nell'indice dei giorni (se l'anno scelto è quello attuale)
 function segnaOggiNovena(){
@@ -1795,12 +1795,6 @@ function novenaSegni(d){
   });
 }
 // In alto: la data completa del giorno della novena (es. "Mercoledì 16 dicembre 2026")
-function setBar(id){
-  var w=document.querySelector('#'+id+' .dh .wd'), t='';
-  if(w) t=w.textContent+' '+w.dataset.day+' dicembre '+y;
-  var b=document.getElementById('ybar'); if(b.textContent==t) return;
-  b.textContent=t; b.classList.remove('cambia'); void b.offsetWidth; b.classList.add('cambia');
-}
 inp.addEventListener('input',function(){setYear(inp.value);});
 inp.addEventListener('blur',function(){inp.value=y;});
 document.getElementById('ym').onclick=function(){setYear(y-1);};
@@ -1822,11 +1816,11 @@ function render(id,top,dir){
   var b=document.getElementById('back'), u=up(id);
   b.style.visibility = u ? 'visible' : 'hidden';
   if(u){b.href='#'+u; b.textContent='« '+document.getElementById(u).dataset.title;}
-  setBar(id);
   // icone in alto solo nelle pagine di preghiera (negli elenchi solo la stella)
   var pag=id!='indice'&&id!='promemoria'&&id!='calendario', elenco=ELENCHI.indexOf(id)>=0;
   document.getElementById('b-pref').hidden=!pag; document.getElementById('b-cond').hidden=!pag||elenco;
   document.getElementById('b-preg').hidden=!pag||elenco; statoStella();
+  document.getElementById('lente').hidden=pag; // nelle pagine di preghiera la ricerca non serve: meno pulsanti
   if(id=='calendario'){b.style.visibility='hidden'; costruisciCalendario();}
   document.getElementById('sk-cal').classList.toggle('sel',id=='calendario');
   document.getElementById('sk-libro').classList.toggle('sel',id!='calendario');
@@ -2488,7 +2482,7 @@ else{
   document.getElementById('pm-prova').onclick=function(){
     if(Notification.permission!='granted'){document.getElementById('pm-stato').textContent='Prima attiva le notifiche.';return;}
     navigator.serviceWorker.ready.then(function(r){
-      r.showNotification('Prova promemoria',{body:'Così apparirà un promemoria',tag:'prova',icon:'icona-192.png',
+      r.showNotification('Prova promemoria',{body:'Così apparirà un promemoria',tag:'prova',icon:'icona-192.png',badge:'notifica-96.png',
         requireInteraction:true,actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
         data:{id:'prova',url:'#promemoria'}});
     });

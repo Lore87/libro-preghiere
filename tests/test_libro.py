@@ -249,8 +249,12 @@ class TestLibro(unittest.TestCase):
 
     def test_file_app_presenti(self):
         cartella = LIBRO.parent
-        for nome in ("manifest.webmanifest", "sw.js", "icona-192.png", "icona-512.png"):
+        sw = (cartella / "sw.js").read_text(encoding="utf-8")
+        for nome in ("manifest.webmanifest", "sw.js", "icona-192.png", "icona-512.png", "notifica-96.png"):
             self.assertTrue((cartella / nome).exists(), nome)
+        # l'icona piccola delle notifiche (al posto del logo di Chrome) è salvata per l'uso offline
+        self.assertIn("'notifica-96.png'", sw)
+        self.assertIn("badge:'notifica-96.png'", sw)
 
     def test_data_completa_in_alto(self):
         self.assertIn("' dicembre '+y", self.html)

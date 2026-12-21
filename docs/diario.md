@@ -2,6 +2,10 @@
 
 Registro delle sessioni di lavoro, la più recente in alto.
 
+## 21/12/2026 - Barra più leggera e notifiche vuote (versione 22)
+- Fatto: la data completa dei giorni della novena è nel titolo della pagina ("16 dicembre 2026" sotto il giorno della settimana) invece che nella barra, dove veniva troncata; la lente compare solo nell'indice e nel calendario. Notifiche: icona piccola `notifica-96.png` (croce, generata da `tools/icone.py`) al posto del logo di Chrome; la notifica vuota di controllo (Chrome ne vuole una per ogni segnale) ha un testo, viene richiusa anche dopo 1,5 secondi e quelle rimaste vengono chiuse al segnale successivo.
+- Aperto: finché i segnali arrivano ogni ora, Chrome può mostrare per un attimo la notifica di controllo; per eliminarla del tutto bisognerebbe mandare i segnali solo alle ore scelte.
+
 ## 19/12/2026 - Preferiti e Le mie preghiere uniti (versione 21)
 - Fatto: la stella in alto vuol dire "Le mie preghiere". Sulle preghiere da fare la sceglie (`conf[id].prega`, notifica spenta finché non la si attiva in ⚙️) e la stessa stella la toglie; sulle altre pagine (Litanie, Preghiere comuni…) la segna soltanto (`PREF`). In cima all'indice un solo elenco "Le mie preghiere" con le une e le altre, più "Notifiche e orari ›". I vecchi preferiti che erano preghiere da fare sono convertiti in preghiere scelte. Tolto il pulsante "+ Aggiungi alle mie preghiere" in fondo alle pagine.
 

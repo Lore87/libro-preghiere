@@ -2,7 +2,7 @@
 // Il blocco "REGOLE COMUNI" qui sotto è identico a quello in libro-preghiere.html: si cambia in tutti e due.
 // ==== REGOLE COMUNI: identiche in libro-preghiere.html e sw.js (un test controlla che lo siano) ====
 // Versione mostrata nelle impostazioni: va aumentata a ogni modifica
-var VERSIONE='21';
+var VERSIONE='22';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function addG(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
 function soloG(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
@@ -104,7 +104,7 @@ function scriviDati(d){
 }
 // ==== FINE REGOLE COMUNI ====
 var CACHE='libro-v'+VERSIONE;
-var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png'];
+var FILE=['./','index.html','manifest.webmanifest','icona-192.png','icona-512.png','notifica-96.png'];
 self.addEventListener('install',function(e){
   // cache 'reload': non usare copie vecchie rimaste nella memoria di Chrome
   e.waitUntil(caches.open(CACHE).then(function(c){
@@ -149,24 +149,30 @@ function mostra(id,p,silenzioso){
     // è già lì, uguale: niente da fare (se è rimasta quella di ieri, la nuova con lo stesso tag la sostituisce)
     if(n.length&&n[0].body==p.corpo&&n[0].data&&n[0].data.url==p.url) return;
     return self.registration.showNotification(p.titolo,{
-      body:p.corpo, tag:id, icon:'icona-192.png', requireInteraction:true, silent:!!silenzioso,
+      body:p.corpo, tag:id, icon:'icona-192.png', badge:'notifica-96.png', requireInteraction:true, silent:!!silenzioso,
       actions:[{action:'fatto',title:'Completato'},{action:'scegli',title:'Posticipa…'}],
       data:{id:id,url:p.url,sez:p.sez}});
   });
 }
+// chiude la notifica vuota di controllo (anche quelle rimaste da un segnale precedente)
+function chiudiControllo(){
+  return self.registration.getNotifications({tag:'controllo'}).then(function(n){n.forEach(function(x){x.close();});});
+}
 function controlla(daPush){
-  return leggiDati().then(function(d){
+  return chiudiControllo().then(leggiDati).then(function(d){
     var m=daMostrare(d,new Date());
     return Promise.all(Object.keys(m).map(function(id){return mostra(id,m[id]);}));
   }).then(function(){
     if(!daPush) return;
-    // Chrome vuole una notifica per ogni segnale: se non c'è niente da ricordare
-    // ne mostra una silenziosa e la chiude subito
+    // Chrome vuole una notifica per ogni segnale: se non c'è niente da ricordare ne mostra una
+    // silenziosa e la chiude subito; la richiude dopo un attimo perché a volte, col telefono fermo, resta
     return self.registration.getNotifications().then(function(n){
       if(n.length) return;
-      return self.registration.showNotification('Libro di preghiere',{tag:'controllo',silent:true})
-        .then(function(){return self.registration.getNotifications({tag:'controllo'});})
-        .then(function(n){n.forEach(function(x){x.close();});});
+      return self.registration.showNotification('Libro di preghiere',{tag:'controllo',silent:true,
+          body:'Controllo dei promemoria',icon:'icona-192.png',badge:'notifica-96.png'})
+        .then(chiudiControllo)
+        .then(function(){return new Promise(function(ok){setTimeout(ok,1500);});})
+        .then(chiudiControllo);
     });
   });
 }
@@ -174,7 +180,7 @@ self.addEventListener('push',function(e){
   // un segnale con testo (invia_promemoria.py --prova "...") si mostra così com'è
   var m=null; try{m=e.data&&e.data.json();}catch(x){}
   if(m&&m.titolo){
-    e.waitUntil(self.registration.showNotification(m.titolo,{body:m.corpo,tag:'messaggio',icon:'icona-192.png'}));
+    e.waitUntil(self.registration.showNotification(m.titolo,{body:m.corpo,tag:'messaggio',icon:'icona-192.png',badge:'notifica-96.png'}));
     return;
   }
   e.waitUntil(controlla(true));
